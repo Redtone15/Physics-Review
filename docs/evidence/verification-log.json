@@ -1,0 +1,165 @@
+{
+  "environment": "headless Edge via CDP, Windows, file:// and http://127.0.0.1:8099",
+  "fileProtocol": {
+    "widths": {
+      "360": {
+        "chapters": 26,
+        "subtopics": 80,
+        "navGroups": 2,
+        "katex": 1721,
+        "katexErrors": 0,
+        "rawDollarNodes": 0,
+        "printButtons": 26,
+        "noHorizontalOverflow": true,
+        "consoleLogs": 0
+      },
+      "390": {
+        "chapters": 26,
+        "subtopics": 80,
+        "navGroups": 2,
+        "katex": 1721,
+        "katexErrors": 0,
+        "rawDollarNodes": 0,
+        "printButtons": 26,
+        "noHorizontalOverflow": true,
+        "consoleLogs": 0
+      },
+      "700": {
+        "chapters": 26,
+        "subtopics": 80,
+        "navGroups": 2,
+        "katex": 1721,
+        "katexErrors": 0,
+        "rawDollarNodes": 0,
+        "printButtons": 26,
+        "noHorizontalOverflow": true,
+        "consoleLogs": 0
+      },
+      "1440": {
+        "chapters": 26,
+        "subtopics": 80,
+        "navGroups": 2,
+        "katex": 1721,
+        "katexErrors": 0,
+        "rawDollarNodes": 0,
+        "printButtons": 26,
+        "noHorizontalOverflow": true,
+        "consoleLogs": 0
+      }
+    }
+  },
+  "http": {
+    "chapters": 26,
+    "subtopics": 80,
+    "katex": 1721,
+    "katexErrors": 0,
+    "rawDollarNodes": 0,
+    "noHorizontalOverflow": true,
+    "consoleLogs": 0
+  },
+  "anchors": {
+    "desktop": {
+      "chapterTop": 64,
+      "headingTop": 128,
+      "hiddenBehindToggle": false,
+      "hash": "#topic-12",
+      "scrollMarginTop": "32px",
+      "scrollPaddingTop": "0px"
+    },
+    "mobile": {
+      "chapterTop": 60,
+      "headingTop": 155,
+      "hiddenBehindToggle": false,
+      "hash": "#topic-12",
+      "scrollMarginTop": "60px",
+      "scrollPaddingTop": "0px"
+    }
+  },
+  "mobileDrawer": {
+    "open": {
+      "drawerOpen": true,
+      "bodyOverflow": "hidden",
+      "backdropClass": true,
+      "backdropOpacity": "0.8",
+      "sidebarLeft": 0,
+      "sidebarTransition": "0.18s, 0.18s",
+      "focus": "nav-topic-link is-active"
+    },
+    "esc": {
+      "drawerOpen": false,
+      "bodyOverflow": "hidden auto",
+      "backdropClass": false,
+      "focus": "sidebar-toggle",
+      "sidebarAriaHidden": "true"
+    },
+    "anchorClose": {
+      "drawerOpen": false,
+      "focus": "sidebar-toggle",
+      "hash": "#topic-05"
+    }
+  },
+  "reducedMotion": {
+    "scrollBehavior": "auto",
+    "sidebarTransition": "0s",
+    "subtopicTransition": "0s",
+    "reducedMatches": true,
+    "immediateTop": 32
+  },
+  "persistence": {
+    "beforeReload": {
+      "open": true,
+      "stored": "topic-07"
+    },
+    "afterReload": {
+      "topic07Open": true,
+      "openLists": [
+        "topic-01",
+        "topic-07"
+      ],
+      "stored": "topic-07"
+    }
+  },
+  "hoverAndFocus": {
+    "hover": {
+      "color": "rgb(233, 233, 238)",
+      "background": "rgba(0, 0, 0, 0)",
+      "matchesHover": true
+    },
+    "keyboardFocus": {
+      "tag": "BUTTON",
+      "className": "sidebar-toggle",
+      "matchesFocusVisible": true,
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "outlineColor": "rgb(143, 181, 255)"
+    }
+  },
+  "narrow360": {
+    "innerWidth": 360,
+    "pageScrollWidth": 360,
+    "formula": {
+      "scrollWidth": 523,
+      "clientWidth": 262,
+      "scrolledTo": 120
+    },
+    "table": {
+      "scrollWidth": 680,
+      "clientWidth": 294,
+      "scrolledTo": 120
+    }
+  },
+  "print": {
+    "printed": 1,
+    "visibleChapters": [
+      "topic-12"
+    ],
+    "bodyBackground": "rgb(255, 255, 255)",
+    "bodyColor": "rgb(17, 17, 17)",
+    "sidebar": "none"
+  },
+  "consoleDuringScroll": [],
+  "screenshots": [
+    "docs/evidence/file-desktop.png",
+    "docs/evidence/file-mobile-drawer.png"
+  ]
+}

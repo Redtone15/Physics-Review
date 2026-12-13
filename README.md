@@ -1,0 +1,72 @@
+# CIE A-Level Physics 9702 — Syllabus Reference
+
+A static, single-page reference for the Cambridge International AS & A Level Physics 9702 syllabus (2026–2027). It presents official syllabus topics as structured reference material: definitions, formulas, facts and tables, with KaTeX-rendered mathematics.
+
+The site is deliberately a *reference only*. It contains no exercises, practice questions, worked examples, quizzes, flashcards, self-assessment material or progress tracking, and it never records user data. All interface and content text is English.
+
+## What is in the repository
+
+| Path | Purpose |
+| --- | --- |
+| `index.html` | The only page. It loads the stylesheets, KaTeX, the topic data scripts and the view scripts in a fixed order. |
+| `assets/css/` | Design tokens, base rules, two-column layout, sidebar, content cards and print styles. |
+| `assets/js/main.js` | Boot sequence: normalise → render → KaTeX pass → navigation → print. |
+| `assets/js/render.js` | Turns topic data into chapters, subtopics and content cards, and adds the per-chapter Print button. |
+| `assets/js/nav.js` | Builds the sidebar outline, desktop collapse, mobile drawer and scroll tracking. |
+| `assets/js/math.js` | Wraps the KaTeX globals to render display and inline mathematics. |
+| `assets/js/print.js` | Per-chapter printing (the Print button opens the print dialog) and print cleanup. |
+| `assets/js/html.js` | Shared HTML escaping helper used by the renderer and the sidebar. |
+| `assets/js/data/manifest.js` | Fixed syllabus order (topic 01–25, then the practical appendix), topic lookup and the two navigation groups. |
+| `assets/js/data/schema.js` | Normalisation and validation of the topic data contract. |
+| `assets/js/data/topics/` | 25 syllabus topics (`topic-01.js` … `topic-25.js`) and the practical-skills appendix (`appendix-practical.js`). |
+| `docs/content-schema.md` | The authoritative content contract: fields, block types, math rules and writing rules. |
+| `vendor/katex/` | Vendored KaTeX 0.16.22 (scripts, stylesheet and fonts) so the site works without a CDN. |
+| `.nojekyll` | Keeps GitHub Pages from running Jekyll over the static files. |
+
+There is no build step and no package manager. Every file in the repository is served exactly as it is stored.
+
+## Open the site
+
+Double-click `index.html`, or drag it into any modern browser. The page runs from the local file system with no server, no install and no network access: all scripts, styles and KaTeX files are plain local files loaded with relative paths.
+
+You can equally serve the folder over HTTP if you prefer:
+
+```sh
+cd /path/to/Physics-Review
+python -m http.server 8000
+```
+
+Then open <http://localhost:8000/>. Deep links such as `#topic-12` work in both modes.
+
+All KaTeX files are loaded from the vendored folder with relative paths, so formulas render from `file://` as well; the page never needs jsDelivr. If the vendored folder is missing, formulas fall back to plain TeX text.
+
+## Deploy to GitHub Pages
+
+1. Push the repository to GitHub (the default branch, usually `main`).
+2. In **Settings → Pages**, set **Source** to *Deploy from a branch*, choose the branch and the repository root (`/`), then save.
+3. Wait for the published URL, then open `https://<account>.github.io/<repository>/`.
+
+All asset links are relative and the page has no server-side routing, so the site works under that sub-path unchanged. `.nojekyll` is already present and must stay in the repository root so GitHub serves the `assets/` and `vendor/` directories untouched.
+
+## Update or add syllabus content
+
+1. Edit one topic file in `assets/js/data/topics/topic-XX.js` (or `appendix-practical.js`). Each file registers one plain data object on `window.PR_TOPICS`, for example `window.PR_TOPICS["topic-01"] = { … };`, and contains no functions or DOM access.
+2. Follow `docs/content-schema.md`: the five block types are `p`, `def`, `formula`, `facts` and `table`; inline math uses `$…$`, display math uses `$$…$$`, and `formula.tex` is bare TeX rendered in display mode. Use escaped backslashes inside JavaScript strings (`"\\frac"`).
+3. Keep identifiers stable and unique: topic ids are `topic-01` … `topic-25`, the appendix is `appendix-practical`, subtopics follow the syllabus numbering (for example `t12-2`). Navigation order comes from `assets/js/data/manifest.js`, so change it there only when adding or removing a topic.
+4. Reload the page and check the chapter, its subtopics, its Summary and the sidebar links. A topic file that is not listed in `index.html` is never loaded; a topic object without an entry in the manifest order is skipped with one console warning.
+
+Unknown block types are dropped with a single console warning; missing fields degrade to empty values instead of crashing the page. `docs/content-schema.md` is the single source of truth for field names and allowed content.
+
+## KaTeX: vendored versus CDN
+
+KaTeX 0.16.22 is bundled in `vendor/katex/` (`katex.min.css`, `katex.min.js`, `auto-render.min.js` and the fonts). `index.html` references them directly, before every site script, so the page works offline and from `file://`.
+
+To switch to the CDN permanently, replace those references in the `<head>` and at the top of the body in `index.html` with the jsDelivr URLs for the same KaTeX version, and remove the versions in `vendor/katex/`. Keep the version identical across the stylesheet and both scripts.
+
+## Printing
+
+Each chapter heading has a plain-text **Print** button. It hides the rest of the site, keeps only that chapter and its Summary, and opens the browser print dialog on a white page with black text. Printing the whole page with the browser's own command also works: chapters start on fresh pages and the sidebar is omitted.
+
+## License and attribution
+
+Syllabus topic titles and numbering follow the Cambridge International AS & A Level Physics 9702 syllabus (2025–2027). KaTeX is distributed under the MIT license; its license file is kept in `vendor/katex/LICENSE`.

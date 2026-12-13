@@ -1,0 +1,75 @@
+{
+  "coldLast": {
+    "anchor": "pa-4",
+    "before": {
+      "scrollHeight": 112781,
+      "scrollY": 0,
+      "anchorOffset": "32px"
+    },
+    "after": {
+      "top": 32,
+      "expected": 32,
+      "deviation": 0,
+      "scrollY": 203317,
+      "scrollHeight": 205667,
+      "anchorClass": false,
+      "hash": "#pa-4"
+    }
+  },
+  "middle": {
+    "anchor": "t14-3",
+    "after": {
+      "top": 32,
+      "expected": 32,
+      "deviation": 0,
+      "scrollY": 102872,
+      "scrollHeight": 205667,
+      "anchorClass": false,
+      "hash": "#t14-3"
+    }
+  },
+  "doubleClick": {
+    "anchor": "pa-2",
+    "first": {
+      "top": 32,
+      "expected": 32,
+      "deviation": 0,
+      "scrollY": 199380,
+      "scrollHeight": 205667,
+      "anchorClass": false,
+      "hash": "#pa-2"
+    },
+    "second": {
+      "top": 32,
+      "expected": 32,
+      "deviation": 0,
+      "scrollY": 199380,
+      "scrollHeight": 205667,
+      "anchorClass": true,
+      "hash": "#pa-2"
+    }
+  },
+  "mobileDrawer": {
+    "anchor": "t25-3",
+    "after": {
+      "top": 60,
+      "expected": 60,
+      "deviation": 0,
+      "scrollY": 281943,
+      "scrollHeight": 298516,
+      "anchorClass": false,
+      "hash": "#t25-3"
+    }
+  },
+  "deepLink": {
+    "after": {
+      "top": 32,
+      "expected": 32,
+      "deviation": 0,
+      "scrollY": 194254,
+      "scrollHeight": 205667,
+      "anchorClass": false,
+      "hash": "#t25-3"
+    }
+  }
+}

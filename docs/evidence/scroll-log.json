@@ -1,0 +1,111 @@
+{
+  "desktop": {
+    "firstPaintNoTransition": true,
+    "noTransitionClassNow": false,
+    "scrollBehavior": "smooth",
+    "sidebarTransition": "0.2s, 0.2s",
+    "sidebarTransitionTiming": "cubic-bezier(0.2, 0.7, 0.2, 1), cubic-bezier(0.2, 0.7, 0.2, 1)",
+    "contentTransition": "0.2s, 0.2s",
+    "contentTransitionProperty": "margin-left, width",
+    "collapseTransition": "0.2s, 0.2s, 0.2s, 0.2s",
+    "collapseOpacity": "0.8",
+    "chapterContentVisibility": "auto",
+    "chapterContainIntrinsicSize": "auto 4000px",
+    "chapterScrollMarginTop": "32px",
+    "overflowAnchor": "none",
+    "logs": []
+  },
+  "collapseScroll": 42422,
+  "collapseScrollAfter": 42422,
+  "collapseImmediateScroll": 42422,
+  "collapseState": {
+    "bodyClass": true,
+    "sidebarWidth": 64,
+    "contentLeft": 64,
+    "text": "Show contents"
+  },
+  "screenshots": [
+    "docs/evidence/scroll-collapsed.png",
+    "docs/evidence/scroll-desktop.png",
+    "docs/evidence/scroll-mobile.png"
+  ],
+  "scrollSpy": [
+    {
+      "topic": "topic-06",
+      "active": "topic-06",
+      "activeSubtopic": "t06-1",
+      "attempt": 0
+    },
+    {
+      "topic": "topic-15",
+      "active": "topic-15",
+      "activeSubtopic": "t15-1",
+      "attempt": 0
+    },
+    {
+      "topic": "topic-22",
+      "active": "topic-22",
+      "activeSubtopic": "t22-1",
+      "attempt": 0
+    }
+  ],
+  "reduced": {
+    "matches": true,
+    "scrollBehavior": "auto",
+    "sidebarTransition": "0s",
+    "contentTransition": "0s"
+  },
+  "deepLink": {
+    "hash": "#topic-20",
+    "chapterTop": 32,
+    "headingTop": 127,
+    "activeTopic": "topic-20",
+    "scrollMarginTop": "32px"
+  },
+  "widths": {
+    "360": {
+      "chapters": 26,
+      "subtopics": 80,
+      "katexErrors": 0,
+      "innerWidth": 360,
+      "scrollWidth": 360,
+      "noHorizontalOverflow": true
+    },
+    "390": {
+      "chapters": 26,
+      "subtopics": 80,
+      "katexErrors": 0,
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "noHorizontalOverflow": true
+    },
+    "700": {
+      "chapters": 26,
+      "subtopics": 80,
+      "katexErrors": 0,
+      "innerWidth": 700,
+      "scrollWidth": 700,
+      "noHorizontalOverflow": true
+    },
+    "1440": {
+      "chapters": 26,
+      "subtopics": 80,
+      "katexErrors": 0,
+      "innerWidth": 1440,
+      "scrollWidth": 1425,
+      "noHorizontalOverflow": true
+    }
+  },
+  "print": {
+    "printed": 1,
+    "contentVisibility": "visible",
+    "containIntrinsicSize": "none",
+    "visibleChapters": [
+      "topic-12"
+    ],
+    "bodyBackground": "rgb(255, 255, 255)",
+    "bodyColor": "rgb(17, 17, 17)",
+    "chapterHeight": 3223,
+    "pdfPages": 5
+  }
+}

@@ -1,0 +1,40 @@
+:root {
+  color-scheme: dark;
+
+  /* Monochrome surfaces plus a single accent hue for emphasis. */
+  --bg: #0a0a0c;
+  --surface: #131317;
+  --surface-2: #1a1a20;
+  --line: #26262e;
+  --fg: #e9e9ee;
+  --fg-muted: #a0a0ac;
+  --fg-dim: #6e6e7a;
+  --accent: #8fb5ff;
+
+  /* Spacing scale: every margin, padding and gap refers to these steps. */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+  --s8: 64px;
+  --s9: 96px;
+
+  --gutter: var(--s6);
+  --read-max: 68ch;
+  --sidebar-width: clamp(240px, 20vw, 300px);
+  --anchor-offset: var(--s6);
+
+  --font-sans: 'Inter', 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  --fs-body: 17px;
+  --lh-body: 1.65;
+  --fs-h1: 40px;
+  --fs-h1-sm: 30px;
+  --fs-h2: 24px;
+  --fs-h3: 19px;
+  --fs-nav: 14.5px;
+  --fs-small: 13px;
+}

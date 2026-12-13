@@ -1,0 +1,134 @@
+html,
+body {
+  overflow-x: hidden;
+}
+
+body {
+  --shell-gutter: var(--s6);
+}
+
+.content,
+.site-footer {
+  margin-left: var(--sidebar-width);
+  transition:
+    margin-left 200ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    width 200ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.content {
+  width: calc(100% - var(--sidebar-width));
+  max-width: none;
+  padding: var(--s8) var(--shell-gutter) var(--s9);
+  outline: none;
+}
+
+.chapter,
+.render-error {
+  width: 100%;
+  max-width: var(--read-max);
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.chapter + .chapter {
+  margin-top: var(--s8);
+  padding-top: var(--s8);
+  border-top: 1px solid var(--line);
+}
+
+.chapter__header {
+  margin-bottom: var(--s7);
+}
+
+.chapter__body {
+  display: grid;
+  gap: var(--s7);
+}
+
+.chapter-summary {
+  margin-top: var(--s6);
+}
+
+.subtopic__blocks {
+  display: grid;
+  gap: var(--s5);
+  margin-top: var(--s5);
+}
+
+.content-card {
+  min-width: 0;
+  padding: var(--s5);
+  border: 1px solid var(--line);
+  border-radius: var(--s2);
+  background: var(--surface);
+}
+
+.site-footer {
+  padding: var(--s6) var(--shell-gutter) var(--s7);
+  border-top: 1px solid var(--line);
+  color: var(--fg-dim);
+  font-size: var(--fs-small);
+}
+
+.site-footer p,
+.noscript-message {
+  max-width: var(--read-max);
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.render-error {
+  margin-bottom: var(--s6);
+  padding: var(--s4);
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.noscript-message {
+  position: fixed;
+  inset: var(--s4) var(--s4) auto;
+  z-index: 40;
+  padding: var(--s4);
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+body.sidebar-collapsed {
+  --sidebar-width: var(--s8);
+}
+
+body.drawer-open {
+  overflow: hidden;
+}
+
+@media (min-width: 861px) {
+  body {
+    --shell-gutter: var(--s7);
+  }
+}
+
+@media (max-width: 860px) {
+  :root {
+    --anchor-offset: calc(var(--s3) + var(--s7) + env(safe-area-inset-top, 0px));
+  }
+
+  body,
+  body.sidebar-collapsed {
+    --sidebar-width: 0px;
+  }
+
+  .content {
+    padding-top: calc(var(--anchor-offset) + var(--s6));
+  }
+
+  .site-footer {
+    padding-top: var(--s5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .content,
+  .site-footer {
+    transition: none;
+  }
+}

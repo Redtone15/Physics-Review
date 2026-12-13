@@ -1,0 +1,275 @@
+.content {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+
+.chapter__marker {
+  margin-bottom: var(--s3);
+  color: var(--accent);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.chapter__header h2 {
+  font-size: var(--fs-h2);
+}
+
+.chapter__title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s4);
+}
+
+.chapter__title-row h2 {
+  min-width: 0;
+}
+
+.chapter-print {
+  flex: 0 0 auto;
+  margin-left: auto;
+  padding: var(--s1) var(--s2);
+  border: 0;
+  border-radius: var(--s1);
+  background: transparent;
+  color: var(--fg-dim);
+  font-size: var(--fs-small);
+  letter-spacing: 0.02em;
+  transition: color 120ms ease, filter 120ms ease;
+}
+
+.chapter-print:hover {
+  color: var(--fg);
+  filter: brightness(1.15);
+}
+
+.subtopic {
+  scroll-margin-top: var(--anchor-offset);
+}
+
+.chapter {
+  scroll-margin-top: var(--anchor-offset);
+  content-visibility: auto;
+  contain-intrinsic-size: auto 4000px;
+}
+
+/* While an anchor jump is in flight, every chapter is laid out with its real
+   height so the destination is not computed from contain-intrinsic estimates. */
+html.anchor-jump .chapter {
+  content-visibility: visible;
+}
+
+.subtopic__heading {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s3);
+}
+
+.subtopic__number {
+  flex: 0 0 auto;
+  color: var(--accent);
+  font-size: var(--fs-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.subtopic__heading h3 {
+  font-size: var(--fs-h3);
+}
+
+.content-paragraph {
+  max-width: 100%;
+}
+
+.definition {
+  border-left: 2px solid var(--line);
+}
+
+.definition__term {
+  margin-bottom: var(--s2);
+  color: var(--fg);
+  font-weight: 600;
+}
+
+.definition__text {
+  color: var(--fg-muted);
+  line-height: 1.6;
+}
+
+.formula {
+  background: var(--surface-2);
+}
+
+.formula__label {
+  margin-bottom: var(--s3);
+  color: var(--fg-muted);
+  font-size: var(--fs-small);
+  letter-spacing: 0.01em;
+}
+
+.formula__expression {
+  max-width: 100%;
+  padding: var(--s2) 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  /* Wide equations scroll inside this port instead of widening the page. */
+  contain: paint;
+}
+
+.formula__units {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s3);
+  margin-top: var(--s3);
+  padding-top: var(--s3);
+  border-top: 1px solid var(--line);
+  color: var(--fg-muted);
+  font-size: var(--fs-small);
+  flex-wrap: wrap;
+}
+
+.formula__units-label {
+  color: var(--fg-dim);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.facts,
+.chapter-summary__list {
+  list-style: none;
+}
+
+.facts {
+  display: grid;
+  gap: var(--s3);
+}
+
+.facts__item,
+.chapter-summary__list li {
+  position: relative;
+  padding-left: var(--s5);
+}
+
+.facts__item::before,
+.chapter-summary__list li::before {
+  position: absolute;
+  top: 0.75em;
+  left: var(--s1);
+  width: var(--s2);
+  height: 1px;
+  background: var(--fg-dim);
+  content: "";
+}
+
+.table-wrap {
+  padding: 0;
+  overflow-x: auto;
+  /* Wide tables scroll inside their card instead of widening the page. */
+  contain: paint;
+}
+
+.content-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.content-table th,
+.content-table td {
+  padding: var(--s3) var(--s4);
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.content-table th:first-child,
+.content-table td:first-child {
+  padding-left: var(--s5);
+}
+
+.content-table th:last-child,
+.content-table td:last-child {
+  padding-right: var(--s5);
+}
+
+.content-table th {
+  color: var(--fg-muted);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.content-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.chapter-summary__label {
+  margin-bottom: var(--s4);
+  font-size: var(--fs-h3);
+}
+
+.chapter-summary__list {
+  display: grid;
+  gap: var(--s3);
+  color: var(--fg-muted);
+}
+
+.content-pending {
+  margin: 0;
+  padding: var(--s5) 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  color: var(--fg-dim);
+  font-size: var(--fs-small);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Accent emphasis inside KaTeX output (\htmlClass{accent}{...}). */
+.accent,
+.katex .accent {
+  color: var(--accent);
+}
+
+.katex-display {
+  max-width: 100%;
+  margin: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  contain: paint;
+}
+
+.formula__expression .katex-display {
+  overflow: visible;
+  contain: none;
+}
+
+.katex {
+  font-size: 1.08em;
+}
+
+@media (max-width: 520px) {
+  .content-card {
+    padding: var(--s4);
+  }
+
+  .table-wrap {
+    padding: 0;
+  }
+
+  .subtopic__heading {
+    gap: var(--s2);
+  }
+
+  .content-table th:first-child,
+  .content-table td:first-child {
+    padding-left: var(--s4);
+  }
+
+  .content-table th:last-child,
+  .content-table td:last-child {
+    padding-right: var(--s4);
+  }
+}

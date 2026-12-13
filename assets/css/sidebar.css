@@ -1,0 +1,399 @@
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 20;
+  width: var(--sidebar-width);
+  overflow: hidden;
+  border-right: 1px solid var(--line);
+  background: var(--bg);
+  transition: width 200ms cubic-bezier(0.2, 0.7, 0.2, 1), transform 200ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.sidebar__inner {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.sidebar__brand {
+  display: flex;
+  flex: 0 0 auto;
+  min-height: var(--s9);
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--s1);
+  padding: var(--s5) var(--s5) var(--s4);
+  border-bottom: 1px solid var(--line);
+  color: var(--fg);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 120ms ease;
+}
+
+.sidebar__brand:hover {
+  color: var(--fg);
+  filter: brightness(1.1);
+}
+
+.sidebar__brand-title {
+  font-size: var(--fs-h3);
+  font-weight: 600;
+}
+
+.sidebar__brand-meta {
+  color: var(--fg-dim);
+  font-size: var(--fs-small);
+}
+
+.sidebar__brand,
+.sidebar__nav {
+  transition: opacity 200ms cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s linear;
+}
+
+.sidebar__nav {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: var(--s5) var(--s3) var(--s5);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+  font-size: var(--fs-nav);
+}
+
+/* The collapse control is plain text on the navigation text grid: same left
+   inset as a topic link, no border, no fill, no radius, no shadow. */
+.sidebar-collapse {
+  flex: 0 0 auto;
+  width: 100%;
+  margin: 0;
+  padding: var(--s3);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--fg-muted);
+  font-family: inherit;
+  font-size: var(--fs-small);
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  text-align: left;
+  opacity: 0.8;
+  transition:
+    color 200ms ease,
+    opacity 200ms ease,
+    padding 200ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    letter-spacing 200ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.sidebar-collapse:hover {
+  color: var(--fg);
+}
+
+.sidebar-collapse:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.nav-group + .nav-group {
+  margin-top: var(--s7);
+}
+
+.nav-group__label {
+  margin-bottom: var(--s3);
+  padding: 0 var(--s3);
+  color: var(--fg-dim);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.nav-group__list,
+.nav-subtopics {
+  padding: 0;
+  list-style: none;
+}
+
+.nav-group__list {
+  display: grid;
+  gap: var(--s1);
+}
+
+.nav-topic__row {
+  display: flex;
+  align-items: center;
+  gap: var(--s1);
+}
+
+.nav-topic-link {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  align-items: baseline;
+  gap: var(--s3);
+  min-width: 0;
+  padding: var(--s2) var(--s3);
+  border-radius: var(--s1);
+  color: var(--fg-muted);
+  line-height: 1.45;
+  text-decoration: none;
+  transition: color 120ms ease, background-color 120ms ease;
+}
+
+.nav-topic-link::before,
+.nav-subtopic-link::before {
+  position: absolute;
+  inset: var(--s1) auto var(--s1) 0;
+  width: 2px;
+  border-radius: 2px;
+  background: transparent;
+  content: "";
+  transition: background-color 120ms ease;
+}
+
+.nav-topic-link:hover,
+.nav-subtopic-link:hover {
+  background: transparent;
+  color: var(--fg);
+  filter: none;
+}
+
+.nav-topic-link:hover::before,
+.nav-subtopic-link:hover::before {
+  background: var(--line);
+}
+
+.nav-topic-link:focus-visible,
+.nav-subtopic-link:focus-visible,
+.nav-topic__toggle:focus-visible,
+.sidebar__brand:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+/* The current chapter keeps neutral text with an accent rail and number; the
+   current subtopic carries the full accent emphasis. */
+.nav-topic-link.is-active {
+  background: transparent;
+  color: var(--fg);
+}
+
+.nav-topic-link.is-active::before {
+  background: var(--accent);
+}
+
+.nav-topic-link__number {
+  flex: 0 0 var(--s5);
+  min-width: var(--s5);
+  color: var(--fg-dim);
+  font-size: var(--fs-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.nav-topic-link.is-active .nav-topic-link__number {
+  color: var(--accent);
+}
+
+.nav-topic-link__title {
+  min-width: 0;
+}
+
+.nav-topic__toggle {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: var(--s5);
+  height: var(--s5);
+  border: 0;
+  border-radius: var(--s1);
+  background: transparent;
+  color: var(--fg-dim);
+  transition: color 120ms ease, background-color 120ms ease;
+}
+
+.nav-topic__toggle:hover {
+  background: transparent;
+  color: var(--fg);
+}
+
+.nav-topic__chevron {
+  width: var(--s2);
+  height: var(--s2);
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform 160ms ease;
+}
+
+.nav-topic.is-open .nav-topic__chevron {
+  transform: rotate(45deg);
+}
+
+/* Height and opacity only: the list collapses in place without moving the row. */
+.nav-subtopics {
+  max-height: 0;
+  margin: 0 0 var(--s1) calc(var(--s5) + var(--s2));
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height 180ms ease, opacity 160ms ease;
+}
+
+.nav-subtopics.is-open {
+  max-height: 40rem;
+  opacity: 1;
+}
+
+.nav-subtopic-link {
+  position: relative;
+  display: flex;
+  gap: var(--s2);
+  padding: var(--s2) var(--s3);
+  color: var(--fg-dim);
+  font-size: var(--fs-small);
+  line-height: 1.45;
+  text-decoration: none;
+  transition: color 120ms ease, background-color 120ms ease;
+}
+
+.nav-subtopic-link__number {
+  flex: 0 0 auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.nav-subtopic-link__title {
+  min-width: 0;
+}
+
+.nav-subtopic-link.is-active {
+  background: transparent;
+  color: var(--accent);
+}
+
+.nav-subtopic-link.is-active::before {
+  background: var(--accent);
+}
+
+/* Desktop: the drawer opener does not exist; the in-sidebar text control does. */
+.sidebar-toggle {
+  display: none;
+}
+
+.sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+  background: var(--bg);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease;
+}
+
+.sidebar-backdrop.is-visible {
+  opacity: 0.8;
+  pointer-events: auto;
+}
+
+body.sidebar-collapsed .sidebar__brand,
+body.sidebar-collapsed .sidebar__nav {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 200ms cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s linear 200ms;
+}
+
+/* Collapsed: the same control stays in place as a vertical text label. */
+body.sidebar-collapsed .sidebar-collapse {
+  width: auto;
+  align-self: center;
+  padding: var(--s3) var(--s1);
+  letter-spacing: 0.08em;
+  opacity: 1;
+  text-align: center;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+@media (max-width: 860px) {
+  .sidebar,
+  body.sidebar-collapsed .sidebar {
+    top: var(--anchor-offset);
+    width: min(320px, calc(100vw - var(--s7)));
+    transform: translateX(-100%);
+    pointer-events: none;
+  }
+
+  .sidebar.sidebar--open {
+    transform: translateX(0);
+    pointer-events: auto;
+  }
+
+  .sidebar__inner {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .sidebar__brand {
+    padding-top: calc(var(--s5) + env(safe-area-inset-top));
+  }
+
+  body.sidebar-collapsed .sidebar__brand,
+  body.sidebar-collapsed .sidebar__nav {
+    visibility: visible;
+  }
+
+  .sidebar-collapse {
+    display: none;
+  }
+
+  /* Mobile: a text-only strip flush with the top edge, not a floating button. */
+  .sidebar-toggle {
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    height: var(--anchor-offset);
+    padding: 0 var(--s6);
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+    background: var(--bg);
+    color: var(--fg-muted);
+    font-family: inherit;
+    font-size: var(--fs-small);
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+    text-align: left;
+  }
+
+  .sidebar-toggle:hover {
+    color: var(--fg);
+  }
+
+  .sidebar-toggle:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar,
+  .sidebar-backdrop,
+  .nav-topic-link,
+  .nav-subtopic-link,
+  .nav-topic__toggle,
+  .nav-subtopics,
+  .nav-topic__chevron,
+  .sidebar-collapse,
+  .sidebar-toggle,
+  .sidebar__brand,
+  .sidebar__nav {
+    transition: none;
+  }
+}

@@ -1,0 +1,199 @@
+@media print {
+  @page {
+    margin: 14mm;
+  }
+
+  /* Paper output is light: white page, near-black text, hairline rules. */
+  :root {
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --surface-2: #ffffff;
+    --line: #c8c8d0;
+    --fg: #111111;
+    --fg-muted: #333333;
+    --fg-dim: #555555;
+    --accent: #111111;
+  }
+
+  html,
+  body {
+    background: #ffffff;
+    color: #111111;
+  }
+
+  body,
+  .content {
+    font-size: 10.5pt;
+    line-height: 1.5;
+  }
+
+  /* Everything that only exists on screen. */
+  .sidebar,
+  .sidebar-toggle,
+  .sidebar-toggle[data-state="open"],
+  .sidebar-toggle[data-state="closed"],
+  .sidebar-toggle[data-state="expanded"],
+  .sidebar-toggle[data-state="collapsed"],
+  .sidebar-backdrop,
+  .site-footer,
+  .chapter-print,
+  .noscript-message,
+  .render-error {
+    display: none;
+  }
+
+  .content,
+  .site-footer {
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* One chapter per print job: keep only the requested chapter and its summary. */
+  body.print-mode .chapter:not(.is-printable) {
+    display: none;
+  }
+
+  body.print-mode .chapter.is-printable {
+    break-before: auto;
+  }
+
+  /* A full-document print keeps the page break between chapters. */
+  .chapter {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    content-visibility: visible;
+    contain-intrinsic-size: none;
+    break-before: page;
+  }
+
+  .chapter:first-child {
+    break-before: auto;
+  }
+
+  .chapter + .chapter {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  /* Tighter print rhythm than the screen layout. */
+  .chapter__header {
+    margin-bottom: var(--s4);
+  }
+
+  .chapter__body {
+    gap: var(--s4);
+  }
+
+  .subtopic {
+    scroll-margin-top: 0;
+  }
+
+  .subtopic__blocks {
+    gap: var(--s3);
+    margin-top: var(--s2);
+  }
+
+  .content-card {
+    padding: var(--s3);
+    border-color: var(--line);
+    border-radius: 0;
+    background: var(--surface);
+  }
+
+  .chapter-summary {
+    margin-top: var(--s3);
+    border-color: var(--line);
+  }
+
+  .chapter__header h2 {
+    font-size: 16pt;
+    line-height: 1.2;
+  }
+
+  .subtopic__heading h3,
+  .chapter-summary__label {
+    font-size: 11.5pt;
+    line-height: 1.3;
+  }
+
+  .chapter__marker,
+  .subtopic__number,
+  .formula__label,
+  .formula__units-label {
+    font-size: 8.5pt;
+  }
+
+  .chapter-summary__list,
+  .facts {
+    gap: var(--s2);
+  }
+
+  /* Wide tables must fit the paper instead of scrolling off the page. */
+  .table-wrap {
+    padding: 0;
+    overflow: visible;
+    contain: none;
+  }
+
+  .content-table {
+    width: 100%;
+    font-size: 9pt;
+  }
+
+  .content-table th,
+  .content-table td {
+    padding: var(--s2);
+  }
+
+  /* Wide equations print in full rather than inside a scroll port. */
+  .formula__expression {
+    padding: 0;
+    overflow: visible;
+    contain: none;
+  }
+
+  .formula__expression .katex-display,
+  .katex-display {
+    overflow: visible;
+    contain: none;
+  }
+
+  .katex {
+    font-size: 1em;
+  }
+
+  /* Avoid tearing cards, headings and list items across pages. */
+  .content-card,
+  .chapter__header,
+  .subtopic__heading,
+  .chapter-summary,
+  .facts__item,
+  .chapter-summary__list li {
+    break-inside: avoid;
+  }
+
+  .chapter__header,
+  .subtopic__heading {
+    break-after: avoid;
+  }
+
+  .content-table tr {
+    break-inside: avoid;
+  }
+
+  a {
+    color: var(--fg);
+    text-decoration: none;
+  }
+
+  p,
+  li {
+    orphans: 3;
+    widows: 3;
+  }
+}
