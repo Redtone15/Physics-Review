@@ -51,14 +51,6 @@
 
 .chapter {
   scroll-margin-top: var(--anchor-offset);
-  content-visibility: auto;
-  contain-intrinsic-size: auto 4000px;
-}
-
-/* While an anchor jump is in flight, every chapter is laid out with its real
-   height so the destination is not computed from contain-intrinsic estimates. */
-html.anchor-jump .chapter {
-  content-visibility: visible;
 }
 
 .subtopic__heading {
