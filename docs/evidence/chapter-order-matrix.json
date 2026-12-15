@@ -1,0 +1,872 @@
+{
+  "baseline": {
+    "rows": [
+      {
+        "id": "topic-01",
+        "title": "Physical quantities and units",
+        "top": 94.19
+      },
+      {
+        "id": "topic-02",
+        "title": "Kinematics",
+        "top": 9516.86
+      },
+      {
+        "id": "topic-03",
+        "title": "Dynamics",
+        "top": 16707.25
+      },
+      {
+        "id": "topic-04",
+        "title": "Forces, density and pressure",
+        "top": 24666.61
+      },
+      {
+        "id": "topic-05",
+        "title": "Work, energy and power",
+        "top": 31133.14
+      },
+      {
+        "id": "topic-06",
+        "title": "Deformation of solids",
+        "top": 38128.61
+      },
+      {
+        "id": "topic-07",
+        "title": "Waves",
+        "top": 45020.31
+      },
+      {
+        "id": "topic-08",
+        "title": "Superposition",
+        "top": 55924.91
+      },
+      {
+        "id": "topic-09",
+        "title": "Electricity",
+        "top": 63535.38
+      },
+      {
+        "id": "topic-10",
+        "title": "D.C. circuits",
+        "top": 71143.95
+      },
+      {
+        "id": "topic-11",
+        "title": "Particle physics",
+        "top": 78308.5
+      },
+      {
+        "id": "topic-12",
+        "title": "Motion in a circle",
+        "top": 85642.63
+      },
+      {
+        "id": "topic-13",
+        "title": "Gravitational fields",
+        "top": 92333.88
+      },
+      {
+        "id": "topic-14",
+        "title": "Temperature",
+        "top": 99646.86
+      },
+      {
+        "id": "topic-15",
+        "title": "Ideal gases",
+        "top": 106147.72
+      },
+      {
+        "id": "topic-16",
+        "title": "Thermodynamics",
+        "top": 112756.41
+      },
+      {
+        "id": "topic-17",
+        "title": "Oscillations",
+        "top": 120466.8
+      },
+      {
+        "id": "topic-18",
+        "title": "Electric fields",
+        "top": 129176.19
+      },
+      {
+        "id": "topic-19",
+        "title": "Capacitance",
+        "top": 140058.53
+      },
+      {
+        "id": "topic-20",
+        "title": "Magnetic fields",
+        "top": 148265.39
+      },
+      {
+        "id": "topic-21",
+        "title": "Alternating currents",
+        "top": 158806.63
+      },
+      {
+        "id": "topic-22",
+        "title": "Quantum physics",
+        "top": 166132.52
+      },
+      {
+        "id": "topic-23",
+        "title": "Nuclear physics",
+        "top": 175169.78
+      },
+      {
+        "id": "topic-24",
+        "title": "Medical physics",
+        "top": 182416.66
+      },
+      {
+        "id": "topic-25",
+        "title": "Astronomy and cosmology",
+        "top": 190022.38
+      },
+      {
+        "id": "appendix-practical",
+        "title": "Practical skills",
+        "top": 197422.69
+      }
+    ],
+    "links": [
+      {
+        "id": "topic-01",
+        "title": "Physical quantities and units"
+      },
+      {
+        "id": "topic-02",
+        "title": "Kinematics"
+      },
+      {
+        "id": "topic-03",
+        "title": "Dynamics"
+      },
+      {
+        "id": "topic-04",
+        "title": "Forces, density and pressure"
+      },
+      {
+        "id": "topic-05",
+        "title": "Work, energy and power"
+      },
+      {
+        "id": "topic-06",
+        "title": "Deformation of solids"
+      },
+      {
+        "id": "topic-07",
+        "title": "Waves"
+      },
+      {
+        "id": "topic-08",
+        "title": "Superposition"
+      },
+      {
+        "id": "topic-09",
+        "title": "Electricity"
+      },
+      {
+        "id": "topic-10",
+        "title": "D.C. circuits"
+      },
+      {
+        "id": "topic-11",
+        "title": "Particle physics"
+      },
+      {
+        "id": "topic-12",
+        "title": "Motion in a circle"
+      },
+      {
+        "id": "topic-13",
+        "title": "Gravitational fields"
+      },
+      {
+        "id": "topic-14",
+        "title": "Temperature"
+      },
+      {
+        "id": "topic-15",
+        "title": "Ideal gases"
+      },
+      {
+        "id": "topic-16",
+        "title": "Thermodynamics"
+      },
+      {
+        "id": "topic-17",
+        "title": "Oscillations"
+      },
+      {
+        "id": "topic-18",
+        "title": "Electric fields"
+      },
+      {
+        "id": "topic-19",
+        "title": "Capacitance"
+      },
+      {
+        "id": "topic-20",
+        "title": "Magnetic fields"
+      },
+      {
+        "id": "topic-21",
+        "title": "Alternating currents"
+      },
+      {
+        "id": "topic-22",
+        "title": "Quantum physics"
+      },
+      {
+        "id": "topic-23",
+        "title": "Nuclear physics"
+      },
+      {
+        "id": "topic-24",
+        "title": "Medical physics"
+      },
+      {
+        "id": "topic-25",
+        "title": "Astronomy and cosmology"
+      },
+      {
+        "id": "appendix-practical",
+        "title": "Practical skills"
+      }
+    ],
+    "innerWidth": 1440,
+    "innerHeight": 900,
+    "theme": "dark",
+    "pageScale": 1
+  },
+  "combos": [
+    {
+      "theme": "dark",
+      "width": 360,
+      "zoom": 0.9,
+      "ok": true,
+      "chapters": 26,
+      "first": {
+        "id": "topic-01",
+        "title": "Physical quantities and units",
+        "top": 122.19
+      },
+      "last": {
+        "id": "appendix-practical",
+        "title": "Practical skills",
+        "top": 312496.59
+      }
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "zoom": 1,
+      "ok": true,
+      "chapters": 26,
+      "first": {
+        "id": "topic-01",
+        "title": "Physical quantities and units",
+        "top": 122.19
+      },
+      "last": {
+        "id": "appendix-practical",
+        "title": "Practical skills",
+        "top": 312496.59
+      }
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "zoom": 1.25,
+      "ok": true,
+      "chapters": 26,
+      "first": {
+        "id": "topic-01",
+        "title": "Physical quantities and units",
+        "top": 122.19
+      },
+      "last": {
+        "id": "appendix-practical",
+        "title": "Practical skills",
+        "top": 312496.59
+      }
+    },
+    {
+      "theme": "dark",
+      "width": 390,
+      "zoom": 0.9,
+      "ok": true,
+      "chapters": 26,
+      "first": {
+        "id": "topic-01",
+        "title": "Physical quantities and units",
+        "top": 122.19
+      },
+      "last": {
+        "id": "appendix-practical",
+        "title": "Practical skills",
+        "top": 290443
+      }
+    },
+    {
+      "theme": "dark",
+      "width": 390,
+      "zoom": 1,
+      "ok": true,
+      "chapters": 26,
+      "first": {
+        "id": "topic-01",
+        "title": "Physical quantities and units",
+        "top": 122.19
+      },
+      "last": {
+        "id": "appendix-practical",
+        "title": "Practical skills",
+        "top": 290443
+      }
+    },
+    {
+      "theme": "dark",
+      "width": 390,
+      "zoom": 1.25,
+      "ok": true,
+      "chapters": 26,
+      "first": {
+        "id": "topic-01",
+        "title": "Physical quantities and units",
+        "top": 122.19
+      },
+      "last": {
+        "id": "appendix-practical",
+        "title": "Practical skills",
+        "top": 290443
+      }
+    },
+    {
+      "theme": "dark",
+      "width": 700,
+      "zoom": 0.9,
+      "ok": true,
+      "chapters": 26,
+      "first": {
+        "id": "topic-01",
+        "title": "Physical quantities and units",
+        "top": 122.19
+      },
+      "last": {
+        "id": "appendix-practical",
+        "title": "Practical skills",
+        "top": 203856.05
+      }
+    },
+    {
+      "theme": "dark",
+      "width": 700,
+      "zoom": 1,
+      "ok": true,
+      "chapters": 26,
+      "first": {
+        "id": "topic-01",
+        "title": "Physical quantities and units",
+        "top": 122.19
+      },
+      "last": {
+        "id": "appendix-practical",
+        "title": "Practical skills",
+        "top": 203856.05
+      }
+    },
+    {
+      "theme": "dark",
+      "width": 700,
+      "zoom": 1.25,
+      "ok": true,
+      "chapters": 26,
+      "first": {
+        "id": "topic-01",
+        "title": "Physical quantities and units",
+        "top": 122.19
+      },
+      "last": {
+        "id": "appendix-practical",
+        "title": "Practical skills",
+        "top": 203856.05
+      }
+    },
+    {
+      "theme": "dark",
+      "width": 860,
+      "zoom": 0.9,
+      "ok": true,
+      "chapters": 26,
+      "first": {
+        "id": "topic-01",
+        "title": "Physical quantities and units",
+        "top": 122.19
+      },
+      "last": {
+        "id": "appendix-practical",
+        "title": "Practical skills",
+        "top": 197435.69
+      }
+    },
+    {
+      "theme": "dark",
+      "width": 860,
+      "zoom": 1,
+      "ok": true,
+      "chapters": 26,
+      "first": {
+        "id": "topic-01",
+        "title": "Physical quantities and units",
+        "top": 122.19
+      },
+      "last": {
+        "id": "appendix-practical",
+        "title": "Practical skills",
+        "top": 197435.69
+      }
+    },
+    {
+      "theme": "dark",
+      "width": 860,
+      "zoom": 1.25,
+      "ok": true,
+      "chapters": 26,
+      "first": {
+        "id": "topic-01",
+        "title": "Physical quantities and units",
+        "top": 122.19
+      },
+      "last": {
+        "id": "appendix-practical",
+        "title": "Practical skills",
+        "top": 197435.69
+      }
+    },
+    {
+      "theme": "dark",
+      "width": 1024,
+      "zoom": 0.9,
+      "ok": true,
+      "chapters": 26,
+      "first": {
+        "id": "topic-01",
+        "title": "Physical quantities and units",
+        "top": 94.19
+      },
+      "last": {
+        "id": "appendix-practical",
+        "title": "Practical skills",
+        "top": 198164.16
+      }
+    },
+    {
+      "theme": "dark",
+      "width": 1024,
+      "zoom": 1,
+      "ok": true,
+      "chapters": 26,
+      "first": {
+        "id": "topic-01",
+        "title": "Physical quantities and units",
+        "top": 94.19
+      },
+      "last": {
+        "id": "appendix-practical",
+        "title": "Practical skills",
+        "top": 198164.16
+      }
+    },
+    {
+      "theme": "dark",
+      "width": 1024,
+      "zoom": 1.25,
+      "ok": true,
+      "chapters": 26,
+      "first": {
+        "id": "topic-01",
+        "title": "Physical quantities and units",
+        "top": 94.19
+      },
+      "last": {
+        "id": "appendix-practical",
+        "title": "Practical skills",
+        "top": 198164.16
+      }
+    },
+    {
+      "theme": "dark",
+      "width": 1440,
+      "zoom": 0.9,
+      "ok": true,
+      "chapters": 26,
+      "first": {
+        "id": "topic-01",
+        "title": "Physical quantities and units",
+        "top": 94.19
+      },
+      "last": {
+        "id": "appendix-practical",
+        "title": "Practical skills",
+        "top": 197422.69
+      }
+    },
+    {
+      "theme": "dark",
+      "width": 1440,
+      "zoom": 1,
+      "ok": true,
+      "chapters": 26,
+      "first": {
+        "id": "topic-01",
+        "title": "Physical quantities and units",
+        "top": 94.19
+      },
+      "last": {
+        "id": "appendix-practical",
+        "title": "Practical skills",
+        "top": 197422.69
+      }
+    },
+    {
+      "theme": "dark",
+      "width": 1440,
+      "zoom": 1.25,
+      "ok": true,
+      "chapters": 26,
+      "first": {
+        "id": "topic-01",
+        "title": "Physical quantities and units",
+        "top": 94.19
+      },
+      "last": {
+        "id": "appendix-practical",
+        "title": "Practical skills",
+        "top": 197422.69
+      }
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "zoom": 0.9,
+      "ok": true,
+      "chapters": 26,
+      "first": {
+        "id": "topic-01",
+        "title": "Physical quantities and units",
+        "top": 122.19
+      },
+      "last": {
+        "id": "appendix-practical",
+        "title": "Practical skills",
+        "top": 312496.59
+      }
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "zoom": 1,
+      "ok": true,
+      "chapters": 26,
+      "first": {
+        "id": "topic-01",
+        "title": "Physical quantities and units",
+        "top": 122.19
+      },
+      "last": {
+        "id": "appendix-practical",
+        "title": "Practical skills",
+        "top": 312496.59
+      }
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "zoom": 1.25,
+      "ok": true,
+      "chapters": 26,
+      "first": {
+        "id": "topic-01",
+        "title": "Physical quantities and units",
+        "top": 122.19
+      },
+      "last": {
+        "id": "appendix-practical",
+        "title": "Practical skills",
+        "top": 312496.59
+      }
+    },
+    {
+      "theme": "light",
+      "width": 390,
+      "zoom": 0.9,
+      "ok": true,
+      "chapters": 26,
+      "first": {
+        "id": "topic-01",
+        "title": "Physical quantities and units",
+        "top": 122.19
+      },
+      "last": {
+        "id": "appendix-practical",
+        "title": "Practical skills",
+        "top": 290443
+      }
+    },
+    {
+      "theme": "light",
+      "width": 390,
+      "zoom": 1,
+      "ok": true,
+      "chapters": 26,
+      "first": {
+        "id": "topic-01",
+        "title": "Physical quantities and units",
+        "top": 122.19
+      },
+      "last": {
+        "id": "appendix-practical",
+        "title": "Practical skills",
+        "top": 290443
+      }
+    },
+    {
+      "theme": "light",
+      "width": 390,
+      "zoom": 1.25,
+      "ok": true,
+      "chapters": 26,
+      "first": {
+        "id": "topic-01",
+        "title": "Physical quantities and units",
+        "top": 122.19
+      },
+      "last": {
+        "id": "appendix-practical",
+        "title": "Practical skills",
+        "top": 290443
+      }
+    },
+    {
+      "theme": "light",
+      "width": 700,
+      "zoom": 0.9,
+      "ok": true,
+      "chapters": 26,
+      "first": {
+        "id": "topic-01",
+        "title": "Physical quantities and units",
+        "top": 122.19
+      },
+      "last": {
+        "id": "appendix-practical",
+        "title": "Practical skills",
+        "top": 203856.05
+      }
+    },
+    {
+      "theme": "light",
+      "width": 700,
+      "zoom": 1,
+      "ok": true,
+      "chapters": 26,
+      "first": {
+        "id": "topic-01",
+        "title": "Physical quantities and units",
+        "top": 122.19
+      },
+      "last": {
+        "id": "appendix-practical",
+        "title": "Practical skills",
+        "top": 203856.05
+      }
+    },
+    {
+      "theme": "light",
+      "width": 700,
+      "zoom": 1.25,
+      "ok": true,
+      "chapters": 26,
+      "first": {
+        "id": "topic-01",
+        "title": "Physical quantities and units",
+        "top": 122.19
+      },
+      "last": {
+        "id": "appendix-practical",
+        "title": "Practical skills",
+        "top": 203856.05
+      }
+    },
+    {
+      "theme": "light",
+      "width": 860,
+      "zoom": 0.9,
+      "ok": true,
+      "chapters": 26,
+      "first": {
+        "id": "topic-01",
+        "title": "Physical quantities and units",
+        "top": 122.19
+      },
+      "last": {
+        "id": "appendix-practical",
+        "title": "Practical skills",
+        "top": 197435.69
+      }
+    },
+    {
+      "theme": "light",
+      "width": 860,
+      "zoom": 1,
+      "ok": true,
+      "chapters": 26,
+      "first": {
+        "id": "topic-01",
+        "title": "Physical quantities and units",
+        "top": 122.19
+      },
+      "last": {
+        "id": "appendix-practical",
+        "title": "Practical skills",
+        "top": 197435.69
+      }
+    },
+    {
+      "theme": "light",
+      "width": 860,
+      "zoom": 1.25,
+      "ok": true,
+      "chapters": 26,
+      "first": {
+        "id": "topic-01",
+        "title": "Physical quantities and units",
+        "top": 122.19
+      },
+      "last": {
+        "id": "appendix-practical",
+        "title": "Practical skills",
+        "top": 197435.69
+      }
+    },
+    {
+      "theme": "light",
+      "width": 1024,
+      "zoom": 0.9,
+      "ok": true,
+      "chapters": 26,
+      "first": {
+        "id": "topic-01",
+        "title": "Physical quantities and units",
+        "top": 94.19
+      },
+      "last": {
+        "id": "appendix-practical",
+        "title": "Practical skills",
+        "top": 198164.16
+      }
+    },
+    {
+      "theme": "light",
+      "width": 1024,
+      "zoom": 1,
+      "ok": true,
+      "chapters": 26,
+      "first": {
+        "id": "topic-01",
+        "title": "Physical quantities and units",
+        "top": 94.19
+      },
+      "last": {
+        "id": "appendix-practical",
+        "title": "Practical skills",
+        "top": 198164.16
+      }
+    },
+    {
+      "theme": "light",
+      "width": 1024,
+      "zoom": 1.25,
+      "ok": true,
+      "chapters": 26,
+      "first": {
+        "id": "topic-01",
+        "title": "Physical quantities and units",
+        "top": 94.19
+      },
+      "last": {
+        "id": "appendix-practical",
+        "title": "Practical skills",
+        "top": 198164.16
+      }
+    },
+    {
+      "theme": "light",
+      "width": 1440,
+      "zoom": 0.9,
+      "ok": true,
+      "chapters": 26,
+      "first": {
+        "id": "topic-01",
+        "title": "Physical quantities and units",
+        "top": 94.19
+      },
+      "last": {
+        "id": "appendix-practical",
+        "title": "Practical skills",
+        "top": 197422.69
+      }
+    },
+    {
+      "theme": "light",
+      "width": 1440,
+      "zoom": 1,
+      "ok": true,
+      "chapters": 26,
+      "first": {
+        "id": "topic-01",
+        "title": "Physical quantities and units",
+        "top": 94.19
+      },
+      "last": {
+        "id": "appendix-practical",
+        "title": "Practical skills",
+        "top": 197422.69
+      }
+    },
+    {
+      "theme": "light",
+      "width": 1440,
+      "zoom": 1.25,
+      "ok": true,
+      "chapters": 26,
+      "first": {
+        "id": "topic-01",
+        "title": "Physical quantities and units",
+        "top": 94.19
+      },
+      "last": {
+        "id": "appendix-practical",
+        "title": "Practical skills",
+        "top": 197422.69
+      }
+    }
+  ],
+  "failures": [],
+  "screenshots": [
+    "docs/evidence/chapter-order-1440.png"
+  ],
+  "summary": {
+    "combos": 36,
+    "failedCombos": 0,
+    "chapters": 26,
+    "sidebarLinks": 26,
+    "baselineOrderStrict": true,
+    "baselineTitlesMatch": true
+  }
+}
