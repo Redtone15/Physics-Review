@@ -8,6 +8,14 @@
   var activeChapter = null;
   var activeAfterPrint = null;
 
+  function completeRendering() {
+    try {
+      if (window.PR_RENDER) window.PR_RENDER.forceComplete();
+    } catch (error) {
+      console.warn("[print] Unable to complete rendering before printing.", error);
+    }
+  }
+
   function clearPrintMode() {
     document.body.classList.remove(PRINT_MODE_CLASS);
     if (activeChapter) activeChapter.classList.remove(PRINTABLE_CLASS);
@@ -15,6 +23,7 @@
   }
 
   function printChapter(chapter) {
+    completeRendering();
     clearPrintMode();
     activeChapter = chapter;
     chapter.classList.add(PRINTABLE_CLASS);
@@ -51,6 +60,7 @@
 
     // A stale printable state must never survive into a later print job.
     window.addEventListener("beforeprint", function () {
+      completeRendering();
       document.body.classList.remove("drawer-open");
       var backdrop = document.getElementById("sidebar-backdrop");
       if (backdrop) {

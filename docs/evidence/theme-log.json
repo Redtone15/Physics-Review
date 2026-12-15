@@ -1,0 +1,250 @@
+{
+  "contrast": {},
+  "tabs": {},
+  "dark": {
+    "theme": "dark",
+    "tokens": {
+      "bg": "#0a0a0c",
+      "fg": "#e9e9ee",
+      "muted": "#a0a0ac",
+      "accent": "#8fb5ff"
+    },
+    "resolved": {
+      "bg": "rgb(10, 10, 12)",
+      "fg": "rgb(233, 233, 238)",
+      "muted": "rgb(160, 160, 172)",
+      "accent": "rgb(143, 181, 255)"
+    },
+    "contrast": {
+      "fgOnBg": 16.35,
+      "mutedOnBg": 7.65,
+      "accentOnBg": 9.63
+    }
+  },
+  "control": {
+    "display": "block",
+    "text": "Light",
+    "ariaPressed": "false",
+    "ariaLabel": "Switch to light theme",
+    "width": 33
+  },
+  "light": {
+    "theme": "light",
+    "tokens": {
+      "bg": "#fbfbfd",
+      "fg": "#14161b",
+      "muted": "#565c6b",
+      "accent": "#2563eb"
+    },
+    "resolved": {
+      "bg": "rgb(251, 251, 253)",
+      "fg": "rgb(20, 22, 27)",
+      "muted": "rgb(86, 92, 107)",
+      "accent": "rgb(37, 99, 235)"
+    },
+    "contrast": {
+      "fgOnBg": 17.51,
+      "mutedOnBg": 6.47,
+      "accentOnBg": 5
+    }
+  },
+  "afterSwitch": {
+    "theme": "light",
+    "stored": "light",
+    "controlText": "Dark",
+    "ariaPressed": "true",
+    "katexColor": "rgb(20, 22, 27)",
+    "bodyColor": "rgb(20, 22, 27)",
+    "bodyBackground": "rgb(251, 251, 253)"
+  },
+  "lightReload": {
+    "theme": "light",
+    "stored": "light",
+    "controlText": "Dark"
+  },
+  "darkReload": {
+    "theme": "dark",
+    "stored": null
+  },
+  "print": {
+    "printed": 1,
+    "theme": "light",
+    "contentVisibility": "visible",
+    "visibleChapters": [
+      "topic-12"
+    ],
+    "bodyBackground": "rgb(255, 255, 255)",
+    "bodyColor": "rgb(17, 17, 17)",
+    "tokens": {
+      "bg": "#ffffff",
+      "fg": "#111111"
+    },
+    "pdfPages": 5
+  },
+  "widths": {
+    "360": {
+      "dark": {
+        "chapters": 26,
+        "subtopics": 80,
+        "katexErrors": 0,
+        "rawDollarNodes": 0,
+        "noHorizontalOverflow": true,
+        "scrollWidth": 360,
+        "innerWidth": 360,
+        "theme": "dark",
+        "themeControlDisplay": "inline-block",
+        "sidebarToggleDisplay": "flex"
+      },
+      "light": {
+        "chapters": 26,
+        "subtopics": 80,
+        "katexErrors": 0,
+        "rawDollarNodes": 0,
+        "noHorizontalOverflow": true,
+        "scrollWidth": 360,
+        "innerWidth": 360,
+        "theme": "light",
+        "themeControlDisplay": "inline-block",
+        "sidebarToggleDisplay": "flex"
+      }
+    },
+    "390": {
+      "dark": {
+        "chapters": 26,
+        "subtopics": 80,
+        "katexErrors": 0,
+        "rawDollarNodes": 0,
+        "noHorizontalOverflow": true,
+        "scrollWidth": 390,
+        "innerWidth": 390,
+        "theme": "dark",
+        "themeControlDisplay": "inline-block",
+        "sidebarToggleDisplay": "flex"
+      },
+      "light": {
+        "chapters": 26,
+        "subtopics": 80,
+        "katexErrors": 0,
+        "rawDollarNodes": 0,
+        "noHorizontalOverflow": true,
+        "scrollWidth": 390,
+        "innerWidth": 390,
+        "theme": "light",
+        "themeControlDisplay": "inline-block",
+        "sidebarToggleDisplay": "flex"
+      }
+    },
+    "700": {
+      "dark": {
+        "chapters": 26,
+        "subtopics": 80,
+        "katexErrors": 0,
+        "rawDollarNodes": 0,
+        "noHorizontalOverflow": true,
+        "scrollWidth": 700,
+        "innerWidth": 700,
+        "theme": "dark",
+        "themeControlDisplay": "inline-block",
+        "sidebarToggleDisplay": "flex"
+      },
+      "light": {
+        "chapters": 26,
+        "subtopics": 80,
+        "katexErrors": 0,
+        "rawDollarNodes": 0,
+        "noHorizontalOverflow": true,
+        "scrollWidth": 700,
+        "innerWidth": 700,
+        "theme": "light",
+        "themeControlDisplay": "inline-block",
+        "sidebarToggleDisplay": "flex"
+      }
+    },
+    "1440": {
+      "dark": {
+        "chapters": 26,
+        "subtopics": 80,
+        "katexErrors": 0,
+        "rawDollarNodes": 0,
+        "noHorizontalOverflow": true,
+        "scrollWidth": 1425,
+        "innerWidth": 1440,
+        "theme": "dark",
+        "themeControlDisplay": "block",
+        "sidebarToggleDisplay": "none"
+      },
+      "light": {
+        "chapters": 26,
+        "subtopics": 80,
+        "katexErrors": 0,
+        "rawDollarNodes": 0,
+        "noHorizontalOverflow": true,
+        "scrollWidth": 1425,
+        "innerWidth": 1440,
+        "theme": "light",
+        "themeControlDisplay": "block",
+        "sidebarToggleDisplay": "none"
+      }
+    }
+  },
+  "screenshots": [
+    "docs/evidence/theme-dark.png",
+    "docs/evidence/theme-light.png",
+    "docs/evidence/theme-light-mobile.png"
+  ],
+  "firstPaint": {
+    "light": {
+      "firstPaint": {
+        "theme": "light",
+        "background": "rgb(251, 251, 253)",
+        "color": "rgb(0, 0, 0)"
+      },
+      "theme": "light",
+      "stored": "light"
+    },
+    "dark": {
+      "firstPaint": {
+        "theme": "dark",
+        "background": "rgb(10, 10, 12)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "theme": "dark",
+      "stored": null
+    }
+  },
+  "themeSwitch": {
+    "start": {
+      "theme": "light",
+      "stored": "light",
+      "transitionClass": true,
+      "text": "Dark",
+      "ariaPressed": "true"
+    },
+    "end": {
+      "transitionClass": false,
+      "theme": "light"
+    },
+    "reduced": {
+      "theme": "light",
+      "transitionClass": false,
+      "reduced": true
+    }
+  },
+  "controls": {
+    "desktop": {
+      "display": "block",
+      "offsetParent": true,
+      "text": "Dark",
+      "paddingLeft": "0px",
+      "border": "0px",
+      "background": "rgba(0, 0, 0, 0)",
+      "boxShadow": "none"
+    },
+    "mobile": {
+      "display": "none",
+      "offsetParent": false,
+      "footerDisplay": "none",
+      "sidebarToggleDisplay": "flex"
+    }
+  }
+}

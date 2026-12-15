@@ -1,0 +1,18 @@
+﻿{
+    "generatedAt":  "2026-12-14T23:53:15.5990668+08:00",
+    "normalization":  "clone #content, remove all data-math-rendered attributes, outerHTML.replace(/\u003e\\\\s+\u003c/g,\u0027\u003e\u003c\u0027), SHA-256 UTF-8",
+    "baseline":  {
+                     "url":  "file:///C:/Users/ruiha/AppData/Local/Temp/pr-perf-baseline-snapshot/index.html",
+                     "markedElements":  0,
+                     "withoutMarkersSha256":  "33471c50202ea24aef11e25fbe125da4b4454a81953e8e75c87603d80b86f5e4",
+                     "withoutMarkersBytes":  2590102
+                 },
+    "after":  {
+                  "url":  "file:///C:/Users/ruiha/AppData/Local/Temp/pr-perf-after-snapshot/index.html",
+                  "markedElements":  26,
+                  "withoutMarkersSha256":  "33471c50202ea24aef11e25fbe125da4b4454a81953e8e75c87603d80b86f5e4",
+                  "withoutMarkersBytes":  2590102
+              },
+    "equivalent":  true
+}
+

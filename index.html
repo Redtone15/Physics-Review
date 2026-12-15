@@ -1,9 +1,21 @@
 <!doctype html>
-<html lang="en" class="no-transition">
+<html lang="en" class="no-transition" data-theme="dark">
   <head>
     <meta charset="utf-8">
+    <script>
+      // Apply the stored theme before any stylesheet paints, so there is no flash.
+      (function () {
+        var stored = null;
+        try {
+          stored = localStorage.getItem("pr:theme");
+        } catch (error) {
+          stored = null;
+        }
+        document.documentElement.setAttribute("data-theme", stored === "light" ? "light" : "dark");
+      })();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="color-scheme" content="dark">
+    <meta name="color-scheme" content="dark light">
     <meta name="description" content="CIE A-Level Physics 9702 syllabus reference for 2026–2027.">
     <title>CIE A-Level Physics 9702 — Syllabus Reference</title>
     <link rel="icon" href="data:,">
@@ -26,7 +38,10 @@
           <span class="sidebar__brand-meta">2026–2027 syllabus</span>
         </a>
         <nav id="navigation" class="sidebar__nav" aria-label="Topics"></nav>
-        <button id="sidebar-collapse" class="sidebar-collapse" type="button" aria-controls="sidebar" aria-expanded="true">Hide contents</button>
+        <div class="sidebar__footer">
+          <button id="sidebar-collapse" class="sidebar-collapse" type="button" aria-controls="sidebar" aria-expanded="true">Hide contents</button>
+          <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to light theme">Light</button>
+        </div>
       </div>
     </aside>
 
@@ -79,6 +94,7 @@
     <script src="./assets/js/math.js"></script>
     <script src="./assets/js/nav.js"></script>
     <script src="./assets/js/print.js"></script>
+    <script src="./assets/js/theme.js"></script>
     <script src="./assets/js/main.js"></script>
   </body>
 </html>

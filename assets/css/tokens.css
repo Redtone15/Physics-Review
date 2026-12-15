@@ -38,3 +38,17 @@
   --fs-nav: 14.5px;
   --fs-small: 13px;
 }
+
+/* Light theme: the same monochrome structure with a single blue accent. */
+html[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #fbfbfd;
+  --surface: #f2f3f7;
+  --surface-2: #e9ebf1;
+  --line: #d7dae3;
+  --fg: #14161b;
+  --fg-muted: #565c6b;
+  --fg-dim: #878da0;
+  --accent: #2563eb;
+}

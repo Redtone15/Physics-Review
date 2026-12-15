@@ -200,12 +200,199 @@
     );
   }
 
-  function renderAll(topics) {
-    var container = document.getElementById("content");
-    if (!container) return;
-    var list = Array.isArray(topics) ? topics : [];
-    container.innerHTML = list.map(renderChapter).join("");
+  var CHUNK_BUDGET_MS = 8;
+  var container = null;
+  var queue = [];
+  var queueIndex = 0;
+  var insertedCount = 0;
+  var callbacks = [];
+  var complete = false;
+  var failed = false;
+  var scheduled = false;
+  var scheduledKind = "";
+  var scheduledHandle = null;
+
+  function readHash() {
+    try {
+      return decodeURIComponent(location.hash.slice(1));
+    } catch (error) {
+      return "";
+    }
   }
 
-  window.PR_RENDER = Object.freeze({ renderAll: renderAll });
+  function chapterForAnchor(topics) {
+    var anchorId = readHash();
+    if (!anchorId) return null;
+    for (var i = 0; i < topics.length; i += 1) {
+      var topic = topics[i];
+      if (!topic || typeof topic !== "object") continue;
+      if (topic.id === anchorId) return topic;
+      var subtopics = Array.isArray(topic.subtopics) ? topic.subtopics : [];
+      for (var j = 0; j < subtopics.length; j += 1) {
+        if (subtopics[j] && subtopics[j].id === anchorId) return topic;
+      }
+    }
+    return null;
+  }
+
+  function insertChapter(topic) {
+    container.insertAdjacentHTML("beforeend", renderChapter(topic));
+    // The new chapter is appended last; reading firstChild.nextElementSibling
+    // would keep selecting the second chapter after the third insertion.
+    var chapter = container.lastElementChild;
+    if (!chapter) throw new Error("The chapter element was not created.");
+    window.PR_MATH.renderMathIn(chapter);
+  }
+
+  function drainCallbacks() {
+    var pending = callbacks;
+    callbacks = [];
+    pending.forEach(function (callback) {
+      try {
+        callback();
+      } catch (error) {
+        console.warn("[renderer] Completion callback failed.", error);
+      }
+    });
+  }
+
+  function markComplete() {
+    if (complete || failed || insertedCount !== queue.length) return;
+    complete = true;
+    document.documentElement.dataset.prBoot = "complete";
+    drainCallbacks();
+  }
+
+  function failAsync(error) {
+    if (failed) return;
+    failed = true;
+    cancelScheduled();
+    console.error("[renderer] Unable to finish rendering the syllabus reference.", error);
+  }
+
+  function runChunks(force) {
+    if (complete || failed) return;
+    scheduled = false;
+    scheduledKind = "";
+    scheduledHandle = null;
+    var started = performance.now();
+    try {
+      while (queueIndex < queue.length) {
+        if (queue[queueIndex] === null) {
+          queueIndex += 1;
+          continue;
+        }
+        var topic = queue[queueIndex];
+        queue[queueIndex] = null;
+        queueIndex += 1;
+        insertChapter(topic);
+        insertedCount += 1;
+        if (!force && queueIndex < queue.length && performance.now() - started >= CHUNK_BUDGET_MS) {
+          scheduleChunks();
+          return;
+        }
+      }
+      markComplete();
+    } catch (error) {
+      if (force) throw error;
+      failAsync(error);
+    }
+  }
+
+  function scheduleChunks() {
+    if (scheduled || complete || failed) return;
+    scheduled = true;
+    function run() {
+      runChunks(false);
+    }
+    if (window.scheduler && typeof window.scheduler.postTask === "function") {
+      scheduledKind = "postTask";
+      try {
+        window.scheduler.postTask(run, { priority: "background" });
+        return;
+      } catch (error) {
+        // Continue in this task so a failed postTask call cannot consume the budget.
+      }
+    }
+    if (typeof window.requestIdleCallback === "function") {
+      scheduledKind = "idle";
+      scheduledHandle = window.requestIdleCallback(run, { timeout: 1000 });
+      return;
+    }
+    scheduledKind = "timeout";
+    scheduledHandle = window.setTimeout(run, 0);
+  }
+
+  function cancelScheduled() {
+    if (!scheduled) return;
+    if (scheduledKind === "postTask") {
+      // The scheduled callback checks failed/complete and will not mutate the DOM.
+    } else if (scheduledKind === "idle" && typeof window.cancelIdleCallback === "function") {
+      window.cancelIdleCallback(scheduledHandle);
+    } else if (scheduledKind === "timeout") {
+      window.clearTimeout(scheduledHandle);
+    }
+    scheduled = false;
+    scheduledKind = "";
+    scheduledHandle = null;
+  }
+
+  function renderAll(topics) {
+    if (container) return;
+    container = document.getElementById("content");
+    if (!container) return;
+    var list = Array.isArray(topics) ? topics : [];
+    var anchorTopic = chapterForAnchor(list);
+    var firstTopic = null;
+    var remaining = [];
+    list.forEach(function (topic) {
+      if (!firstTopic && topic !== anchorTopic) firstTopic = topic;
+      else if (topic !== anchorTopic) remaining.push(topic);
+    });
+    queue = firstTopic ? [firstTopic] : [];
+    if (anchorTopic) queue.push(anchorTopic);
+    queue = queue.concat(remaining);
+    container.textContent = "";
+    if (!queue.length) {
+      markComplete();
+      return;
+    }
+    var topic = queue[0];
+    queue[0] = null;
+    queueIndex = 1;
+    insertChapter(topic);
+    insertedCount = 1;
+    if (queueIndex < queue.length) scheduleChunks();
+    else markComplete();
+  }
+
+  function whenComplete(callback) {
+    if (typeof callback !== "function") return;
+    if (complete) {
+      try {
+        callback();
+      } catch (error) {
+        console.warn("[renderer] Completion callback failed.", error);
+      }
+      return;
+    }
+    callbacks.push(callback);
+  }
+
+  function isComplete() {
+    return complete;
+  }
+
+  function forceComplete() {
+    if (complete || failed || !container) return;
+    cancelScheduled();
+    runChunks(true);
+  }
+
+  window.PR_RENDER = Object.freeze({
+    renderAll: renderAll,
+    whenComplete: whenComplete,
+    isComplete: isComplete,
+    forceComplete: forceComplete,
+  });
 })();

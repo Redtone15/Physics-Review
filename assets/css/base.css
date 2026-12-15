@@ -17,6 +17,22 @@ html.no-transition {
   transition: none;
 }
 
+/* Only during an explicit theme switch, colours cross-fade for 150ms. */
+html.theme-transition,
+html.theme-transition * {
+  transition:
+    background-color 150ms ease,
+    color 150ms ease,
+    border-color 150ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.theme-transition,
+  html.theme-transition * {
+    transition: none;
+  }
+}
+
 body,
 h1,
 h2,

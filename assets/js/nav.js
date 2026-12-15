@@ -156,10 +156,22 @@
 
     nav.innerHTML = buildNavigation();
 
+    // One-time index of the rendered links: scrolling then touches only the
+    // links whose state actually changes instead of every link in the tree.
+    function indexLinks(selector) {
+      var index = new Map();
+      [].slice.call(nav.querySelectorAll(selector)).forEach(function (link) {
+        var id = link.dataset.anchor;
+        if (id) index.set(id, link);
+      });
+      return index;
+    }
+
+    var topicLinkById = indexLinks(".nav-topic-link");
+    var subtopicLinkById = indexLinks(".nav-subtopic-link");
+
     var media = window.matchMedia(MOBILE_QUERY);
     var reducedMotion = window.matchMedia(REDUCED_MOTION_QUERY);
-    var topicLinks = [].slice.call(nav.querySelectorAll(".nav-topic-link"));
-    var subtopicLinks = [].slice.call(nav.querySelectorAll(".nav-subtopic-link"));
     var sections = [].slice.call(document.querySelectorAll(".chapter, .subtopic"));
     var chapters = sections.filter(function (section) {
       return section.classList.contains("chapter");
@@ -168,7 +180,42 @@
     var collapsed = readCollapsed();
     var drawerOpen = false;
     var currentTopicId = "";
+    var activeTopicId = "";
+    var activeSubtopicId = "";
+    var activeTopicLink = null;
+    var activeSubtopicLink = null;
+    var openTopicIds = new Set();
+    var documentHeight = 0;
+    var lastScrollY = -1;
+    var contentObserver = null;
     var programmaticJump = false;
+
+    function refreshDocumentHeight() {
+      documentHeight = document.documentElement.scrollHeight;
+    }
+
+    function setAttributeIfChanged(element, name, value) {
+      if (element.getAttribute(name) !== value) element.setAttribute(name, value);
+    }
+
+    function setAriaCurrent(link, active) {
+      if (!link) return;
+      if (active) {
+        if (link.getAttribute("aria-current") !== "location") {
+          link.setAttribute("aria-current", "location");
+        }
+      } else if (link.hasAttribute("aria-current")) {
+        link.removeAttribute("aria-current");
+      }
+    }
+
+    function clearActiveState(link) {
+      if (!link) return;
+      link.classList.remove("is-active");
+      setAriaCurrent(link, false);
+    }
+
+    refreshDocumentHeight();
 
     function topicTitle(topicId) {
       var topic = topicById.get(topicId);
@@ -182,22 +229,37 @@
     function setTopicOpen(topicId, open, options) {
       var exclusive = Boolean(options && options.exclusive);
       var persist = Boolean(options && options.persist);
+      var instant = Boolean(options && options.instant);
       if (exclusive && open) {
-        [].slice.call(nav.querySelectorAll(".nav-topic.is-open")).forEach(function (item) {
-          var otherId = item.dataset.navTopic;
-          if (otherId && otherId !== topicId) setTopicOpen(otherId, false);
+        openTopicIds.forEach(function (otherId) {
+          if (otherId !== topicId) setTopicOpen(otherId, false, { instant: instant });
         });
       }
       var item = topicItem(topicId);
       var list = item ? item.querySelector(".nav-subtopics") : null;
       if (!item || !list) return;
+      if (instant) {
+        // The list eases its max-height, and every frame of that animation costs
+        // a style recalculation. A scroll-driven switch opens or closes instantly
+        // so sweeping the page does not queue one animation per chapter; clicks
+        // and deep links keep the eased expansion.
+        list.style.transition = "none";
+      }
       list.classList.toggle("is-open", open);
       item.classList.toggle("is-open", open);
+      if (instant) {
+        // Adopt the new state before the stylesheet transition is restored.
+        void list.offsetHeight;
+        list.style.transition = "";
+      }
+      if (open) openTopicIds.add(topicId);
+      else openTopicIds.delete(topicId);
       if (persist) saveOpenTopic(open ? topicId : "");
       var button = item.querySelector(".nav-topic__toggle");
       if (button) {
-        button.setAttribute("aria-expanded", String(open));
-        button.setAttribute(
+        setAttributeIfChanged(button, "aria-expanded", String(open));
+        setAttributeIfChanged(
+          button,
           "aria-label",
           (open ? "Hide" : "Show") + " subtopics for " + topicTitle(topicId),
         );
@@ -283,7 +345,7 @@
       }
     }
 
-    function setActive(anchorId) {
+    function setActive(anchorId, options) {
       if (programmaticJump) return;
       var anchor = anchorId ? document.getElementById(anchorId) : null;
       if (!anchor) return;
@@ -292,40 +354,40 @@
       var topicId = chapter ? chapter.id : "";
       if (!topicId) return;
 
+      var subtopicId = anchor.classList.contains("subtopic") ? anchor.id : "";
+      var force = Boolean(options && options.force);
+      var scroll = Boolean(options && options.scroll);
+      // Nothing to repaint: leave the DOM untouched.
+      if (!force && topicId === activeTopicId && subtopicId === activeSubtopicId) return;
+
       if (topicId !== currentTopicId) {
         currentTopicId = topicId;
-        setTopicOpen(topicId, true, { exclusive: true });
+        setTopicOpen(topicId, true, { exclusive: true, instant: scroll });
       }
 
-      var activeSubtopicId = anchor.classList.contains("subtopic") ? anchor.id : "";
-
-      topicLinks.forEach(function (link) {
-        var active = link.dataset.anchor === topicId;
-        link.classList.toggle("is-active", active);
-        if (active && !activeSubtopicId) link.setAttribute("aria-current", "location");
-        else link.removeAttribute("aria-current");
-      });
-
-      subtopicLinks.forEach(function (link) {
-        var active = Boolean(activeSubtopicId) && link.dataset.anchor === activeSubtopicId;
-        link.classList.toggle("is-active", active);
-        if (active) link.setAttribute("aria-current", "location");
-        else link.removeAttribute("aria-current");
-      });
-
-      var activeLink = null;
-      if (activeSubtopicId) {
-        activeLink =
-          subtopicLinks.filter(function (link) {
-            return link.dataset.anchor === activeSubtopicId;
-          })[0] || null;
-      } else {
-        activeLink =
-          topicLinks.filter(function (link) {
-            return link.dataset.anchor === topicId;
-          })[0] || null;
+      if (force || topicId !== activeTopicId) {
+        var topicLink = topicLinkById.get(topicId) || null;
+        if (activeTopicLink && activeTopicLink !== topicLink) clearActiveState(activeTopicLink);
+        activeTopicLink = topicLink;
+        activeTopicId = topicId;
+        if (topicLink) topicLink.classList.add("is-active");
       }
-      ensureActiveVisible(activeLink);
+
+      if (force || subtopicId !== activeSubtopicId) {
+        var subtopicLink = subtopicId ? subtopicLinkById.get(subtopicId) || null : null;
+        if (activeSubtopicLink && activeSubtopicLink !== subtopicLink) {
+          clearActiveState(activeSubtopicLink);
+        }
+        activeSubtopicLink = subtopicLink;
+        activeSubtopicId = subtopicId;
+        if (subtopicLink) subtopicLink.classList.add("is-active");
+      }
+
+      // The chapter link only carries aria-current while no subtopic is current.
+      if (activeTopicLink) setAriaCurrent(activeTopicLink, !activeSubtopicId);
+      if (activeSubtopicLink) setAriaCurrent(activeSubtopicLink, true);
+
+      ensureActiveVisible(activeSubtopicLink || activeTopicLink);
     }
 
     function findCurrentSection(readingLine) {
@@ -344,25 +406,55 @@
       return result;
     }
 
-    function updateFromScroll() {
+    function isAtBottom() {
+      var scrollY = window.scrollY;
+      if (window.innerHeight + scrollY < documentHeight - 2) return false;
+      // The cached height can lag one layout change behind, so confirm it
+      // before committing to the bottom state. This read only runs near the end.
+      refreshDocumentHeight();
+      return window.innerHeight + scrollY >= documentHeight - 2;
+    }
+
+    function updateFromScroll(force) {
       if (!sections.length) return;
-      var reachedBottom =
-        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
-      if (reachedBottom && chapters.length) {
-        setActive(chapters[chapters.length - 1].id);
+      var scrollY = window.scrollY;
+      // Layout cannot move without a scroll or a resize/font change, which call
+      // back with force; skip the geometry probe when nothing moved.
+      if (!force && scrollY === lastScrollY) return;
+      lastScrollY = scrollY;
+      if (isAtBottom() && chapters.length) {
+        setActive(chapters[chapters.length - 1].id, { scroll: true });
         return;
       }
       var readingLine = Math.min(window.innerHeight * 0.3, 220);
       var current = findCurrentSection(readingLine);
-      if (current) setActive(current.id);
+      if (current) setActive(current.id, { scroll: true });
     }
 
     var pendingFrame = 0;
-    function scheduleUpdate() {
+    var pendingForce = false;
+    function scheduleUpdate(force) {
+      pendingForce = pendingForce || Boolean(force);
       if (pendingFrame) return;
       pendingFrame = requestAnimationFrame(function () {
         pendingFrame = 0;
-        updateFromScroll();
+        var forced = pendingForce;
+        pendingForce = false;
+        // Without a ResizeObserver the cached height can go stale, so fall back
+        // to reading it once per painted frame.
+        if (forced || !contentObserver) refreshDocumentHeight();
+        updateFromScroll(forced);
+      });
+    }
+
+    // Layout changes that do not move the reader only need a fresh height; the
+    // active entry is rebuilt on the next scroll or resize, as it always was.
+    var pendingHeightFrame = 0;
+    function scheduleHeightRefresh() {
+      if (pendingHeightFrame) return;
+      pendingHeightFrame = requestAnimationFrame(function () {
+        pendingHeightFrame = 0;
+        refreshDocumentHeight();
       });
     }
 
@@ -514,7 +606,9 @@
       if (!anchorId || !document.getElementById(anchorId)) return;
       event.preventDefault();
       if (media.matches) setDrawer(false, { returnFocus: true });
-      setActive(anchorId);
+      // A click always refreshes the highlight so ensureActiveVisible still runs
+      // when the reader re-picks the anchor that is already current.
+      setActive(anchorId, { force: true });
       scrollToAnchor(anchorId);
     });
 
@@ -526,13 +620,33 @@
       }
     }
 
-    window.addEventListener("scroll", scheduleUpdate, { passive: true });
-    window.addEventListener("resize", scheduleUpdate);
+    window.addEventListener("scroll", function () {
+      scheduleUpdate();
+    }, { passive: true });
+    window.addEventListener("resize", function () {
+      refreshDocumentHeight();
+      scheduleUpdate(true);
+    });
 
     media.addEventListener("change", function () {
       setDrawer(false);
-      updateFromScroll();
+      updateFromScroll(true);
     });
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready
+        .then(scheduleHeightRefresh)
+        .catch(function () {});
+    }
+
+    var content = document.getElementById("content");
+    if (content && typeof ResizeObserver === "function") {
+      // Chapters swap their contain-intrinsic placeholders for real heights as
+      // they render, which changes the document height mid-scroll. Refresh the
+      // cached value after layout rather than reading it on every frame.
+      contentObserver = new ResizeObserver(scheduleHeightRefresh);
+      contentObserver.observe(content);
+    }
 
     applyCollapsed(readCollapsed());
     setDrawer(false);
