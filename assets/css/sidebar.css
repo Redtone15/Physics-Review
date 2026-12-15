@@ -255,6 +255,14 @@
   opacity: 1;
 }
 
+/* A scroll-driven chapter switch must not animate its list: the navigation
+   script applies this hook class together with `is-open` for the frame that
+   commits the new height, and removes it on a later frame. The chevron keeps
+   its own rotation transition, exactly as before. */
+.nav-subtopics.is-instant {
+  transition: none;
+}
+
 .nav-subtopic-link {
   position: relative;
   display: flex;

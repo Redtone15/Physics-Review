@@ -5,15 +5,10 @@
   var OPEN_KEY = "pr:sidebar-open-chapter";
   var MOBILE_QUERY = "(max-width: 860px)";
   var REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
+  var INSTANT_CLASS = "is-instant";
 
   function escapeHtml(value) {
     return window.PR_HTML.escapeHtml(value);
-  }
-
-  function escapeSelector(value) {
-    return typeof CSS !== "undefined" && CSS.escape
-      ? CSS.escape(value)
-      : String(value).replace(/["\\]/g, "\\$&");
   }
 
   function readCollapsed() {
@@ -169,6 +164,25 @@
 
     var topicLinkById = indexLinks(".nav-topic-link");
     var subtopicLinkById = indexLinks(".nav-subtopic-link");
+    var firstTopicLink = nav.querySelector(".nav-topic-link");
+
+    // The topic rows are indexed once for the same reason: expanding or
+    // collapsing a chapter used to rescan the whole navigation subtree for its
+    // row, its list and its toggle, and rebuilt the same ARIA labels each time.
+    var topicIndex = new Map();
+    [].slice.call(nav.querySelectorAll("[data-nav-topic]")).forEach(function (item) {
+      var id = item.dataset.navTopic;
+      if (!id || topicIndex.has(id)) return;
+      var topic = topicById.get(id);
+      var title = topic ? topic.title : id;
+      topicIndex.set(id, {
+        item: item,
+        list: item.querySelector(".nav-subtopics"),
+        toggle: item.querySelector(".nav-topic__toggle"),
+        showLabel: "Show subtopics for " + title,
+        hideLabel: "Hide subtopics for " + title,
+      });
+    });
 
     var media = window.matchMedia(MOBILE_QUERY);
     var reducedMotion = window.matchMedia(REDUCED_MOTION_QUERY);
@@ -176,6 +190,7 @@
     var chapters = sections.filter(function (section) {
       return section.classList.contains("chapter");
     });
+    var navScroller = sidebar.querySelector(".sidebar__nav");
 
     var collapsed = readCollapsed();
     var drawerOpen = false;
@@ -198,6 +213,40 @@
       if (element.getAttribute(name) !== value) element.setAttribute(name, value);
     }
 
+    function setTextIfChanged(element, text) {
+      if (element.textContent !== text) element.textContent = text;
+    }
+
+    var instantLists = new Set();
+    var instantPassPending = false;
+
+    // The hook class removes the list transition for the frame that commits the
+    // new height, so a scroll-driven switch neither animates nor needs the
+    // synchronous reflow that used to adopt the state. It is dropped in a later
+    // frame, after that commit: the removal frame changes no value, so no
+    // transition can start from it.
+    function scheduleInstantClear() {
+      if (instantPassPending) return;
+      instantPassPending = true;
+      // Two frames, because the frame callback list is snapshotted per frame: a
+      // list marked during the clearing frame is never cleared by that pass.
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          instantPassPending = false;
+          instantLists.forEach(function (list) {
+            list.classList.remove(INSTANT_CLASS);
+          });
+          instantLists.clear();
+        });
+      });
+    }
+
+    function markInstant(list) {
+      list.classList.add(INSTANT_CLASS);
+      instantLists.add(list);
+      scheduleInstantClear();
+    }
+
     function setAriaCurrent(link, active) {
       if (!link) return;
       if (active) {
@@ -217,15 +266,6 @@
 
     refreshDocumentHeight();
 
-    function topicTitle(topicId) {
-      var topic = topicById.get(topicId);
-      return topic ? topic.title : topicId;
-    }
-
-    function topicItem(topicId) {
-      return nav.querySelector('[data-nav-topic="' + escapeSelector(topicId) + '"]');
-    }
-
     function setTopicOpen(topicId, open, options) {
       var exclusive = Boolean(options && options.exclusive);
       var persist = Boolean(options && options.persist);
@@ -235,49 +275,44 @@
           if (otherId !== topicId) setTopicOpen(otherId, false, { instant: instant });
         });
       }
-      var item = topicItem(topicId);
-      var list = item ? item.querySelector(".nav-subtopics") : null;
-      if (!item || !list) return;
+      var entry = topicIndex.get(topicId);
+      if (!entry || !entry.list) return;
+      var list = entry.list;
       if (instant) {
         // The list eases its max-height, and every frame of that animation costs
         // a style recalculation. A scroll-driven switch opens or closes instantly
         // so sweeping the page does not queue one animation per chapter; clicks
         // and deep links keep the eased expansion.
-        list.style.transition = "none";
+        markInstant(list);
+      } else if (list.classList.contains(INSTANT_CLASS)) {
+        // A direct toggle must animate even when a scroll-driven switch marked
+        // the same list within the last frames.
+        list.classList.remove(INSTANT_CLASS);
       }
       list.classList.toggle("is-open", open);
-      item.classList.toggle("is-open", open);
-      if (instant) {
-        // Adopt the new state before the stylesheet transition is restored.
-        void list.offsetHeight;
-        list.style.transition = "";
-      }
+      entry.item.classList.toggle("is-open", open);
       if (open) openTopicIds.add(topicId);
       else openTopicIds.delete(topicId);
       if (persist) saveOpenTopic(open ? topicId : "");
-      var button = item.querySelector(".nav-topic__toggle");
+      var button = entry.toggle;
       if (button) {
         setAttributeIfChanged(button, "aria-expanded", String(open));
-        setAttributeIfChanged(
-          button,
-          "aria-label",
-          (open ? "Hide" : "Show") + " subtopics for " + topicTitle(topicId),
-        );
+        setAttributeIfChanged(button, "aria-label", open ? entry.hideLabel : entry.showLabel);
       }
     }
 
     function syncToggle() {
       if (media.matches) {
-        toggle.textContent = drawerOpen ? "Close" : "Contents";
-        toggle.setAttribute("aria-expanded", String(drawerOpen));
-        toggle.setAttribute("aria-label", drawerOpen ? "Close contents" : "Open contents");
+        setTextIfChanged(toggle, drawerOpen ? "Close" : "Contents");
+        setAttributeIfChanged(toggle, "aria-expanded", String(drawerOpen));
+        setAttributeIfChanged(toggle, "aria-label", drawerOpen ? "Close contents" : "Open contents");
         return;
       }
-      toggle.setAttribute("aria-expanded", "false");
+      setAttributeIfChanged(toggle, "aria-expanded", "false");
       if (!collapse) return;
-      collapse.textContent = collapsed ? "Show contents" : "Hide contents";
-      collapse.setAttribute("aria-expanded", String(!collapsed));
-      collapse.setAttribute("aria-label", collapsed ? "Expand contents" : "Collapse contents");
+      setTextIfChanged(collapse, collapsed ? "Show contents" : "Hide contents");
+      setAttributeIfChanged(collapse, "aria-expanded", String(!collapsed));
+      setAttributeIfChanged(collapse, "aria-label", collapsed ? "Expand contents" : "Collapse contents");
     }
 
     function focusControl() {
@@ -286,9 +321,13 @@
     }
 
     function applyCollapsed(value) {
-      collapsed = Boolean(value);
+      var next = Boolean(value);
+      var changed = next !== collapsed;
+      collapsed = next;
       document.body.classList.toggle("sidebar-collapsed", collapsed);
-      saveCollapsed(collapsed);
+      // Only a real change needs the storage write; the initial call re-applies
+      // the preference that was just read back.
+      if (changed) saveCollapsed(collapsed);
       syncToggle();
     }
 
@@ -296,10 +335,10 @@
       var returnFocus = Boolean(options && options.returnFocus);
       if (!media.matches) {
         drawerOpen = false;
-        document.body.classList.remove("drawer-open");
-        backdrop.classList.remove("is-visible");
-        backdrop.setAttribute("aria-hidden", "true");
-        sidebar.classList.remove("sidebar--open");
+        document.body.classList.toggle("drawer-open", false);
+        backdrop.classList.toggle("is-visible", false);
+        setAttributeIfChanged(backdrop, "aria-hidden", "true");
+        sidebar.classList.toggle("sidebar--open", false);
         sidebar.inert = false;
         sidebar.removeAttribute("aria-hidden");
         syncToggle();
@@ -308,15 +347,14 @@
 
       if (open) {
         drawerOpen = true;
-        document.body.classList.add("drawer-open");
-        backdrop.classList.add("is-visible");
-        backdrop.setAttribute("aria-hidden", "false");
-        sidebar.classList.add("sidebar--open");
+        document.body.classList.toggle("drawer-open", true);
+        backdrop.classList.toggle("is-visible", true);
+        setAttributeIfChanged(backdrop, "aria-hidden", "false");
+        sidebar.classList.toggle("sidebar--open", true);
         sidebar.inert = false;
         sidebar.removeAttribute("aria-hidden");
         syncToggle();
-        var firstLink = nav.querySelector(".nav-topic-link");
-        if (firstLink) firstLink.focus({ preventScroll: true });
+        if (firstTopicLink) firstTopicLink.focus({ preventScroll: true });
         return;
       }
 
@@ -324,25 +362,44 @@
       var focused = document.activeElement;
       if (sidebar.contains(focused) && typeof focused.blur === "function") focused.blur();
       sidebar.inert = true;
-      sidebar.setAttribute("aria-hidden", "true");
-      document.body.classList.remove("drawer-open");
-      backdrop.classList.remove("is-visible");
-      backdrop.setAttribute("aria-hidden", "true");
-      sidebar.classList.remove("sidebar--open");
+      setAttributeIfChanged(sidebar, "aria-hidden", "true");
+      document.body.classList.toggle("drawer-open", false);
+      backdrop.classList.toggle("is-visible", false);
+      setAttributeIfChanged(backdrop, "aria-hidden", "true");
+      sidebar.classList.toggle("sidebar--open", false);
       syncToggle();
       if (returnFocus) focusControl();
     }
 
     function ensureActiveVisible(link) {
-      if (!link) return;
-      var scroller = sidebar.querySelector(".sidebar__nav");
-      if (!scroller) return;
+      if (!link || !navScroller) return;
+      // The scroll port never changes identity, so resolving it per call was a
+      // subtree query on the sidebar for every active-section change.
       var linkRect = link.getBoundingClientRect();
-      var panelRect = scroller.getBoundingClientRect();
+      var panelRect = navScroller.getBoundingClientRect();
       if (linkRect.top < panelRect.top + 8 || linkRect.bottom > panelRect.bottom - 8) {
         // Scrolls only the sidebar's own scroll port, never the page.
         link.scrollIntoView({ block: "nearest", inline: "nearest" });
       }
+    }
+
+    // The rendered chapters and subtopics never move once rendering completes,
+    // so the ancestor walk behind the active state is memoized per anchor id
+    // instead of running on every scroll update.
+    var anchorStateById = new Map();
+
+    function anchorState(anchor, anchorId) {
+      var known = anchorStateById.get(anchorId);
+      if (known) return known;
+      var chapter = anchor.closest(".chapter");
+      var state = {
+        topicId: chapter ? chapter.id : "",
+        subtopicId: anchor.classList.contains("subtopic") ? anchor.id : "",
+      };
+      // Only resolved anchors are remembered; anything else keeps the original
+      // per-call lookup.
+      if (state.topicId) anchorStateById.set(anchorId, state);
+      return state;
     }
 
     function setActive(anchorId, options) {
@@ -350,17 +407,27 @@
       var anchor = anchorId ? document.getElementById(anchorId) : null;
       if (!anchor) return;
 
-      var chapter = anchor.closest(".chapter");
-      var topicId = chapter ? chapter.id : "";
+      var state = anchorState(anchor, anchorId);
+      var topicId = state.topicId;
       if (!topicId) return;
 
-      var subtopicId = anchor.classList.contains("subtopic") ? anchor.id : "";
+      var subtopicId = state.subtopicId;
       var force = Boolean(options && options.force);
       var scroll = Boolean(options && options.scroll);
       // Nothing to repaint: leave the DOM untouched.
       if (!force && topicId === activeTopicId && subtopicId === activeSubtopicId) return;
 
-      if (topicId !== currentTopicId) {
+      var opensChapter = topicId !== currentTopicId;
+      if (!opensChapter) {
+        // The styles below only change the paint of the active entries, never
+        // their boxes, so the sidebar geometry is already final and can be read
+        // before those writes instead of flushing the styles they invalidate.
+        ensureActiveVisible(
+          (subtopicId ? subtopicLinkById.get(subtopicId) : null) || topicLinkById.get(topicId) || null,
+        );
+      }
+
+      if (opensChapter) {
         currentTopicId = topicId;
         setTopicOpen(topicId, true, { exclusive: true, instant: scroll });
       }
@@ -387,7 +454,9 @@
       if (activeTopicLink) setAriaCurrent(activeTopicLink, !activeSubtopicId);
       if (activeSubtopicLink) setAriaCurrent(activeSubtopicLink, true);
 
-      ensureActiveVisible(activeSubtopicLink || activeTopicLink);
+      // An expanded or collapsed list moves the links, so this read has to come
+      // after that write.
+      if (opensChapter) ensureActiveVisible(activeSubtopicLink || activeTopicLink);
     }
 
     function findCurrentSection(readingLine) {
@@ -588,9 +657,9 @@
       if (toggleButton && sidebar.contains(toggleButton)) {
         event.preventDefault();
         var topicId = toggleButton.dataset.toggle;
-        var list = topicItem(topicId) ? topicItem(topicId).querySelector(".nav-subtopics") : null;
-        if (list) {
-          setTopicOpen(topicId, !list.classList.contains("is-open"), {
+        var entry = topicIndex.get(topicId);
+        if (entry && entry.list) {
+          setTopicOpen(topicId, !entry.list.classList.contains("is-open"), {
             exclusive: true,
             persist: true,
           });
@@ -687,7 +756,7 @@
     // A manually expanded chapter survives reloads; it is restored after the
     // scroll position has chosen the chapter that is currently being read.
     var storedOpenTopic = readOpenTopic();
-    if (storedOpenTopic && topicItem(storedOpenTopic)) {
+    if (storedOpenTopic && topicIndex.has(storedOpenTopic)) {
       setTopicOpen(storedOpenTopic, true);
     }
   }

@@ -12,17 +12,33 @@
   }
 
   function stringList(value) {
-    return Array.isArray(value) ? value.filter(function (item) {
-      return typeof item === "string";
-    }) : [];
+    if (!Array.isArray(value)) return [];
+    var list = [];
+    for (var i = 0; i < value.length; i += 1) {
+      if (typeof value[i] === "string") list.push(value[i]);
+    }
+    return list;
   }
 
   function numberList(value) {
-    return Array.isArray(value)
-      ? value.filter(function (item) {
-          return typeof item === "number" && Number.isFinite(item);
-        })
-      : [];
+    if (!Array.isArray(value)) return [];
+    var list = [];
+    for (var i = 0; i < value.length; i += 1) {
+      var item = value[i];
+      if (typeof item === "number" && Number.isFinite(item)) list.push(item);
+    }
+    return list;
+  }
+
+  // One pass instead of filter(Array.isArray).map(stringList), which built an
+  // intermediate array for every table block.
+  function stringRows(value) {
+    if (!Array.isArray(value)) return [];
+    var rows = [];
+    for (var i = 0; i < value.length; i += 1) {
+      if (Array.isArray(value[i])) rows.push(stringList(value[i]));
+    }
+    return rows;
   }
 
   function warnUnknownBlock(topicId, subtopicId, type) {
@@ -55,13 +71,43 @@
         return {
           type: "table",
           head: stringList(block.head),
-          rows: Array.isArray(block.rows)
-            ? block.rows.filter(Array.isArray).map(stringList)
-            : [],
+          rows: stringRows(block.rows),
         };
       default:
         return null;
     }
+  }
+
+  function normalizeSubtopic(subtopic, index, topicId) {
+    var subtopicId = text(subtopic.id, topicId + "-subtopic-" + (index + 1));
+    var blocks = [];
+    if (Array.isArray(subtopic.blocks)) {
+      for (var i = 0; i < subtopic.blocks.length; i += 1) {
+        var block = normalizeBlock(subtopic.blocks[i], topicId, subtopicId);
+        if (block) blocks.push(block);
+      }
+    }
+    return {
+      id: subtopicId,
+      number: text(subtopic.number),
+      title: text(subtopic.title),
+      blocks: blocks,
+    };
+  }
+
+  // Filtering and normalizing happen in one pass, so no intermediate array is
+  // allocated per subtopic list. The fallback subtopic id counts records only,
+  // which matches the filter-then-map index the previous implementation used.
+  function normalizeSubtopics(value, topicId) {
+    if (!Array.isArray(value)) return [];
+    var subtopics = [];
+    var recordIndex = 0;
+    for (var i = 0; i < value.length; i += 1) {
+      if (!isRecord(value[i])) continue;
+      subtopics.push(normalizeSubtopic(value[i], recordIndex, topicId));
+      recordIndex += 1;
+    }
+    return subtopics;
   }
 
   /**
@@ -71,25 +117,6 @@
   function normalizeTopic(topic) {
     var source = isRecord(topic) ? topic : {};
     var id = text(source.id, "topic-unknown");
-    var subtopics = Array.isArray(source.subtopics)
-      ? source.subtopics.filter(isRecord).map(function (subtopic, index) {
-          var subtopicId = text(subtopic.id, id + "-subtopic-" + (index + 1));
-          var blocks = Array.isArray(subtopic.blocks)
-            ? subtopic.blocks
-                .map(function (block) {
-                  return normalizeBlock(block, id, subtopicId);
-                })
-                .filter(Boolean)
-            : [];
-
-          return {
-            id: subtopicId,
-            number: text(subtopic.number),
-            title: text(subtopic.title),
-            blocks: blocks,
-          };
-        })
-      : [];
 
     return {
       id: id,
@@ -98,7 +125,7 @@
       level: text(source.level),
       papers: numberList(source.papers),
       summary: stringList(source.summary),
-      subtopics: subtopics,
+      subtopics: normalizeSubtopics(source.subtopics, id),
     };
   }
 

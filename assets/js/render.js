@@ -172,11 +172,11 @@
     );
   }
 
-  function renderChapter(topic) {
-    var subtopics = Array.isArray(topic.subtopics) ? topic.subtopics : [];
-    var body = subtopics.length
-      ? subtopics.map(renderSubtopic).join("")
-      : '<p class="content-pending">Content pending</p>';
+  // A chapter is emitted in two halves so its subtopics can be appended one per
+  // unit of work. Concatenating this prefix, one renderSubtopic() result per
+  // subtopic and then this suffix yields exactly the markup the former
+  // single-shot renderChapter() produced.
+  function renderChapterStart(topic) {
     return (
       '<section class="chapter" id="' +
       escapeHtml(topic.id) +
@@ -192,19 +192,21 @@
       escapeHtml(topic.id) +
       '" aria-label="' +
       escapeHtml("Print " + topic.title) +
-      '">Print</button>\n      </div>\n    </header>\n    <div class="chapter__body">' +
-      body +
-      "</div>\n    " +
-      renderSummary(topic) +
-      "\n  </section>"
+      '">Print</button>\n      </div>\n    </header>\n    <div class="chapter__body"></div>'
     );
   }
 
+  function renderChapterEnd(topic) {
+    return "\n    " + renderSummary(topic) + "\n  ";
+  }
+
   var CHUNK_BUDGET_MS = 8;
+  var PENDING_BODY_MARKUP = '<p class="content-pending">Content pending</p>';
   var container = null;
   var queue = [];
   var queueIndex = 0;
   var insertedCount = 0;
+  var chapterJob = null;
   var callbacks = [];
   var complete = false;
   var failed = false;
@@ -235,13 +237,46 @@
     return null;
   }
 
-  function insertChapter(topic) {
-    container.insertAdjacentHTML("beforeend", renderChapter(topic));
+  // A chapter is built in three steps so no single task has to build, parse and
+  // typeset a whole chapter: the shell, one subtopic per unit of work, then the
+  // summary. Appending those pieces one after another produces the same DOM as
+  // inserting the former single-shot chapter markup once.
+  function openChapter(topic) {
+    container.insertAdjacentHTML("beforeend", renderChapterStart(topic));
     // The new chapter is appended last; reading firstChild.nextElementSibling
     // would keep selecting the second chapter after the third insertion.
     var chapter = container.lastElementChild;
     if (!chapter) throw new Error("The chapter element was not created.");
+    var body = chapter.lastElementChild;
+    if (!body) throw new Error("The chapter body element was not created.");
+    var subtopics = Array.isArray(topic.subtopics) ? topic.subtopics : [];
+    if (!subtopics.length) body.insertAdjacentHTML("beforeend", PENDING_BODY_MARKUP);
+    // Only the header exists at this point, so this pass covers the header text the
+    // former chapter-wide pass also covered, and the chapter keeps its readiness
+    // marker without render.js writing it.
     window.PR_MATH.renderMathIn(chapter);
+    chapterJob = {
+      topic: topic,
+      chapter: chapter,
+      body: body,
+      subtopics: subtopics,
+      nextSubtopic: 0,
+    };
+  }
+
+  function appendSubtopic(job) {
+    var subtopic = job.subtopics[job.nextSubtopic];
+    job.nextSubtopic += 1;
+    job.body.insertAdjacentHTML("beforeend", renderSubtopic(subtopic));
+    var subtopicElement = job.body.lastElementChild;
+    if (subtopicElement) window.PR_MATH.renderMathIn(subtopicElement);
+  }
+
+  function closeChapter(job) {
+    job.chapter.insertAdjacentHTML("beforeend", renderChapterEnd(job.topic));
+    var summary = job.chapter.lastElementChild;
+    // Math is typeset per subtopic, so the summary needs its own pass.
+    if (summary && summary !== job.body) window.PR_MATH.renderMathIn(summary);
   }
 
   function drainCallbacks() {
@@ -270,6 +305,33 @@
     console.error("[renderer] Unable to finish rendering the syllabus reference.", error);
   }
 
+  function hasPendingWork() {
+    return chapterJob !== null || queueIndex < queue.length;
+  }
+
+  // One bounded unit of work: open the next chapter, append one subtopic to the
+  // open chapter, or close the open chapter with its summary. Chapters are taken
+  // in queue order and their subtopics in source order, so the finished document
+  // keeps exactly the order the queue defines.
+  function performUnit() {
+    var job = chapterJob;
+    if (job) {
+      if (job.nextSubtopic < job.subtopics.length) {
+        appendSubtopic(job);
+        return;
+      }
+      closeChapter(job);
+      chapterJob = null;
+      insertedCount += 1;
+      return;
+    }
+    if (queueIndex >= queue.length) return;
+    var topic = queue[queueIndex];
+    queue[queueIndex] = null;
+    queueIndex += 1;
+    openChapter(topic);
+  }
+
   function runChunks(force) {
     if (complete || failed) return;
     scheduled = false;
@@ -277,17 +339,9 @@
     scheduledHandle = null;
     var started = performance.now();
     try {
-      while (queueIndex < queue.length) {
-        if (queue[queueIndex] === null) {
-          queueIndex += 1;
-          continue;
-        }
-        var topic = queue[queueIndex];
-        queue[queueIndex] = null;
-        queueIndex += 1;
-        insertChapter(topic);
-        insertedCount += 1;
-        if (!force && queueIndex < queue.length && performance.now() - started >= CHUNK_BUDGET_MS) {
+      while (hasPendingWork()) {
+        performUnit();
+        if (!force && hasPendingWork() && performance.now() - started >= CHUNK_BUDGET_MS) {
           scheduleChunks();
           return;
         }
@@ -357,12 +411,11 @@
       markComplete();
       return;
     }
-    var topic = queue[0];
-    queue[0] = null;
-    queueIndex = 1;
-    insertChapter(topic);
-    insertedCount = 1;
-    if (queueIndex < queue.length) scheduleChunks();
+    // The first chapter shell and its first subtopic go in synchronously so the
+    // first paint carries real content; every remaining unit is budgeted.
+    performUnit();
+    performUnit();
+    if (hasPendingWork()) scheduleChunks();
     else markComplete();
   }
 

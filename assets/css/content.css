@@ -38,12 +38,11 @@
   color: var(--fg-dim);
   font-size: var(--fs-small);
   letter-spacing: 0.02em;
-  transition: color 120ms ease, filter 120ms ease;
+  transition: color 120ms ease;
 }
 
 .chapter-print:hover {
   color: var(--fg);
-  filter: brightness(1.15);
 }
 
 .subtopic {
@@ -77,10 +76,6 @@ html.anchor-jump .chapter {
 
 .subtopic__heading h3 {
   font-size: var(--fs-h3);
-}
-
-.content-paragraph {
-  max-width: 100%;
 }
 
 .definition {
@@ -254,10 +249,6 @@ html.anchor-jump .chapter {
 @media (max-width: 520px) {
   .content-card {
     padding: var(--s4);
-  }
-
-  .table-wrap {
-    padding: 0;
   }
 
   .subtopic__heading {

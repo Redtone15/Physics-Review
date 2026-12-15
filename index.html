@@ -55,46 +55,53 @@
       <p class="noscript-message">JavaScript is required to display this syllabus reference.</p>
     </noscript>
 
-    <!-- KaTeX loads first so every later script can render mathematics. -->
-    <script src="./vendor/katex/katex.min.js"></script>
-    <script src="./vendor/katex/auto-render.min.js"></script>
+    <!--
+      Every script in the body is deferred. Deferred scripts download in parallel
+      while the rest of the document is parsed, then execute in exactly this
+      document order once parsing has finished — defer keeps the order, unlike
+      async. KaTeX still runs first, so each later script already sees
+      window.katex and window.renderMathInElement, and the topic files still
+      register on window.PR_TOPICS before manifest.js reads that registry.
+    -->
+    <script defer src="./vendor/katex/katex.min.js"></script>
+    <script defer src="./vendor/katex/auto-render.min.js"></script>
 
     <!-- Topic data: each file registers itself on window.PR_TOPICS. -->
-    <script src="./assets/js/data/topics/topic-01.js"></script>
-    <script src="./assets/js/data/topics/topic-02.js"></script>
-    <script src="./assets/js/data/topics/topic-03.js"></script>
-    <script src="./assets/js/data/topics/topic-04.js"></script>
-    <script src="./assets/js/data/topics/topic-05.js"></script>
-    <script src="./assets/js/data/topics/topic-06.js"></script>
-    <script src="./assets/js/data/topics/topic-07.js"></script>
-    <script src="./assets/js/data/topics/topic-08.js"></script>
-    <script src="./assets/js/data/topics/topic-09.js"></script>
-    <script src="./assets/js/data/topics/topic-10.js"></script>
-    <script src="./assets/js/data/topics/topic-11.js"></script>
-    <script src="./assets/js/data/topics/topic-12.js"></script>
-    <script src="./assets/js/data/topics/topic-13.js"></script>
-    <script src="./assets/js/data/topics/topic-14.js"></script>
-    <script src="./assets/js/data/topics/topic-15.js"></script>
-    <script src="./assets/js/data/topics/topic-16.js"></script>
-    <script src="./assets/js/data/topics/topic-17.js"></script>
-    <script src="./assets/js/data/topics/topic-18.js"></script>
-    <script src="./assets/js/data/topics/topic-19.js"></script>
-    <script src="./assets/js/data/topics/topic-20.js"></script>
-    <script src="./assets/js/data/topics/topic-21.js"></script>
-    <script src="./assets/js/data/topics/topic-22.js"></script>
-    <script src="./assets/js/data/topics/topic-23.js"></script>
-    <script src="./assets/js/data/topics/topic-24.js"></script>
-    <script src="./assets/js/data/topics/topic-25.js"></script>
-    <script src="./assets/js/data/topics/appendix-practical.js"></script>
+    <script defer src="./assets/js/data/topics/topic-01.js"></script>
+    <script defer src="./assets/js/data/topics/topic-02.js"></script>
+    <script defer src="./assets/js/data/topics/topic-03.js"></script>
+    <script defer src="./assets/js/data/topics/topic-04.js"></script>
+    <script defer src="./assets/js/data/topics/topic-05.js"></script>
+    <script defer src="./assets/js/data/topics/topic-06.js"></script>
+    <script defer src="./assets/js/data/topics/topic-07.js"></script>
+    <script defer src="./assets/js/data/topics/topic-08.js"></script>
+    <script defer src="./assets/js/data/topics/topic-09.js"></script>
+    <script defer src="./assets/js/data/topics/topic-10.js"></script>
+    <script defer src="./assets/js/data/topics/topic-11.js"></script>
+    <script defer src="./assets/js/data/topics/topic-12.js"></script>
+    <script defer src="./assets/js/data/topics/topic-13.js"></script>
+    <script defer src="./assets/js/data/topics/topic-14.js"></script>
+    <script defer src="./assets/js/data/topics/topic-15.js"></script>
+    <script defer src="./assets/js/data/topics/topic-16.js"></script>
+    <script defer src="./assets/js/data/topics/topic-17.js"></script>
+    <script defer src="./assets/js/data/topics/topic-18.js"></script>
+    <script defer src="./assets/js/data/topics/topic-19.js"></script>
+    <script defer src="./assets/js/data/topics/topic-20.js"></script>
+    <script defer src="./assets/js/data/topics/topic-21.js"></script>
+    <script defer src="./assets/js/data/topics/topic-22.js"></script>
+    <script defer src="./assets/js/data/topics/topic-23.js"></script>
+    <script defer src="./assets/js/data/topics/topic-24.js"></script>
+    <script defer src="./assets/js/data/topics/topic-25.js"></script>
+    <script defer src="./assets/js/data/topics/appendix-practical.js"></script>
 
-    <script src="./assets/js/data/manifest.js"></script>
-    <script src="./assets/js/data/schema.js"></script>
-    <script src="./assets/js/html.js"></script>
-    <script src="./assets/js/render.js"></script>
-    <script src="./assets/js/math.js"></script>
-    <script src="./assets/js/nav.js"></script>
-    <script src="./assets/js/print.js"></script>
-    <script src="./assets/js/theme.js"></script>
-    <script src="./assets/js/main.js"></script>
+    <script defer src="./assets/js/data/manifest.js"></script>
+    <script defer src="./assets/js/data/schema.js"></script>
+    <script defer src="./assets/js/html.js"></script>
+    <script defer src="./assets/js/render.js"></script>
+    <script defer src="./assets/js/math.js"></script>
+    <script defer src="./assets/js/nav.js"></script>
+    <script defer src="./assets/js/print.js"></script>
+    <script defer src="./assets/js/theme.js"></script>
+    <script defer src="./assets/js/main.js"></script>
   </body>
 </html>

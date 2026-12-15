@@ -34,10 +34,6 @@
   /* Everything that only exists on screen. */
   .sidebar,
   .sidebar-toggle,
-  .sidebar-toggle[data-state="open"],
-  .sidebar-toggle[data-state="closed"],
-  .sidebar-toggle[data-state="expanded"],
-  .sidebar-toggle[data-state="collapsed"],
   .sidebar-backdrop,
   .site-footer,
   .chapter-print,

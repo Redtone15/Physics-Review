@@ -8,7 +8,7 @@ The site is deliberately a *reference only*. It contains no exercises, practice 
 
 | Path | Purpose |
 | --- | --- |
-| `index.html` | The only page. It loads the stylesheets, KaTeX, the topic data scripts and the view scripts in a fixed order. |
+| `index.html` | The only page. It loads the stylesheets, KaTeX, the topic data scripts and the view scripts in a fixed order; every body script is deferred, so those files download in parallel and still execute in that order once parsing finishes. |
 | `assets/css/` | Design tokens, base rules, two-column layout, sidebar, content cards and print styles. |
 | `assets/js/main.js` | Boot sequence: normalise → render → KaTeX pass → navigation → print. |
 | `assets/js/render.js` | Turns topic data into chapters, subtopics and content cards, and adds the per-chapter Print button. |
