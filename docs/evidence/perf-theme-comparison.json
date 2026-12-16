@@ -1,0 +1,249 @@
+{
+    "schemaVersion":  2,
+    "kind":  "theme-switch-before-after-and-ab-comparison",
+    "generatedAt":  "2026-12-16T10:22:09.3828217+08:00",
+    "harness":  {
+                    "path":  "tools/perf/measure.ps1",
+                    "sha256":  "38beabe3ead7ee42fc86b73cc2830fed4ee01ae83a2fb2c52fe04b57b20449c1",
+                    "note":  "One harness revision produced all six measured files."
+                },
+    "rule":  {
+                 "file":  "docs/evidence/perf-theme-ab-decision.json",
+                 "sha256":  "47571294282c89a9ec00e7766ab598ffcc168293d3ac05c1cbfbc5b1a77c66b7",
+                 "recordedBeforeMeasurement":  true,
+                 "verifiedAtDecisionTime":  true
+             },
+    "verdict":  {
+                    "value":  "drop_vt",
+                    "reason":  "Primary 1440x900 maxGap: instant 1608 ms vs VT 5367 ms = 70.0% better (threshold \u003e=20%). Secondary: maxMs 13.1%, RecalcStyleDuration 61.9%, 390x844 maxGap 69.3%; none worse than -10%. Verdict drop_vt.",
+                    "scope":  "performance-only; the cross-fade remains a product decision"
+                },
+    "inputs":  {
+                   "before1440":  "docs/evidence/perf-theme-baseline-1440x900.json",
+                   "before390":  "docs/evidence/perf-theme-baseline-390x844.json",
+                   "vt1440":  "docs/evidence/perf-theme-after-1440x900.json",
+                   "vt390":  "docs/evidence/perf-theme-after-390x844.json",
+                   "instant1440":  "docs/evidence/perf-theme-instant-1440x900.json",
+                   "instant390":  "docs/evidence/perf-theme-instant-390x844.json",
+                   "contentEquivalence":  "docs/evidence/perf-theme-content-equivalence.json",
+                   "decision":  "docs/evidence/perf-theme-ab-decision.json"
+               },
+    "workload":  {
+                     "protocol":  "file://",
+                     "cpuThrottle":  4,
+                     "repeat":  3,
+                     "scrollSteps":  60,
+                     "edgeVersion":  "159.0.4402.55",
+                     "powerShell":  "5.1.26100.10248"
+                 },
+    "viewports":  {
+                      "1440x900":  {
+                                       "before":  {
+                                                      "harnessSha256":  "38beabe3ead7ee42fc86b73cc2830fed4ee01ae83a2fb2c52fe04b57b20449c1",
+                                                      "disableViewTransition":  false,
+                                                      "framesMaxGapMs":  27933.436,
+                                                      "framesCount":  2,
+                                                      "longTaskMaxMs":  29457,
+                                                      "longTaskTotalMs":  31613,
+                                                      "recalcStyleDurationSec":  30.387922,
+                                                      "recalcStyleCount":  4,
+                                                      "taskDurationSec":  42.543538999999996,
+                                                      "viewTransitionApiAvailable":  true,
+                                                      "viewTransitionAnimations":  0,
+                                                      "consoleCount":  0,
+                                                      "status":  "ok",
+                                                      "contentSha256":  "cdb09352a7a344e00f172b6470bc306a316395e984645dbf363eff3fe6e1777f",
+                                                      "contentBytes":  2593534,
+                                                      "stableAcrossRuns":  true,
+                                                      "counts":  {
+                                                                     "chapters":  26,
+                                                                     "subtopics":  80,
+                                                                     "navGroups":  2,
+                                                                     "printButtons":  26,
+                                                                     "katex":  1721,
+                                                                     "katexErrors":  0
+                                                                 }
+                                                  },
+                                       "vt":  {
+                                                  "harnessSha256":  "38beabe3ead7ee42fc86b73cc2830fed4ee01ae83a2fb2c52fe04b57b20449c1",
+                                                  "disableViewTransition":  false,
+                                                  "framesMaxGapMs":  5366.6000000000022,
+                                                  "framesCount":  2,
+                                                  "longTaskMaxMs":  3383,
+                                                  "longTaskTotalMs":  7097,
+                                                  "recalcStyleDurationSec":  3.323698,
+                                                  "recalcStyleCount":  8,
+                                                  "taskDurationSec":  7.5527149999999992,
+                                                  "viewTransitionApiAvailable":  true,
+                                                  "viewTransitionAnimations":  5,
+                                                  "consoleCount":  0,
+                                                  "status":  "ok",
+                                                  "contentSha256":  "cdb09352a7a344e00f172b6470bc306a316395e984645dbf363eff3fe6e1777f",
+                                                  "contentBytes":  2593534,
+                                                  "stableAcrossRuns":  false,
+                                                  "counts":  {
+                                                                 "chapters":  26,
+                                                                 "subtopics":  80,
+                                                                 "navGroups":  2,
+                                                                 "printButtons":  26,
+                                                                 "katex":  1721,
+                                                                 "katexErrors":  0
+                                                             }
+                                              },
+                                       "instant":  {
+                                                       "harnessSha256":  "38beabe3ead7ee42fc86b73cc2830fed4ee01ae83a2fb2c52fe04b57b20449c1",
+                                                       "disableViewTransition":  true,
+                                                       "framesMaxGapMs":  1608.2999999999993,
+                                                       "framesCount":  2,
+                                                       "longTaskMaxMs":  2939,
+                                                       "longTaskTotalMs":  2939,
+                                                       "recalcStyleDurationSec":  1.2657949999999998,
+                                                       "recalcStyleCount":  3,
+                                                       "taskDurationSec":  3.1580100000000009,
+                                                       "viewTransitionApiAvailable":  false,
+                                                       "viewTransitionAnimations":  0,
+                                                       "consoleCount":  0,
+                                                       "status":  "ok",
+                                                       "contentSha256":  "cdb09352a7a344e00f172b6470bc306a316395e984645dbf363eff3fe6e1777f",
+                                                       "contentBytes":  2593534,
+                                                       "stableAcrossRuns":  false,
+                                                       "counts":  {
+                                                                      "chapters":  26,
+                                                                      "subtopics":  80,
+                                                                      "navGroups":  2,
+                                                                      "printButtons":  26,
+                                                                      "katex":  1721,
+                                                                      "katexErrors":  0
+                                                                  }
+                                                   },
+                                       "beforeToVtPct":  {
+                                                             "maxGapMs":  80.8,
+                                                             "longTaskMaxMs":  88.5,
+                                                             "recalcStyleDuration":  89.1,
+                                                             "taskDuration":  82.2
+                                                         },
+                                       "beforeToInstantPct":  {
+                                                                  "maxGapMs":  94.2,
+                                                                  "longTaskMaxMs":  90,
+                                                                  "recalcStyleDuration":  95.8,
+                                                                  "taskDuration":  92.6
+                                                              },
+                                       "instantVsVtPct":  {
+                                                              "maxGapMs":  70.0,
+                                                              "longTaskMaxMs":  13.1,
+                                                              "recalcStyleDuration":  61.9,
+                                                              "taskDuration":  58.2
+                                                          }
+                                   },
+                      "390x844":  {
+                                      "before":  {
+                                                     "harnessSha256":  "38beabe3ead7ee42fc86b73cc2830fed4ee01ae83a2fb2c52fe04b57b20449c1",
+                                                     "disableViewTransition":  false,
+                                                     "framesMaxGapMs":  27466.8,
+                                                     "framesCount":  2,
+                                                     "longTaskMaxMs":  29032,
+                                                     "longTaskTotalMs":  31337,
+                                                     "recalcStyleDurationSec":  30.117026,
+                                                     "recalcStyleCount":  2,
+                                                     "taskDurationSec":  42.107487,
+                                                     "viewTransitionApiAvailable":  true,
+                                                     "viewTransitionAnimations":  0,
+                                                     "consoleCount":  0,
+                                                     "status":  "ok",
+                                                     "contentSha256":  "cdb09352a7a344e00f172b6470bc306a316395e984645dbf363eff3fe6e1777f",
+                                                     "contentBytes":  2593534,
+                                                     "stableAcrossRuns":  true,
+                                                     "counts":  {
+                                                                    "chapters":  26,
+                                                                    "subtopics":  80,
+                                                                    "navGroups":  2,
+                                                                    "printButtons":  26,
+                                                                    "katex":  1721,
+                                                                    "katexErrors":  0
+                                                                }
+                                                 },
+                                      "vt":  {
+                                                 "harnessSha256":  "38beabe3ead7ee42fc86b73cc2830fed4ee01ae83a2fb2c52fe04b57b20449c1",
+                                                 "disableViewTransition":  false,
+                                                 "framesMaxGapMs":  5629.2000000000007,
+                                                 "framesCount":  2,
+                                                 "longTaskMaxMs":  3609,
+                                                 "longTaskTotalMs":  7381,
+                                                 "recalcStyleDurationSec":  3.2630050000000006,
+                                                 "recalcStyleCount":  8,
+                                                 "taskDurationSec":  8.3166099999999989,
+                                                 "viewTransitionApiAvailable":  true,
+                                                 "viewTransitionAnimations":  5,
+                                                 "consoleCount":  0,
+                                                 "status":  "ok",
+                                                 "contentSha256":  "cdb09352a7a344e00f172b6470bc306a316395e984645dbf363eff3fe6e1777f",
+                                                 "contentBytes":  2593534,
+                                                 "stableAcrossRuns":  true,
+                                                 "counts":  {
+                                                                "chapters":  26,
+                                                                "subtopics":  80,
+                                                                "navGroups":  2,
+                                                                "printButtons":  26,
+                                                                "katex":  1721,
+                                                                "katexErrors":  0
+                                                            }
+                                             },
+                                      "instant":  {
+                                                      "harnessSha256":  "38beabe3ead7ee42fc86b73cc2830fed4ee01ae83a2fb2c52fe04b57b20449c1",
+                                                      "disableViewTransition":  true,
+                                                      "framesMaxGapMs":  1729.2999999999993,
+                                                      "framesCount":  2,
+                                                      "longTaskMaxMs":  3202,
+                                                      "longTaskTotalMs":  3202,
+                                                      "recalcStyleDurationSec":  1.3647989999999999,
+                                                      "recalcStyleCount":  2,
+                                                      "taskDurationSec":  3.4730500000000006,
+                                                      "viewTransitionApiAvailable":  false,
+                                                      "viewTransitionAnimations":  0,
+                                                      "consoleCount":  0,
+                                                      "status":  "ok",
+                                                      "contentSha256":  "cdb09352a7a344e00f172b6470bc306a316395e984645dbf363eff3fe6e1777f",
+                                                      "contentBytes":  2593534,
+                                                      "stableAcrossRuns":  true,
+                                                      "counts":  {
+                                                                     "chapters":  26,
+                                                                     "subtopics":  80,
+                                                                     "navGroups":  2,
+                                                                     "printButtons":  26,
+                                                                     "katex":  1721,
+                                                                     "katexErrors":  0
+                                                                 }
+                                                  },
+                                      "beforeToVtPct":  {
+                                                            "maxGapMs":  79.5,
+                                                            "longTaskMaxMs":  87.6,
+                                                            "recalcStyleDuration":  89.2,
+                                                            "taskDuration":  80.2
+                                                        },
+                                      "beforeToInstantPct":  {
+                                                                 "maxGapMs":  93.7,
+                                                                 "longTaskMaxMs":  89,
+                                                                 "recalcStyleDuration":  95.5,
+                                                                 "taskDuration":  91.8
+                                                             },
+                                      "instantVsVtPct":  {
+                                                             "maxGapMs":  69.3,
+                                                             "longTaskMaxMs":  11.3,
+                                                             "recalcStyleDuration":  58.2,
+                                                             "taskDuration":  58.2
+                                                         }
+                                  }
+                  },
+    "contentEquivalence":  {
+                               "beforeSha256":  "33471c50202ea24aef11e25fbe125da4b4454a81953e8e75c87603d80b86f5e4",
+                               "afterSha256":  "33471c50202ea24aef11e25fbe125da4b4454a81953e8e75c87603d80b86f5e4",
+                               "bytes":  2590102,
+                               "markedElements":  132,
+                               "equivalent":  true
+                           },
+    "caveats":  [
+                    "Before-path absolute values are session-dependent (18933 ms in the T004 session vs 27933 ms in the T005 session for the same snapshot and probe); only within-session comparisons are strict.",
+                    "Headless Edge rasterizes View Transition snapshots in software; GUI/1x cost is unmeasured and the after stalls are upper bounds.",
+                    "The instant path disables document.startViewTransition before page scripts via -DisableViewTransition, which is the same fallback branch the site uses when the API is absent."
+                ]
+}

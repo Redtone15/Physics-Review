@@ -1,0 +1,59 @@
+{
+    "schemaVersion":  1,
+    "kind":  "theme-pixel29",
+    "task":  "T029",
+    "capturedAt":  "2026-12-16T13:20:22.8357323+08:00",
+    "cpuThrottle":  1,
+    "method":  "Page.startScreencast at 1x CPU; capture aborted by CDP WebSocket abort after 3 frames",
+    "status":  "partial_capture_fail",
+    "frames":  {
+                   "single":  3,
+                   "double":  0
+               },
+    "sidebarPixelSyncVerified":  false,
+    "sidebarIntermediateFrames":  0,
+    "sidebarMaxDelta":  0,
+    "sidebarLumSeries":  [
+                             18,
+                             18,
+                             23.7
+                         ],
+    "contentLumSeries":  [
+                             26.4,
+                             26.4,
+                             32.1
+                         ],
+    "sidebarProgress":  [
+                            0,
+                            0,
+                            1
+                        ],
+    "contentProgress":  [
+                            0,
+                            0,
+                            1
+                        ],
+    "flashReversalFrames":  null,
+    "doubleClickPixelVerified":  false,
+    "borderNew":  {
+                      "nearZeroFrames":  null,
+                      "crossings":  null,
+                      "maxInvertedMs":  null,
+                      "note":  "not computable from 3 frames"
+                  },
+    "borderOld":  {
+                      "nearZeroFrames":  2,
+                      "maxInvertedMs":  150,
+                      "source":  "perf-theme-border-special.json (T26)"
+                  },
+    "failure":  {
+                    "stage":  "single-switch screencast",
+                    "error":  "CDP WebSocket aborted (remote closed without handshake); 3 frames saved",
+                    "retries":  2,
+                    "note":  "The second attempt without screencastFrameAck also aborted after 3 frames, so the 1x screencast capture is not usable in this session."
+                },
+    "pngs":  [
+
+             ],
+    "framesDeleted":  true
+}

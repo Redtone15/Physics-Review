@@ -1,0 +1,56 @@
+{
+    "schemaVersion":  1,
+    "status":  "harness-unavailable",
+    "environment":  {
+                        "capturedAt":  "2026-12-16T12:30:54.7602597+08:00",
+                        "url":  "file:///C:/Users/ruiha/AppData/Local/Temp/pr-perf-theme-final-snapshot/index.html",
+                        "os":  "Microsoft Windows NT 10.0.26200.0",
+                        "powerShell":  "5.1.26100.10248",
+                        "cpuThrottle":  4,
+                        "width":  390,
+                        "height":  844,
+                        "scrollSteps":  60,
+                        "scrollStepPixels":  600,
+                        "scrollStepDelayMs":  16,
+                        "repeat":  3,
+                        "protocol":  "Chrome DevTools Protocol over System.Net.WebSockets.ClientWebSocket",
+                        "boundaryChecks":  false,
+                        "emulatedReducedMotion":  false,
+                        "disableViewTransition":  false,
+                        "harness":  {
+                                        "path":  "D:\\IdealProject\\Physics Review\\tools\\perf\\measure.ps1",
+                                        "sha256":  "c4b7f942d92ccc38142ba75ee591619b64831f73341237cc49270e03f0b07914",
+                                        "bytes":  45390,
+                                        "lastWriteTimeUtc":  "2026-12-16T03:15:20.9190439Z"
+                                    },
+                        "trackedSources":  [
+                                               {
+                                                   "path":  "assets/js/theme.js",
+                                                   "fullPath":  "C:\\Users\\ruiha\\AppData\\Local\\Temp\\pr-perf-theme-final-snapshot\\assets\\js\\theme.js",
+                                                   "exists":  true,
+                                                   "bytes":  3013,
+                                                   "sha256":  "b740b882c6ed77fbae6cc5f703709ae0ae0bf6ff148017fb44c75a9812fb2c38",
+                                                   "lastWriteTimeUtc":  "2026-12-16T02:31:42.0681828Z"
+                                               },
+                                               {
+                                                   "path":  "assets/css/base.css",
+                                                   "fullPath":  "C:\\Users\\ruiha\\AppData\\Local\\Temp\\pr-perf-theme-final-snapshot\\assets\\css\\base.css",
+                                                   "exists":  true,
+                                                   "bytes":  1816,
+                                                   "sha256":  "13f32e93c8b699788e7fd8ee2bca78bd39a8f7aa7eb3562f0c1a1d5492c7ad46",
+                                                   "lastWriteTimeUtc":  "2026-12-16T02:31:42.0681828Z"
+                                               }
+                                           ],
+                        "themeProbe":  {
+                                           "windowMs":  600,
+                                           "settleMs":  250,
+                                           "method":  "requestAnimationFrame timestamps for at least 600 ms after the theme button click; inter-frame gap statistics; firstFrameDelayMs clamped to 0; long tasks filtered by startTime; View Transition animations and every running CSS transition/animation are polled with document.getAnimations() each frame (themeAnimations); legacyThemeTransitionScope is the retired .theme-transition selector count and is only meaningful on pre-fix trees"
+                                       },
+                        "edgePath":  "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+                        "edgeVersion":  "159.0.4402.55"
+                    },
+    "error":  {
+                  "message":  "Exception calling \"GetResult\" with \"0\" argument(s): \"远程方在没有完成关闭握手的情况下关闭了 WebSocket 连接。\"",
+                  "details":  "at Receive-CdpMessage, D:\\IdealProject\\Physics Review\\tools\\perf\\measure.ps1: line 58\r\nat Wait-CdpEvent, D:\\IdealProject\\Physics Review\\tools\\perf\\measure.ps1: line 116\r\nat Invoke-MeasurementRun, D:\\IdealProject\\Physics Review\\tools\\perf\\measure.ps1: line 794\r\nat \u003cScriptBlock\u003e, D:\\IdealProject\\Physics Review\\tools\\perf\\measure.ps1: line 1108\r\nat \u003cScriptBlock\u003e, \u003cNo file\u003e: line 1"
+              }
+}

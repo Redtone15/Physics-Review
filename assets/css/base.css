@@ -10,24 +10,38 @@ html {
   background: var(--bg);
 }
 
-/* The first paint must not animate the shell into place. */
-html.no-transition *,
-html.no-transition {
+/* The first paint must not animate the shell into place. The double class
+   keeps this suppression above the fade rule (0,2,1 versus 0,2,0). */
+html.no-transition.no-transition *,
+html.no-transition.no-transition {
   transition: none;
 }
 
-/* Only during an explicit theme switch, colours cross-fade for 150ms. */
-html.theme-transition,
-html.theme-transition * {
-  transition:
-    background-color 150ms ease,
-    color 150ms ease,
-    border-color 150ms ease;
+/* Theme switching transitions only the root background and the visible subtree.
+   theme.js adds .theme-fade to the scopes in view just before the data-theme
+   swap, then clears it on the first surface transitionend plus a frame, with a
+   400ms safety fallback; offscreen content switches instantly. */
+html,
+body {
+  transition: background-color 200ms ease;
+}
+
+.theme-fade.theme-fade,
+.theme-fade.theme-fade * {
+  /* Surfaces fade for 200ms; borders finish in 80ms ease-out so the grid-line
+     contrast crosses zero only briefly instead of staying inverted mid-fade
+     (T19c diagnosis, cause A). Per-property longhands separate the timings;
+     a separate shorthand would override the surface durations. */
+  transition-property: background-color, color, border-color;
+  transition-duration: 200ms, 200ms, 80ms;
+  transition-timing-function: ease, ease, ease-out;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html.theme-transition,
-  html.theme-transition * {
+  html,
+  body,
+  .theme-fade.theme-fade,
+  .theme-fade.theme-fade * {
     transition: none;
   }
 }

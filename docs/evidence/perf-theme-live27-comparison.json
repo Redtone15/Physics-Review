@@ -1,0 +1,204 @@
+{
+    "schemaVersion":  1,
+    "kind":  "live27-comparison",
+    "task":  "T027",
+    "generatedAt":  "2026-12-16T13:10:04.4691925+08:00",
+    "manifest":  "docs/evidence/perf-theme-live27-manifest.json",
+    "build":  {
+                  "themeJs":  "61284e5002500def8ffd3f796bb4b3513435ebe6e32d82c8723a56dc67c5ff9e",
+                  "sidebar":  "870dcc06f60d4468753078da1bd779d6b91341cbe313e37b05ac1d39e993aecf",
+                  "content":  "2da404dd3b76aa55e87e516befeaa85d5bfb14dd4414420d8278445ad92ee5c7",
+                  "base":  "cf4d0cc1ef473623b01c942840bac3f8b0329630990fd10c12fb9a6e5bb9e98d"
+              },
+    "budget":  {
+                   "1440x900":  {
+                                    "fade":  {
+                                                 "status":  "ok",
+                                                 "console":  0,
+                                                 "repeat":  3,
+                                                 "sha":  "cdb09352a7a344e00f172b6470bc306a316395e984645dbf363eff3fe6e1777f",
+                                                 "maxGapMs":  1187.4680000000008,
+                                                 "ltMax":  2178,
+                                                 "recalc":  0.937096,
+                                                 "tracked":  [
+                                                                 "61284e5002500def8ffd3f796bb4b3513435ebe6e32d82c8723a56dc67c5ff9e",
+                                                                 "cf4d0cc1ef473623b01c942840bac3f8b0329630990fd10c12fb9a6e5bb9e98d"
+                                                             ],
+                                                 "counts":  {
+                                                                "chapters":  26,
+                                                                "subtopics":  80,
+                                                                "katex":  1721
+                                                            }
+                                             },
+                                    "instant":  {
+                                                    "status":  "ok",
+                                                    "console":  0,
+                                                    "repeat":  3,
+                                                    "sha":  "cdb09352a7a344e00f172b6470bc306a316395e984645dbf363eff3fe6e1777f",
+                                                    "maxGapMs":  1050,
+                                                    "ltMax":  2068,
+                                                    "recalc":  0.755942,
+                                                    "tracked":  [
+                                                                    "61284e5002500def8ffd3f796bb4b3513435ebe6e32d82c8723a56dc67c5ff9e",
+                                                                    "cf4d0cc1ef473623b01c942840bac3f8b0329630990fd10c12fb9a6e5bb9e98d"
+                                                                ],
+                                                    "counts":  {
+                                                                   "chapters":  26,
+                                                                   "subtopics":  80,
+                                                                   "katex":  1721
+                                                               }
+                                                },
+                                    "extra":  {
+                                                  "maxGapMs":  137,
+                                                  "ltMax":  110,
+                                                  "recalc":  0.181
+                                              },
+                                    "pass":  true
+                                },
+                   "390x844":  {
+                                   "fade":  {
+                                                "status":  "ok",
+                                                "console":  0,
+                                                "repeat":  3,
+                                                "sha":  "cdb09352a7a344e00f172b6470bc306a316395e984645dbf363eff3fe6e1777f",
+                                                "maxGapMs":  1149.8999999999996,
+                                                "ltMax":  2151,
+                                                "recalc":  0.89948500000000009,
+                                                "tracked":  [
+                                                                "61284e5002500def8ffd3f796bb4b3513435ebe6e32d82c8723a56dc67c5ff9e",
+                                                                "cf4d0cc1ef473623b01c942840bac3f8b0329630990fd10c12fb9a6e5bb9e98d"
+                                                            ],
+                                                "counts":  {
+                                                               "chapters":  26,
+                                                               "subtopics":  80,
+                                                               "katex":  1721
+                                                           }
+                                            },
+                                   "instant":  {
+                                                   "status":  "ok",
+                                                   "console":  0,
+                                                   "repeat":  3,
+                                                   "sha":  "cdb09352a7a344e00f172b6470bc306a316395e984645dbf363eff3fe6e1777f",
+                                                   "maxGapMs":  1129.3000000000011,
+                                                   "ltMax":  2211,
+                                                   "recalc":  0.81731900000000013,
+                                                   "tracked":  [
+                                                                   "61284e5002500def8ffd3f796bb4b3513435ebe6e32d82c8723a56dc67c5ff9e",
+                                                                   "cf4d0cc1ef473623b01c942840bac3f8b0329630990fd10c12fb9a6e5bb9e98d"
+                                                               ],
+                                                   "counts":  {
+                                                                  "chapters":  26,
+                                                                  "subtopics":  80,
+                                                                  "katex":  1721
+                                                              }
+                                               },
+                                   "extra":  {
+                                                 "maxGapMs":  21,
+                                                 "ltMax":  -60,
+                                                 "recalc":  0.082
+                                             },
+                                   "pass":  true
+                               }
+               },
+    "budgetPass":  true,
+    "integrity":  {
+                      "allStatusOk":  true,
+                      "consoleZero":  true,
+                      "contentSha":  "cdb09352a7a344e00f172b6470bc306a316395e984645dbf363eff3fe6e1777f",
+                      "contentShaEqual":  true,
+                      "countsComplete":  true,
+                      "trackedSourcesEqualLive":  true
+                  },
+    "special":  {
+                    "border":  {
+                                   "samples":  [
+                                                   {
+                                                       "t":  512.8000000007451,
+                                                       "borderColor":  "rgb(38, 38, 46)",
+                                                       "bgColor":  "rgb(19, 19, 23)",
+                                                       "contrast":  20.333333333333332,
+                                                       "cf":  true,
+                                                       "tp":  "background-color, color, border-color"
+                                                   },
+                                                   {
+                                                       "t":  556.6999999992549,
+                                                       "borderColor":  "rgb(215, 218, 227)",
+                                                       "bgColor":  "rgb(242, 243, 247)",
+                                                       "contrast":  -24,
+                                                       "cf":  false,
+                                                       "tp":  "all"
+                                                   },
+                                                   {
+                                                       "t":  559.0999999977648,
+                                                       "borderColor":  "rgb(215, 218, 227)",
+                                                       "bgColor":  "rgb(242, 243, 247)",
+                                                       "contrast":  -24,
+                                                       "cf":  false,
+                                                       "tp":  "all"
+                                                   },
+                                                   {
+                                                       "t":  573.6999999992549,
+                                                       "borderColor":  "rgb(215, 218, 227)",
+                                                       "bgColor":  "rgb(242, 243, 247)",
+                                                       "contrast":  -24,
+                                                       "cf":  false,
+                                                       "tp":  "all"
+                                                   },
+                                                   {
+                                                       "t":  589.0999999977648,
+                                                       "borderColor":  "rgb(215, 218, 227)",
+                                                       "bgColor":  "rgb(242, 243, 247)",
+                                                       "contrast":  -24,
+                                                       "cf":  false,
+                                                       "tp":  "all"
+                                                   },
+                                                   {
+                                                       "t":  603.1999999992549,
+                                                       "borderColor":  "rgb(215, 218, 227)",
+                                                       "bgColor":  "rgb(242, 243, 247)",
+                                                       "contrast":  -24,
+                                                       "cf":  false,
+                                                       "tp":  "all"
+                                                   }
+                                               ],
+                                   "nearZeroFrames":  0,
+                                   "crossings":  1,
+                                   "maxInvertedMs":  2,
+                                   "verdict":  "pass_with_sparse_sampling",
+                                   "caveat":  "Re-run on the T27 snapshot; computed-style sampling is main-thread limited (6 usable samples, so nearZeroFrames 0 and maxInvertedMs 2 ms are lower bounds). base.css is unchanged from T26, whose screencast pixel run (24 frames, 18 intermediate, nearZeroFrames 2, maxInvertedMs 150) remains the pixel-level basis."
+                               },
+                    "doubleClick":  {
+                                        "secondClickMs":  215,
+                                        "samples":  35,
+                                        "finalTheme":  "dark",
+                                        "finalFadeScopes":  0,
+                                        "finalTransitions":  0,
+                                        "flashBackObserved":  false,
+                                        "verdict":  "clean-final-state",
+                                        "limitation":  "State-level only; rAF sampling is starved during the fade."
+                                    },
+                    "sync":  {
+                                 "samples":  23,
+                                 "usable":  23,
+                                 "sidebarInFade":  0,
+                                 "contentInFade":  2,
+                                 "verdict":  "same-scope-same-properties",
+                                 "pixelSyncVerified":  false,
+                                 "note":  "Both elements are in .theme-fade with identical transition-property; JS sampling is starved by the fade, so pixel-level sync still relies on the T26 pixel evidence (base.css unchanged)."
+                             }
+                },
+    "supersedes":  {
+                       "files":  [
+                                     "perf-theme-shipped-*",
+                                     "perf-theme-shipped2-*",
+                                     "perf-theme-instant-check-*",
+                                     "perf-theme-instant-check2-1440x900.json"
+                                 ],
+                       "note":  "Their trackedSources record theme.js 82c5eedf.../base.css cf4d0cc1..., which no longer matches live (theme.js 61284e50..., sidebar/content changed). They are marked historical; current evidence is perf-theme-live27-*."
+                   },
+    "limitations":  [
+                        "Budget instant arm is reduced-motion forced instant on the same tree, not the older no-fade build; thresholds are the T15 absolute rule.",
+                        "Border special on this tree is computed-style based with sparse samples; the T26 screencast pixel run remains the pixel basis because base.css is unchanged.",
+                        "All 4x headless; GUI/1x unmeasured."
+                    ]
+}

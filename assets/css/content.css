@@ -257,3 +257,9 @@
     padding-right: var(--s4);
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .chapter-print {
+    transition: none;
+  }
+}

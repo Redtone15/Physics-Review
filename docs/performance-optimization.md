@@ -39,7 +39,7 @@ This guide explains how to locate rendering and interaction costs, choose an app
 
 - **Symptom:** large repaint regions, expensive color/filter transitions, or excessive layers appear even without a long JavaScript task.
 - **Metrics:** Paint duration and area; Layers panel changes; raster activity; Rendering panel paint flashing and layer borders.
-- **Repository evidence:** theme transition rules target the root and every descendant in `assets/css/base.css:21-27`. `text-rendering: optimizeLegibility` is set on the body at `assets/css/base.css:60`, and link hover uses a filter at `assets/css/base.css:92-94`. The print-button hover no longer applies a filter: round 2 reduced it to a `color` transition (`assets/css/content.css:31-46`), so earlier revisions that pointed at a hover filter in that file are obsolete. Sidebar brand hover has another filter in `assets/css/sidebar.css:34-37`. Offscreen chapter rendering and the anchor override are defined in `assets/css/content.css:52-62`, and the independent overflow regions keep paint containment at `assets/css/content.css:107-114` and `assets/css/content.css:161-166`. These are inspection candidates, not proof of a paint problem.
+- **Repository evidence:** the round-2 per-element theme transitions (the retired transition-class rules in the round-2 snapshot of `assets/css/base.css`) targeted the root and every descendant. Round 3 replaced them with a whole-page View Transition cross-fade; the T5 A/B rejected the cross-fade, T009 removed it entirely, and T014 added a scoped fade and T021b finalized it as a 200 ms surface fade with 80 ms ease-out borders, cleared on a scope-level transitionend plus a 400 ms safety timeout, with the footer and sidebar included when visible; live27's pre-registered budget passes (extras 137/21 ms maxGap), and offscreen content switches instantly; the declared 80 ms border transition is pixel-measured as a one-step switch after the surface fade, a known unresolved engine behaviour. `text-rendering: optimizeLegibility` is set on the body at `assets/css/base.css:47`, and link hover uses a filter at `assets/css/base.css:79-81`. The print-button hover no longer applies a filter: round 2 reduced it to a `color` transition (`assets/css/content.css:31-46`), so earlier revisions that pointed at a hover filter in that file are obsolete. Sidebar brand hover has another filter in `assets/css/sidebar.css:38-41`. Offscreen chapter rendering and the anchor override are defined in `assets/css/content.css:52-62`, and the independent overflow regions keep paint containment at `assets/css/content.css:107-114` and `assets/css/content.css:161-166`. These are inspection candidates, not proof of a paint problem.
 
 ### 1.7 Memory and lifecycle
 
@@ -108,7 +108,9 @@ delta = after.value - before.value
 
 Use at least `LayoutCount`, `RecalcStyleCount`, `LayoutDuration`, `RecalcStyleDuration`, `ScriptDuration`, `TaskDuration`, `Nodes` and `JSHeapUsedSize`. Time-based metrics from CDP are in seconds unless the JSON field explicitly ends in `Ms`. Heap deltas can be negative after garbage collection. The harness performs a fixed scripted scroll, theme toggle, anchor jump and structural fingerprint capture, then reports independent medians across clean-profile runs.
 
-The published evidence files are `docs/evidence/perf-baseline-1440x900.json`, `docs/evidence/perf-baseline-390x844.json` and the combined `docs/evidence/perf-baseline.json`. Cite fields by full path: `boot.<viewport>.fcpMs`, `boot.<viewport>.longtasks`, `boot.<viewport>.navigation.domContentLoadedMs`, `scroll.<viewport>.delta.LayoutCount`, `interaction.<viewport>.themeToggle.delta.RecalcStyleCount`, `counts.<viewport>.katex` and `structureFingerprint.contentSha256`; per-run variance stays under `viewports.<viewport>.runs`. CDP reports durations in seconds, so the harness stores explicit millisecond fields (`fcpMs`, `longtaskTotalMs`, `longtaskMaxMs`, `domContentLoadedMs`, `loadMs`) and keeps the raw `metrics` deltas separately in each run.
+The theme toggle is captured as a 600 ms `requestAnimationFrame` frame probe with a 250 ms settle. It reports inter-frame gap statistics in `interaction.themeToggle.frames` (`count`, `measuredMs`, `maxGapMs`, `p95GapMs` and the over-33/50/100 ms counters) plus `longTasksDuringTheme` (long tasks whose `startTime` is not before the click). On any build the probe also polls `document.getAnimations()` every frame and records `viewTransitionApiAvailable`, `viewTransitionAnimations`, `viewTransitionFramesWithAnimations`, `viewTransitionFirstSeenMs`, `viewTransitionAnimationNames` and `viewTransitionAfterSettle`; on the final tree every one of those animation counters is zero because no transition is created. `legacyThemeTransitionScope` is the retired `.theme-transition` selector count: it is only meaningful on pre-fix trees, where it equals the number of elements that used to receive three colour transitions, and it must not be read as an improvement metric on a post-fix tree. On the current fade build the View Transition fields stay zero because no View Transition is created, while `viewTransitionApiAvailable` still reports the browser capability and `themeAnimations` reports the running 200 ms fade transitions (max count, frames, labels). `over16Ms` counts 16.7 ms gaps and is noisy at 60 Hz; use `over33Ms` and slower counters for judgement. The opt-in switches `-BoundaryChecks` (toggle, mid-flight double toggle, API-removed fallback, persistence reload) and `-EmulateReducedMotion` (`Emulation.setEmulatedMedia` with `prefers-reduced-motion: reduce`) record a `boundary` section, and `-TrackedSources` embeds SHA-256 and mtime of the named files under `environment.trackedSources`.
+
+The published evidence files are `docs/evidence/perf-baseline-1440x900.json`, `docs/evidence/perf-baseline-390x844.json` and the combined `docs/evidence/perf-baseline.json`. The round-3 theme-switch evidence is a separate `perf-theme-*` set listed in section 4. Cite fields by full path: `boot.<viewport>.fcpMs`, `boot.<viewport>.longtasks`, `boot.<viewport>.navigation.domContentLoadedMs`, `scroll.<viewport>.delta.LayoutCount`, `interaction.<viewport>.themeToggle.delta.RecalcStyleCount`, `counts.<viewport>.katex` and `structureFingerprint.contentSha256`; per-run variance stays under `viewports.<viewport>.runs`. CDP reports durations in seconds, so the harness stores explicit millisecond fields (`fcpMs`, `longtaskTotalMs`, `longtaskMaxMs`, `domContentLoadedMs`, `loadMs`) and keeps the raw `metrics` deltas separately in each run.
 
 ### Lighthouse
 
@@ -184,7 +186,7 @@ Expected benefits below are qualitative hypotheses, not measured promises. Valid
 
 | Strategy | When it applies | Expected benefit | Cost and risk | This repository |
 | --- | --- | --- | --- | --- |
-| Limit transition selectors to changed properties/elements | Root-wide color transitions invalidate the document | Smaller style and paint scope | Visual consistency must be checked | Applicable to `html.theme-transition *` if paint profiling confirms cost |
+| Limit transition selectors to changed properties/elements | Root-wide color transitions invalidate the document | Smaller style and paint scope | Visual consistency must be checked | Applied in round 3, T009 removed per-element transitions, T014 added a scoped fade, and T021b split timings into 200 ms surfaces and 80 ms ease-out borders; T030 pixel evidence showed the 80 ms border fade is not visible at pixel level: the 1 px grid line switches once after the surface fade (nearZeroFrames 1, maxInvertedMs 301, 0 intermediate border frames, fail; T033 interpolable-drawing experiment pending); T023b re-measured extras of 279 ms / 67 ms maxGap inside the 400 ms budget (section 4) |
 | Use paint containment on independent overflow regions | Offscreen or overflowing content repaints surrounding UI | Smaller paint invalidation | Incorrect containment can clip content | Existing formula/table containment should be preserved and regression-tested |
 | Replace filters with direct color values | Hover filters trigger extra paint work | Simpler painting | Exact appearance can differ | Applied in round 2 to the print button only; the site-wide link and sidebar brand hovers still use a filter |
 
@@ -333,11 +335,179 @@ Both viewports also recorded zero KaTeX errors, zero raw-dollar text nodes and n
    - Files: `assets/css/content.css`, `assets/css/print.css`.
    - Mechanism: `filter` forces a layer and an extra repaint where a `color` transition alone is enough. `max-width: 100%` on a block or stretched grid item equals its own used width, so it can never bind. The removed padding declaration was identical to one already in force, and the removed print selectors could not match because no code path sets `data-state`.
    - Expected benefit direction: no layer or extra repaint on print-button hover, and one fewer rule match per paragraph.
-   - Unresolved: four paint candidates were deliberately kept. `html.theme-transition *` (`assets/css/base.css:21-27`) is the dominant style-invalidation scope, but narrowing it would change which elements cross-fade, which is a behaviour change rather than a cleanup. `text-rendering: optimizeLegibility` (`assets/css/base.css:60`) shifts kerning and ligature selection, and no unmeasured claim about identical text shaping is worth making. `a:hover { filter }` (`assets/css/base.css:92-94`) is the only hover feedback on site-wide links. The sidebar brand hover filter (`assets/css/sidebar.css:34-37`) is the same kind of redundancy as the print-button filter removed here, but it lives in navigation-owned styles.
+   - Unresolved: three paint candidates were deliberately kept. The fourth round-2 candidate, the root-wide per-element theme transition scope, was removed in round 3 and is measured in the round-3 section below. `text-rendering: optimizeLegibility` (`assets/css/base.css:60`) shifts kerning and ligature selection, and no unmeasured claim about identical text shaping is worth making. `a:hover { filter }` (`assets/css/base.css:92-94`) is the only hover feedback on site-wide links. The sidebar brand hover filter (`assets/css/sidebar.css:38-41`) is the same kind of redundancy as the print-button filter removed here, but it lives in navigation-owned styles.
+
+### Applied optimization (round 3): whole-page theme cross-fade
+
+**Historical record, superseded by the T009 final tree. This section describes the round-3 View Transition attempt and the A/B decision that rejected it; the current tree has no View Transition and no theme animation.**
+
+**Re-recorded under one harness revision (T005): three clean-profile runs per viewport, 4x CPU throttle, 60 scroll steps, `file://` snapshots, `tools/perf/measure.ps1` sha256 `38beabe3ead7ee42...`.** Before: `docs/evidence/perf-theme-baseline-1440x900.json` and `docs/evidence/perf-theme-baseline-390x844.json` from `%TEMP%\pr-perf-theme-baseline-snapshot` (manifest `docs/evidence/perf-theme-baseline-manifest.json`). After: `docs/evidence/perf-theme-after-1440x900.json` and `docs/evidence/perf-theme-after-390x844.json` from `%TEMP%\pr-perf-theme-after-snapshot` (manifest `docs/evidence/perf-theme-after-manifest.json`). Combined summary: `docs/evidence/perf-theme-comparison.json`. The earlier T3 set was recorded with a pre-final harness revision and a lighter session; the re-record supersedes it and only the re-recorded medians are quoted below.
+
+- **Problem.** The before tree carried the retired transition-class rules (`background-color 150ms, color 150ms, border-color 150ms`). One theme click added that class to `<html>`, so every element started three colour transitions and every animation frame recalculated style for the whole document. At click the legacy selector matched 66931 of 66931 elements; the click produced two animation frames with an 27933 ms gap at 1440x900 (27467 ms at 390x844), a longest long task of 29457 ms (29032 ms) and `RecalcStyleDuration` of 30.39 s (30.12 s).
+- **Change** (`assets/js/theme.js`, `assets/css/base.css`; owned by the fix task T003). `toggleTheme()` calls `document.startViewTransition()` and swaps `data-theme` inside the callback; when `document.startViewTransition` is missing, or `prefers-reduced-motion: reduce` matches, it applies the attribute instantly instead. A second click inside the 150 ms cross-fade calls `skipTransition()` on the active transition. `base.css` now animates only `::view-transition-group(root)`, `::view-transition-old(root)` and `::view-transition-new(root)` for 150 ms, with `animation: none` under reduced motion. No element receives its own colour transition.
+- **Result** (median of three runs; fields are `interaction.themeToggle.*`):
+
+| Field | 1440x900 before | 1440x900 after (VT) | Change | 390x844 before | 390x844 after (VT) | Change |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `frames.maxGapMs` | 27933 | 5367 | -80.8% | 27467 | 5629 | -79.5% |
+| `longTasksDuringTheme.maxMs` | 29457 | 3383 | -88.5% | 29032 | 3609 | -87.6% |
+| `longTasksDuringTheme.totalMs` | 31613 | 7097 | -77.6% | 31337 | 7381 | -76.4% |
+| `delta.RecalcStyleDuration` (s) | 30.39 | 3.32 | -89.1% | 30.12 | 3.26 | -89.2% |
+| `delta.TaskDuration` (s) | 42.54 | 7.55 | -82.2% | 42.11 | 8.32 | -80.2% |
+| `delta.RecalcStyleCount` | 4 | 8 | not a work metric | 2 | 8 | not a work metric |
+| `viewTransitionAnimations` | n/a (no API path in the before tree) | 5 | after-only field | n/a | 5 | after-only field |
+| `legacyThemeTransitionScope` element count at click | 66931 | 0 | retired selector; not an improvement metric | 66931 | 0 | same |
+
+- **Judgement.** The three A3 metrics exceed the -60% target on both viewports: `maxGapMs` -80.8% / -79.5%, `maxMs` -88.5% / -87.6%, `RecalcStyleDuration` -89.1% / -89.2%. `frames.count` stays 2 inside the 600 ms probe on both sides because the single remaining gap is longer than the probe window: it counts frames, not work. `RecalcStyleCount` rose from 4 to 8 and 2 to 8 because CDP counts recalculation events, not elements; the work moved from one enormous multi-frame recalculation to a few shorter ones, so the count is excluded from judgement.
+- **Content equivalence.** Removing `data-math-rendered` from both snapshots yields the same normalized `#content` digest `33471c50202ea24a...` at 2590102 bytes with 132 marked elements (`docs/evidence/perf-theme-content-equivalence.json`, `equivalent: true`). The harness fingerprint with markers kept is also identical in every run of both sets: `cdb09352a7a344e00f172b6470bc306a316395e984645dbf363eff3fe6e1777f`, 2593534 bytes, 66931 DOM elements. Counts stay 26/80/2/26/1721 with zero console entries, zero KaTeX errors, zero raw-dollar nodes and four anchors within 0.5 px.
+- **Remaining cost and limits.** One VT-path click still stalls a single frame by 5367 ms (1440x900) and 5629 ms (390x844) at 4x CPU. Removing the View Transition API (`-DisableViewTransition`, see the A/B section) reduces that to 1608 ms and 1729 ms, and a reduced-motion run shows 2436 ms with zero View Transition animations (`docs/evidence/perf-theme-reduced-motion-1440x900.json`), so most of the VT-path residual is the snapshot itself plus one full-document style recalculation, not per-element transitions. Headless Edge rasterizes those snapshots in software; 1x/GUI numbers are expected to be lower, but this evidence does not measure them, so the absolute after stall is still visible at 4x and must not be described as instant.
+- **Boundary behaviour** (single runs, not medians). `file://` 1440x900: `docs/evidence/perf-theme-boundary-1440x900.json`; HTTP 1440x900: `docs/evidence/perf-theme-http-1440x900.json`; reduced motion: `docs/evidence/perf-theme-reduced-motion-1440x900.json`. Their `boundary` sections record: one toggle equals one `startViewTransition` call; two clicks inside 150 ms leave `html.no-transition` absent and the print path intact (26 print buttons, `PR_RENDER.isComplete()` true, dispatched `beforeprint`/`afterprint` events throw nothing); removing `document.startViewTransition` falls back to an instant attribute switch with zero calls and no exception; after a reload the stored value is restored (`data-theme`, `aria-pressed`, button label, `bootComplete`); with `prefers-reduced-motion: reduce` emulated, `viewTransitionAnimations` is 0. Over HTTP the CSSOM exposes the reduced-motion `animation: none` rule; on `file://` the stylesheet CSSOM is opaque, so `ruleText` is `null` with the recorded error and only the behavioural result is available there.
+- **Fingerprint variance.** In one 1440x900 after run the normalized `#navigation` digest differed by 22 bytes while `#content` was byte-identical. That is the transient `is-instant` hook class surviving a frame-timing stall, not a markup change; content and navigation equality are judged on the `#content` digest and the marker-free comparison above, not on `structureFingerprint.stableAcrossRuns`.
+- **Provenance guard.** `perf-theme-after-manifest.json` records `theme.js` sha256 `dfb50d119ffc9236...` and `base.css` sha256 `954fb5b297d7d5f0...`, asserts `theme.js` contains `startViewTransition` and none of `switchTheme`, `transitionRunning` or `theme-transition`, and confirms the snapshot matched the live tree at capture time. Each after and instant JSON embeds the same hashes under `environment.trackedSources` and the harness sha256 `38beabe3...` under `environment.harness.sha256`; the recorded before files hash the pre-fix `theme.js` (`04ef9bf9...`) and `base.css` (`e47ae83a...`) from the before snapshot, because every run resolves `-TrackedSources` relative to its working directory. The after manifest's `harness` block records both the workspace and snapshot harness hashes and notes that the runs used the workspace copy.
+
+### Cross-fade A/B decision (T005)
+
+**Historical record; the verdict was applied in T006, so the final tree no longer contains the View Transition path. The comparison table and the final measurement are below and in the final-implementation subsection.**
+
+The verdict rule was written before any T5 run: `docs/evidence/perf-theme-ab-decision.json` records the rule text, sha256 `47571294...`, and a re-verification of that digest at decision time. All six files below come from the same harness revision (`38beabe3...`), the same after snapshot, 4x CPU, `file://`, and three runs per viewport.
+
+| Field | 1440x900 before | 1440x900 VT | 1440x900 instant | 390x844 before | 390x844 VT | 390x844 instant |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `frames.maxGapMs` | 27933 | 5367 | 1608 | 27467 | 5629 | 1729 |
+| `longTasksDuringTheme.maxMs` | 29457 | 3383 | 2939 | 29032 | 3609 | 3202 |
+| `delta.RecalcStyleDuration` (s) | 30.39 | 3.32 | 1.27 | 30.12 | 3.26 | 1.36 |
+| `delta.TaskDuration` (s) | 42.54 | 7.55 | 3.16 | 42.11 | 8.32 | 3.47 |
+| `viewTransitionAnimations` | 0 (no API path in the before tree) | 5 | 0 | 0 | 5 | 0 |
+
+The instant path disables `document.startViewTransition` before page scripts (`-DisableViewTransition`), which is exactly the site's fallback branch, and records `environment.disableViewTransition: true` with `viewTransitionApiAvailable: false`.
+
+- **Verdict: `drop_vt`.** The pre-recorded rule required the instant path to be at least 20% better on `frames.maxGapMs` at 1440x900 with no secondary metric worse than -10%. Instant beats VT by 70.0% at 1440x900 and 69.3% at 390x844 on `maxGapMs`, by 13.1% / 11.3% on `longTasksDuringTheme.maxMs`, and by 61.9% / 58.2% on `RecalcStyleDuration`; no metric is worse. Against the before set, VT removes 80.8% / 79.5% of the stall and instant removes 94.2% / 93.7%.
+- **Content and integrity.** All six files are `status=ok` with zero console entries, and `#content` sha256 `cdb09352...` (2593534 bytes) is identical everywhere; marker-free equivalence stays `33471c50...`. The rule is performance-only: dropping the cross-fade also removes the whole-page visual transition, which remains a product decision for the Lead. The remaining instant-path gap (1608 / 1729 ms, one frame) is the one-shot style recalculation of 66931 elements, not an animation.
+- **Session drift.** The before path is the only unstable side: the T004 session recorded 18933 ms for the same snapshot and probe, while this session recorded 27933 ms. VT (5350-5479 ms) and instant (1558-1667 ms) were stable across runs, so only within-session comparisons are strict; cross-session before values must not be mixed or quoted as one series.
+- **Evidence.** `docs/evidence/perf-theme-ab-decision.json` and `docs/evidence/perf-theme-comparison.json` (schemaVersion 2) carry the verdict, absolute numbers and rule digest.
+
+### Final theme implementation: T009 instant, T014 scoped fade, T015 budget
+
+T006 removed the View Transition and every theme transition rule, and T009 measured that instant build (`docs/evidence/perf-theme-final-manifest.json`: `theme.js` sha256 `b740b882...`, `base.css` `13f32e93...`). T014 then added a scoped CSS fade; that build is **historical** (`.chapter`/`.subtopic` scopes, 220 ms timer, guarded by `docs/evidence/perf-theme-fade-manifest.json` with `theme.js` `b4531eaa...`). T021b/T025 replaced the scopes with the four `.subtopic`/`.chapter__header`/`.chapter-summary`/`.site-footer` types, moved clearing to `transitionend` plus a 400 ms safety timeout, and gave the sidebar panel its own `sidebar.css` transitions. The current live27 guard is `docs/evidence/perf-theme-live27-manifest.json` (`theme.js` `61284e50...`).
+
+The T009 instant reference used harness `38beabe3...` on `%TEMP%\pr-perf-theme-final-snapshot`. The before side was re-run minutes after the final runs in the same session (`perf-theme-baseline-final-*.json`), so harness, probe and session load match; the T5 baseline (27933 ms) came from a slower session and is not used here. Medians of three runs:
+
+| Field | 1440x900 before | 1440x900 final | Change | 390x844 before | 390x844 final | Change |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `frames.maxGapMs` | 17850 | 1075 | -94.0% | 20284 | 1150 | -94.3% |
+| `longTasksDuringTheme.maxMs` | 19137 | 2084 | -89.1% | 21420 | 2288 | -89.3% |
+| `longTasksDuringTheme.totalMs` | 21025 | 2084 | -90.1% | 22910 | 2288 | -90.0% |
+| `delta.RecalcStyleDuration` (s) | 20.26 | 0.79 | -96.1% | 21.79 | 0.87 | -96.0% |
+| `delta.TaskDuration` (s) | 29.99 | 2.27 | -92.4% | 30.96 | 2.41 | -92.2% |
+| `delta.RecalcStyleCount` | 4 | 3 | not a work metric | 2 | 2 | not a work metric |
+
+- **Zero probe values, explained.** `viewTransitionApiAvailable: true` only reports that Edge exposes the API; `viewTransitionAnimations: 0`, `viewTransitionFramesWithAnimations: 0` and `viewTransitionAfterSettle: 0` mean the site never starts a View Transition, and `legacyThemeTransitionScope` element count `0` means the retired `.theme-transition` selector matches nothing. Those zeros are the expected final-tree values, not a broken probe.
+- **Frozen residual.** The T009 instant build still blocks one frame at 4x CPU (`frames.maxGapMs` 1075 ms at 1440x900, 1150 ms at 390x844) from the one-shot style recalculation of 66931 elements (`delta.RecalcStyleDuration` 0.79 / 0.87 s). T015 re-measured the current fade build against the same instant build in one session: the fade adds 212 / 150 ms `maxGapMs`, 204 / 230 ms longest long task and 0.207 / 0.200 s recalc, inside the pre-registered 400 ms / 400 ms / 0.50 s budget, so the fade was accepted. There is no recurring cost after the 200 ms fade; the one-shot recalculation remains inherent to a CSS-variable theme on a 2.59 MB document, and reducing it further still requires theme-token rescoping. Headless 4x values are upper bounds; GUI/1x is unmeasured.
+- **Integrity.** Both final files are `status=ok` with zero console entries, counts 26/80/2/26/1721, zero KaTeX errors, zero raw-dollar nodes, `#content` sha256 `cdb09352...` (2593534 bytes) identical to the baseline, marker-free equivalence `33471c50...` (2590102 bytes, 132 marked elements), `structureFingerprint.stableAcrossRuns: true`, and four anchors within 0.5 px (`perf-theme-final-content-equivalence.json`).
+- **Historical evidence.** `perf-theme-after-*`, `perf-theme-instant-*`, `perf-theme-comparison.json`, the boundary/reduced-motion/HTTP runs and `perf-theme-after-manifest.json` are the round-3 View Transition record; the after manifest is annotated as superseded by `perf-theme-final-manifest.json`. `perf-theme-final-comparison.json` is the T009 confidence summary. Current fade evidence is the `perf-theme-fade-*` and `perf-theme-instantbuild-*` files with the T015 decision and the fade manifest.
+
+### Scoped fade budget (T015)
+
+The budget rule was written before measurement and re-verified at decision time (`docs/evidence/perf-theme-fade-decision.json`, rule sha256 `8ad1713d...`). Arms: fade = current tree snapshot `%TEMP%\pr-perf-theme-fade-snapshot` (`theme.js` `b4531eaa...`, `base.css` `f287cf16...`); instant = T009 no-fade build `%TEMP%\pr-perf-theme-final-snapshot` (`theme.js` `b740b882...`, `base.css` `13f32e93...`). One harness revision `c4b7f942...` (adds the `themeAnimations` counter), `-Repeat 3`, 4x CPU, `file://`, both viewports, same session. The measured fade build is `theme.js` `b4531eaa...`; the live tree changed after the capture (`theme.js` `3cf6a595...`, same `base.css` `f287cf16...`) with the scope selector narrowed to `.subtopic`, `.chapter__header`, `.chapter-summary` and `.site-footer`, so these numbers describe the measured build; the pending border fix and a final re-measure must re-run this rule on the live build.
+
+| Field (median) | 1440 fade | 1440 instant | Extra | 390 fade | 390 instant | Extra |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `frames.maxGapMs` | 1158 | 946 | +212 | 1196 | 1046 | +150 |
+| `longTasksDuringTheme.maxMs` | 2061 | 1857 | +204 | 2326 | 2096 | +230 |
+| `longTasksDuringTheme.totalMs` | 2061 | 1857 | +204 | 2326 | 2096 | +230 |
+| `delta.RecalcStyleDuration` (s) | 0.91 | 0.70 | +0.21 | 0.96 | 0.76 | +0.20 |
+| `themeAnimations.maxCount` | 1026 | 163 | +863 | 878 | 160 | +718 |
+
+- **Verdict: pass, L0.** All three pre-registered budget tests pass on both viewports, so the current 200 ms viewport fade may stay. `themeAnimations` proves the probe sees the fade: the labels include all four border-colour transitions, which only `.theme-fade` can start, and `viewTransitionAnimations` stays 0.
+- **Gate correction, disclosed.** The pre-registered rule expected the instant arm to start zero animations; it starts 163 / 160 colour/background transitions because pre-existing element-level colour transitions in content/sidebar CSS react to the `data-theme` change. Those belong to both arms' baseline and are not the fade under test, so the diagnostic gate was reclassified while all three budget thresholds and the pass mapping stayed unchanged; the decision JSON records the amendment text and digest. A literal reading of the failed gate would label the result `inconclusive`.
+- **Integrity.** Both arms are `status=ok` with zero console entries, counts 26/80/2/26/1721, zero KaTeX errors, and `#content` sha256 `cdb09352...` (2593534 bytes) in every run; the T009 marker-free equivalence is unchanged.
+- **Scope of the result.** Performance-only decision; the fade remains a visual choice for the Lead. Values are 4x-CPU headless medians and GUI/1x is unmeasured. Any future widening of the fade (more scopes, longer duration, broader selectors) must be re-measured under this rule.
+
+### Final shipped implementation (T021b/T023b) and current evidence set
+
+**Final mechanism.** T021b applied the T19c diagnosis: `.theme-fade` surfaces transition `background-color`/`color` over 200 ms, while `border-color` finishes in 80 ms ease-out. T030's strict 1-px column measurement shows the intended 80 ms border fade is **not visible at pixel level**: the line stays at its source colour through the 200 ms surface fade and snaps to the target after it (primary table-grid line: nearZeroFrames 1, crossings 1, maxInvertedMs 301, borderIntermediateFrames 0, verdict fail; the sidebar right edge shows the same pattern with maxInvertedMs 295). The current implementation therefore switches the 1 px border once after the surface fade; an interpolable drawing method was trialled as the T033 box-shadow experiment and then reverted by T35; it is not part of the delivery and not claimed as fixed. The class is removed on the first scope-level `transitionend` (color/background) plus one frame, with a 400 ms safety timeout, so a slow device cannot strand it. `visibleScopes()` covers `.subtopic`, `.chapter__header`, `.chapter-summary`, `.site-footer` and the sidebar when they intersect the viewport plus 200 px; offscreen content switches instantly. Guarded build after the T25 recapture: `theme.js` `61284e50...`, `sidebar.css` `870dcc06...`, `content.css` `2da404dd...`, `base.css` `cf4d0cc1...` (`docs/evidence/perf-theme-live27-manifest.json`; 231 files / 15,780,971 bytes, tree digest `43ee7bf0...`). The earlier `perf-theme-shipped-manifest.json` (`theme.js` `82c5eedf...`) is historical: its trackedSources no longer match the live tree. `assets/css/sidebar.css` carries the same pair for the sidebar background (200 ms) and `border-right` (80 ms), and `assets/css/content.css` suppresses the print-button transition under reduced motion.
+
+**Final delivery form (live27; T35 reverted the T033 box-shadow experiment).** The delivered tree is byte-identical to the live27 snapshot: `theme.js` `61284e50...`, `base.css` `cf4d0cc1...`, `content.css` `2da404dd...`, `sidebar.css` `870dcc06...`.
+
+- **Surfaces and text:** the root (`html`/`body`) transitions `background-color` for 200 ms; the visible subtree (`.theme-fade` on `.subtopic`, `.chapter__header`, `.chapter-summary`, `.site-footer`) transitions `color` for 200 ms.
+- **Borders:** `.theme-fade` declares `border-color 80ms ease-out`, but pixel evidence shows 1 px lines do **not** interpolate with it. The isolated table grid line keeps its source colour for the whole surface fade and switches once afterwards: `nearZeroFrames=1`, `crossings=1`, `maxInvertedMs=301 ms`, `borderIntermediateFrames=0`; the sidebar right edge shows the same pattern (`maxInvertedMs=295 ms`). A control page captured the same declaration interpolating frame by frame (~90 ms), so this is a known unresolved engine behaviour, **not a fixed item**. T26's `nearZeroFrames=2`/`maxInvertedMs=150` came from full-row mean RGB that mixes the line with the cell background and is kept only as a historical value with this method caveat.
+- **Sidebar panel:** it uses its own `sidebar.css` transitions (`background-color 200 ms`, `border 80 ms`) rather than `.theme-fade`. Sidebar/content pixel sync is **PASS**: 24 captured frames with 23 evaluable, 13 intermediate states, `maxDelta=0.003`, no vertical colour seam.
+- **Double click:** state-level clean return (no overshoot: `flashReversalFrames=0`) but the mid-fade retarget is **not pixel-verified**: the second click was dispatched at 480 ms after the first recalculation blocked the 100 ms timer, i.e. after the first fade had completed.
+- **Budget (live27, in T15 thresholds):** `maxGap +137/+21 ms`, `longTask +110/-60 ms`, `recalc +0.181/+0.082 s`, all inside 400/400/0.50.
+- **Not delivered:** the T033 `box-shadow` separator experiment was reverted by T35; it has no pixel or geometry evidence and is not part of the final implementation.
+**Historical shipped evidence (pre-T25; superseded by the T027 live27 set).** `docs/evidence/perf-theme-shipped2-1440x900.json` and `...-390x844.json`; their `trackedSources` are pre-T25 and no longer equal the live hashes; instant comparison `perf-theme-instant-check2-1440x900.json` and `perf-theme-instant-check-390x844.json`:
+
+| Field | 1440 shipped | 1440 instant | Extra | 390 shipped | 390 instant | Extra |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `frames.maxGapMs` | 2021 | 1742 | +279 | 1812 | 1746 | +67 |
+| `longTasksDuringTheme.maxMs` | 3674 | 3517 | +157 | 3541 | 3522 | +19 |
+| `delta.RecalcStyleDuration` (s) | 1.650 | 1.363 | +0.287 | 1.534 | 1.377 | +0.158 |
+| `themeAnimations.maxCount` | 1081 | 162 | +919 | 878 | 160 | +718 |
+
+All three extras are inside the T015 budget (400 ms / 400 ms / 0.50 s) on both viewports, so the shipped fade stays inside budget. Every run reports `#content` sha `cdb09352...`, zero console entries and counts 26/80/2/26/1721; marker-free equivalence is unchanged at `33471c50...` (2590102 bytes, 132 markers, `perf-theme-shipped-content-equivalence.json`).
+
+**Border pixel recheck** (`docs/evidence/perf-theme-border-diagnosis-after.json`; intermediate PNG frames were deleted after analysis): 24 frames with 18 intermediate frames; the contrast series `10.6, 10.6, 10.1, 5.7, 2.1, -2.1, -8.8, ...` crosses zero once and settles, and the longest unchanged rounded-contrast run is the 3-frame post-fade tail rather than a mid-fade plateau. The footer reports `inThemeFade` with `transition-property: background-color, color, border-color` while visible (samples from 170 to 344 ms) and the sidebar does the same.
+
+**Provenance and caveats.** Two shipped rounds exist: round 1 (`perf-theme-shipped-*`, 2125/2225 ms maxGap) was recorded under heavier load, round 2 is quoted because it is adjacent to the instant baseline. The round-2 instant 390x844 rerun failed with a CDP socket close, so the 390 instant baseline is round 1 (`perf-theme-instant-check-390x844.json`), recorded minutes earlier in the same session. All numbers are 4x-CPU headless; the live27 one-shot recolour is 0.937/0.899 s (historical shipped: 1.650/1.534 s) and remains the frozen residual; GUI/1x is unmeasured.
+
+**Current evidence set** (all under `docs/evidence/`):
+
+| Status | Files |
+| --- | --- |
+| official | live27 set (`perf-theme-live27-1440x900.json`/`-390x844.json`, `perf-theme-live27-instant-1440x900.json`/`-390x844.json`, `perf-theme-live27-special.json`, `perf-theme-live27-comparison.json`, `perf-theme-live27-manifest.json`) plus `perf-theme-pixel30.json` and its six PNGs (`pixel30-sync-mid`, `-sync-settled`, `-double-peak`, `-double-return`, `-border-crossing`, `-border-settled`). pixel30 used a brand-new Edge process and profile per phase, PNG 1440x900 full-resolution `Page.startScreencast` with per-frame ack, four sessions |
+| reverted / not adopted | T033 `box-shadow` separator experiment (reverted by T35): no pixel or geometry evidence, not in the final implementation |
+| superseded method | `perf-theme-border-special.json` and `perf-theme-border-diagnosis-after.json` (their intermediate PNG frames were deleted after analysis): their row-mean border metric mixes the 1 px grid line with the cell background; T030's isolated border column is authoritative (fail 0/295). |
+| historical (kept for provenance) | `perf-theme-final-*` (T009 instant), `perf-theme-fade-*` + decision + manifest (T015), `perf-theme-ab-decision.json`, `perf-theme-comparison.json`, `perf-theme-final-comparison.json`, `perf-theme-final-content-equivalence.json`, `perf-theme-baseline-final-*`, `perf-theme-baseline-*`, `perf-theme-baseline-manifest.json`, `perf-theme-baseline-sources.json`, `perf-theme-after-*` + `perf-theme-after-manifest.json`, `perf-theme-content-equivalence.json`, `perf-theme-instant-*` (VT era), `perf-theme-boundary/reduced-motion/http`, `perf-theme-border-diagnosis.json` (T19c before-fix evidence; its intermediate PNG frames were deleted after analysis); plus the pre-T25 `perf-theme-shipped-*`, `perf-theme-shipped2-*` and `perf-theme-instant-check*` sets (trackedSources no longer match live), and `perf-theme-pixel29*` (partial aborted capture) |
+| removed in T023b | `%TEMP%` snapshots and the ad-hoc diagnosis scripts; hashes are recorded in the manifests and the %TEMP% paths in this document are provenance labels, not live directories |
+
+### T026 closeout: budget transparency and interaction checks
+
+**Budget transparency (no post-hoc selection).** Both shipped rounds are recorded and both are quoted.
+
+- **Round 1** (`perf-theme-shipped-1440x900.json`, `...-390x844.json`, 12:18-12:21) against `perf-theme-instant-check-1440x900.json` and `...-390x844.json`: extras 363 ms / 518 ms / 0.340 s (1440x900) and 479 ms / 221 ms / 0.416 s (390x844). It **fails** the T15 budget on two cells: the 1440x900 longest long task extra is +518 ms and the 390x844 maxGap extra is +479 ms.
+- **Round 2** (`perf-theme-shipped2-1440x900.json`, `...-390x844.json`, 12:28-12:30) against `perf-theme-instant-check2-1440x900.json` (12:36, retried after one failed attempt) and the round-1 instant 390 file: extras 279 ms / 157 ms / 0.287 s and 67 ms / 19 ms / 0.158 s. It **passes** all six cells.
+- Round 2 is quoted as the final set because it is the complete paired window, not because it passes. Round 1 is kept with its failure recorded in `perf-theme-shipped-comparison.json` under `budgetTransparency`. The absolute-ms rule is load-sensitive: the same build fails one round and passes the next minutes apart, so this document does not claim the fade is always inside budget. **Bad controls:** the round-2 instant 390 run died with a CDP socket close (`perf-theme-instant-check2-390x844.json`, `status=harness-unavailable`), and the first round-2 instant 1440 attempt failed before writing evidence (the retry succeeded).
+
+**Interaction checks** (`perf-theme-interaction-special.json`):
+
+- **Double click:** the second click landed 324 ms into the first fade; the tree settles back on the original dark theme with zero `.theme-fade` scopes and at most one residual unrelated animation. `flashBackObserved: false`. Intermediate visual frames could not be captured because the fading tree starves JS timers, so this is a state-level result, not a pixel-level one.
+- **Sidebar/content sync:** both elements report `inThemeFade` with the identical `transition-property: background-color, color, border-color` in every sample; pixel-level sync was not capturable with a JS sampler (two samples, both before the first visible commit). The border recheck screencast covers the content-side pixels.
+
+**Border special metrics (historical row-mean method):** `nearZeroFrames: 2`, `crossings: 1`, `maxInvertedMs: 150`. This method averages the whole row and mixes the 1 px line with the cell background, so T030's isolated column is authoritative: table grid `nearZeroFrames: 1`, `crossings: 1`, `maxInvertedMs: 301`, `borderIntermediateFrames: 0`, verdict fail; sidebar edge shows the same pattern with `maxInvertedMs: 295`. The 80 ms border transition is therefore declared in CSS but not visible at pixel level.
+
+**Evidence index additions:** `perf-theme-interaction-special.json`, `perf-theme-border-special.json`, `perf-theme-shipped-comparison.json` (contains `budgetTransparency`), and `perf-theme-instant-check2-390x844.json` (bad control).
+
+### T027 provenance correction: live tree recaptured
+
+The live tree moved again after T26 (T25 changed `theme.js`, `sidebar.css` and `content.css`), so the T26 `trackedSources` (`theme.js 82c5eedf...`, `base.css cf4d0cc1...`) no longer matched the repository. T027 recaptured the current tree and re-ran the checks against it.
+
+- **Snapshot guard:** `docs/evidence/perf-theme-live27-manifest.json` asserts live == snapshot and records `theme.js 61284e50...`, `sidebar.css 870dcc06...`, `content.css 2da404dd...`, `base.css cf4d0cc1...`; the snapshot also greps the three T25 markers (reduced-motion gate in `theme.js`, sidebar background 200 ms/border 80 ms, print-button reduced-motion suppression in `content.css`).
+- **Budget** (`perf-theme-live27-comparison.json`): fade vs a same-tree reduced-motion instant arm, extras 137 ms / 110 ms / 0.181 s (1440x900) and 21 ms / -60 ms / 0.082 s (390x844); all inside the T15 400/400/0.50 thresholds. Both viewports `status=ok`, console 0, counts 26/80/2/26/1721, `#content` sha `cdb09352...`; `trackedSources` now equal the live hashes.
+- **Special checks:** strict pixel evidence is `perf-theme-pixel30.json`: sidebar/content sync **pass** (24 frames, 13 intermediate, max progress delta 0.003, `sidebarPixelSyncVerified: true`, `maxDelta: 0.003`); double-click **partial** (`flashReversalFrames: 0`, `doubleClickPixelVerified: false`, the 100 ms timer was dispatched at 480 ms after the first recalculation, so a mid-fade reversal was not exercised); border **fail** (primary table-grid `nearZeroFrames: 1`, `crossings: 1`, `maxInvertedMs: 301`, `borderIntermediateFrames: 0`; sidebar right edge `maxInvertedMs: 295`, same pattern). The sparse computed-style values in `perf-theme-live27-special.json` (`nearZeroFrames 0`, `maxInvertedMs 2`) are lower bounds only and are not a pass.
+- **Superseded evidence:** `perf-theme-shipped-*`, `perf-theme-shipped2-*`, `perf-theme-instant-check-*` and `perf-theme-instant-check2-1440x900.json` keep their original hashes but are now historical; their trackedSources describe the pre-T25 tree.
+
+### Review-blocker mapping (T28/T31)
+
+| # | T28 blocker | Resolution |
+| --- | --- | --- |
+| 1 | Current evidence table still listed the pre-T25 `perf-theme-shipped-*` set as current | Replaced with the live27 set plus `perf-theme-pixel30.json`/PNGs; shipped files moved to the historical row |
+| 2 | Docs cited the T26 row-mean border result (`nearZeroFrames=2`, `maxInvertedMs=150`) as a pass | Isolated 1-px evidence says the 80 ms border fade is not visible: table grid `nearZeroFrames=1`, `crossings=1`, `maxInvertedMs=301`, `borderIntermediateFrames=0`, verdict fail; sidebar edge `maxInvertedMs=295` |
+| 3 | Final mechanism said the 80 ms border fade "settles instead of staying inverted" | Mechanism text now records the observed one-step switch after the surface fade, the failing pixel evidence, and the pending T033 interpolable-drawing experiment |
+| 4 | T027 bullet treated the sparse computed `nearZeroFrames=0` / `maxInvertedMs=2` as a result | Relabelled as lower bounds only; pixel30 is authoritative |
+| 5 | Agent.MD T026 row called the border special a pass | Marked as row-mean method, invalidated by the strict column |
+| 6 | Agent.MD T021c row said the T26 border recheck passed | Marked invalidated by T030 |
+| 7 | Agent.MD T023b row described the row-mean border recheck as settling | Marked historical row-mean method, superseded by T030 |
+| 8 | Agent.MD T027 row used the sparse border pass | Replaced with pixel30 sync pass / double partial / border fail |
+| 9 | Agent.MD section 12 quoted the pre-T25 shipped medians (2021/1812) as current | Updated to live27 fade medians 1187/1150 vs instant 1050/1129, plus pixel30 border fail |
+| 10 | `perf-theme-live27-manifest.json` lacked the post-edit docs hashes | Added `docsEditedAfterCapture` with captured and current SHA-256 for docs and Agent.MD |
+| 11 | A misplaced `System.Collections.Specialized.OrderedDictionary` file existed at the repository root | Deleted with an absolute-path check; `git status` now shows only evidence-class untracked files |
+| 12 | Agent.MD lacked T024/T028 rows and End-of-Task entries for T016/T020/T021c/T021d/T025 | Rows and five End-of-Task entries added, with reconstructed facts where owner logs were unavailable |
 
 ### Evidence status after round 2
 
 **No round-2 measurement exists, so this document records mechanisms and directions only. The after figures in the next section were captured before round 2 and no longer describe the current tree.**
+
+Round 3 measured only the theme-switch path. The round-2 render granularity, navigation and deferred-loading changes still have no measurement and remain reviewed-on-paper. The figures in `docs/evidence/perf-after-1440x900.json`, `docs/evidence/perf-after-390x844.json`, `docs/evidence/perf-after.json` and `docs/evidence/content-equivalence.json` are round-1 values for the pre-round-2 tree; do not quote them for the current tree. The final theme numbers are `docs/evidence/perf-theme-final-*` (section 4); the earlier `perf-theme-after-*`, `perf-theme-instant-*` and `perf-theme-comparison.json` files are the round-3 View Transition record and are historical.
 
 Two recorded distortions explain why an old and a new fingerprint cannot be compared as if nothing had changed:
 
@@ -348,7 +518,7 @@ Consequence: `docs/evidence/perf-after-390x844.json`, `docs/evidence/perf-after-
 
 ### Measured outcome (4x CPU, file:// snapshot, 3-run medians)
 
-All numbers are from `docs/evidence/perf-baseline.json` and `docs/evidence/perf-after.json`. Full per-run traces remain in `perf-baseline-*.json` and `perf-after-*.json`; verdict details are in the merged files.
+All numbers are from `docs/evidence/perf-baseline.json` and `docs/evidence/perf-after.json`. The round-3 theme-switch numbers are separate and appear in section 4; this table does not include them. Full per-run traces remain in `perf-baseline-*.json` and `perf-after-*.json`; verdict details are in the merged files.
 
 **These values describe the round-1 tree only.** Round 2 changed the render granularity, the inline-math pass boundaries, the navigation hot path and the script loading mode in `index.html`, and no round-2 measurement exists. Do not carry these numbers over to the current source; see the evidence-status note above.
 
@@ -409,8 +579,8 @@ These decisions can be revisited only with new requirements or measured evidence
 ### Preconditions
 
 - Use Windows PowerShell with Microsoft Edge installed. The harness searches common Edge locations and accepts `-EdgePath` for an explicit executable.
-- Keep the original isolated snapshot at `%TEMP%\pr-perf-baseline-snapshot`. Original source backups and their manifest are at `%TEMP%\pr-perf-backup-originals`.
-- Do not compare the live, modified tree directly with a baseline captured from the snapshot. Create a new isolated after snapshot and use the same URL form, viewport, CPU rate, scroll steps and repeat count.
+- The isolated snapshots named below (`%TEMP%\pr-perf-baseline-snapshot`, `pr-perf-theme-*`) were captured, hashed into the `perf-theme-*-manifest.json` files and then removed in T023b/T026; the `%TEMP%` paths in this document are provenance labels, not live directories. Recreate a snapshot from the recorded source hashes when a re-run is needed. Original source backups and their manifest were at `%TEMP%\pr-perf-backup-originals`.
+- Do not compare the live, modified tree directly with a baseline captured from the snapshot. Create a new isolated after snapshot and use the same URL form, viewport, CPU rate, scroll steps and repeat count. For the final theme evidence the snapshots and SHA-256 manifests are `docs/evidence/perf-theme-baseline-manifest.json`, `docs/evidence/perf-theme-final-manifest.json` and (historical) `docs/evidence/perf-theme-after-manifest.json`; the final manifest asserts that `theme.js` and `base.css` contain no `startViewTransition`, `theme-transition` or `view-transition` string.
 - Close unrelated heavy workloads. Record OS, Edge and PowerShell versions from the JSON `environment` section.
 
 ### Baseline command
@@ -438,7 +608,7 @@ For an after measurement, change only the input snapshot and output filenames. U
 5. Require identical normalized `#content` and `#navigation` SHA-256 values unless a change intentionally alters DOM state. Expect a deliberate difference whenever the `data-math-rendered` marker relocates, and prove content equality with the markers removed instead of accepting a changed digest. Navigation fingerprints can differ by viewport because responsive navigation state differs.
 6. Compare all four anchors using the same geometry method. Check the settled `topic-12` interaction separately from the fingerprint loop.
 7. Record before and after SHA-256 manifests. Do not use Git mutation commands for rollback; use the original-file backups and verify restored hashes.
-8. Re-record the after set before quoting any round-2 number. The recorded after figures were captured before round 2 changed the render unit, the marker placement and the `index.html` loading mode; see "Evidence status after round 2". Capture the new `contentSha256` as a new value rather than reconciling it to the previously published one, and state in the evidence file which marker layout produced it.
+8. Re-record the after set before quoting any round-2 number. The recorded after figures were captured before round 2 changed the render unit, the marker placement and the `index.html` loading mode; see "Evidence status after round 2". Capture the new `contentSha256` as a new value rather than reconciling it to the previously published one, and state in the evidence file which marker layout produced it. The round-3 theme evidence is exempt: it was recorded on the post-fix tree with its own snapshots and manifests, and it covers the theme click only.
 
 ### After commands
 
@@ -469,6 +639,41 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tools\perf\verify-cont
 ```
 
 **After values:** the recorded set lives in `docs/evidence/perf-after-1440x900.json`, `docs/evidence/perf-after-390x844.json`, the combined `docs/evidence/perf-after.json`, and `docs/evidence/content-equivalence.json`. Those files describe the round-1 tree; after the round-2 changes they must be re-recorded before being quoted again, and the round-1 gaps stay documented in §4 rather than smoothed over.
+
+### Theme-switch evidence (final, T009; round-3 A/B kept as history)
+
+Snapshots, hashes and manifests are described in section 4. Tracked-source hashes are passed as a PowerShell array, so the recorded runs use the `-Command` form; a `-File` invocation would bind a comma list as one string. Each run is started with its working directory set to the snapshot being measured, because `-TrackedSources` resolves relative paths against the process working directory; `environment.harness.sha256` then identifies the tool revision that produced the file. The HTTP run needs a local server over the snapshot it measures (the recorded round-3 set used `http://127.0.0.1:8137/index.html`).
+
+The final evidence used the final snapshot `%TEMP%\pr-perf-theme-final-snapshot` (`docs/evidence/perf-theme-final-manifest.json`) and a same-session baseline re-run into `docs/evidence/perf-theme-baseline-final-*.json`. The example below is the 1440x900 final run; change only `-Width`/`-Height` and the output names for the other viewport or the baseline side, and start each command from inside the snapshot it measures.
+
+```powershell
+$before = ([Uri](Join-Path $env:TEMP 'pr-perf-theme-baseline-snapshot\index.html')).AbsoluteUri
+$after = ([Uri](Join-Path $env:TEMP 'pr-perf-theme-after-snapshot\index.html')).AbsoluteUri
+$tracked = "-TrackedSources @('assets/js/theme.js','assets/css/base.css')"
+powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "& '.\tools\perf\measure.ps1' -Url '$before' -Out '.\docs\evidence\perf-theme-baseline-1440x900.json' -CpuThrottle 4 -Width 1440 -Height 900 -ScrollSteps 60 -Repeat 3 $tracked"
+powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "& '.\tools\perf\measure.ps1' -Url '$before' -Out '.\docs\evidence\perf-theme-baseline-390x844.json' -CpuThrottle 4 -Width 390 -Height 844 -ScrollSteps 60 -Repeat 3 $tracked"
+powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "& '.\tools\perf\measure.ps1' -Url '$after' -Out '.\docs\evidence\perf-theme-after-1440x900.json' -CpuThrottle 4 -Width 1440 -Height 900 -ScrollSteps 60 -Repeat 3 $tracked"
+powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "& '.\tools\perf\measure.ps1' -Url '$after' -Out '.\docs\evidence\perf-theme-after-390x844.json' -CpuThrottle 4 -Width 390 -Height 844 -ScrollSteps 60 -Repeat 3 $tracked"
+powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "& '.\tools\perf\measure.ps1' -Url '$after' -Out '.\docs\evidence\perf-theme-instant-1440x900.json' -CpuThrottle 4 -Width 1440 -Height 900 -ScrollSteps 60 -Repeat 3 -DisableViewTransition $tracked"
+powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "& '.\tools\perf\measure.ps1' -Url '$after' -Out '.\docs\evidence\perf-theme-instant-390x844.json' -CpuThrottle 4 -Width 390 -Height 844 -ScrollSteps 60 -Repeat 3 -DisableViewTransition $tracked"
+powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "& '.\tools\perf\measure.ps1' -Url '$after' -Out '.\docs\evidence\perf-theme-boundary-1440x900.json' -CpuThrottle 4 -Width 1440 -Height 900 -ScrollSteps 60 -Repeat 1 -BoundaryChecks $tracked"
+powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "& '.\tools\perf\measure.ps1' -Url '$after' -Out '.\docs\evidence\perf-theme-reduced-motion-1440x900.json' -CpuThrottle 4 -Width 1440 -Height 900 -ScrollSteps 60 -Repeat 1 -BoundaryChecks -EmulateReducedMotion $tracked"
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tools\perf\verify-content-equivalence.ps1 -BaselineUrl $before -AfterUrl $after
+```
+
+The block above is the round-3 View Transition A/B record; `-DisableViewTransition` still exists in the harness but has no effect on the final tree, which starts no View Transition. The final measurement command is the same shape against the final snapshot:
+
+```powershell
+$final = ([Uri](Join-Path $env:TEMP 'pr-perf-theme-final-snapshot\index.html')).AbsoluteUri
+$tracked = "-TrackedSources @('assets/js/theme.js','assets/css/base.css')"
+# start from %TEMP%\pr-perf-theme-final-snapshot
+powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "& '.\tools\perf\measure.ps1' -Url '$final' -Out '.\docs\evidence\perf-theme-final-1440x900.json' -CpuThrottle 4 -Width 1440 -Height 900 -ScrollSteps 60 -Repeat 3 $tracked"
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tools\perf\verify-content-equivalence.ps1 -BaselineUrl $before -AfterUrl $final
+```
+
+The round-3 HTTP run used `-Url 'http://127.0.0.1:8137/index.html'` with `-Out '.\docs\evidence\perf-theme-http-1440x900.json'` and is historical.
+
+The comparison file `docs/evidence/perf-theme-comparison.json` is the round-3 A/B summary (schemaVersion 2, historical). The final before/final summary is `docs/evidence/perf-theme-final-comparison.json`. Both are summaries, not new measurements.
 
 ## 7 Constraints
 

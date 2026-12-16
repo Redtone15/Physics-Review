@@ -1,0 +1,608 @@
+{
+    "schemaVersion":  1,
+    "kind":  "live27-special",
+    "task":  "T027",
+    "capturedAt":  "2026-12-16T13:06:57.8595894+08:00",
+    "url":  "file:///C:/Users/ruiha/AppData/Local/Temp/pr-perf-theme-live27-snapshot/index.html",
+    "sync":  {
+                 "samples":  [
+                                 {
+                                     "t":  3.599999997764826,
+                                     "theme":  "light",
+                                     "contentBg":  "rgb(19, 19, 23)",
+                                     "sidebarBg":  "rgb(10, 10, 12)",
+                                     "contentL":  20.333333333333332,
+                                     "sidebarL":  10.666666666666666,
+                                     "cf":  true,
+                                     "sf":  false
+                                 },
+                                 {
+                                     "t":  476,
+                                     "theme":  "light",
+                                     "contentBg":  "rgb(19, 19, 23)",
+                                     "sidebarBg":  "rgb(10, 10, 12)",
+                                     "contentL":  20.333333333333332,
+                                     "sidebarL":  10.666666666666666,
+                                     "cf":  true,
+                                     "sf":  false
+                                 },
+                                 {
+                                     "t":  487.19999999925494,
+                                     "theme":  "light",
+                                     "contentBg":  "rgb(242, 243, 247)",
+                                     "sidebarBg":  "rgb(251, 251, 253)",
+                                     "contentL":  244,
+                                     "sidebarL":  251.66666666666666,
+                                     "cf":  false,
+                                     "sf":  false
+                                 },
+                                 {
+                                     "t":  527.6999999992549,
+                                     "theme":  "light",
+                                     "contentBg":  "rgb(242, 243, 247)",
+                                     "sidebarBg":  "rgb(251, 251, 253)",
+                                     "contentL":  244,
+                                     "sidebarL":  251.66666666666666,
+                                     "cf":  false,
+                                     "sf":  false
+                                 },
+                                 {
+                                     "t":  528.3999999985099,
+                                     "theme":  "light",
+                                     "contentBg":  "rgb(242, 243, 247)",
+                                     "sidebarBg":  "rgb(251, 251, 253)",
+                                     "contentL":  244,
+                                     "sidebarL":  251.66666666666666,
+                                     "cf":  false,
+                                     "sf":  false
+                                 },
+                                 {
+                                     "t":  532.5999999977648,
+                                     "theme":  "light",
+                                     "contentBg":  "rgb(242, 243, 247)",
+                                     "sidebarBg":  "rgb(251, 251, 253)",
+                                     "contentL":  244,
+                                     "sidebarL":  251.66666666666666,
+                                     "cf":  false,
+                                     "sf":  false
+                                 },
+                                 {
+                                     "t":  537.3000000007451,
+                                     "theme":  "light",
+                                     "contentBg":  "rgb(242, 243, 247)",
+                                     "sidebarBg":  "rgb(251, 251, 253)",
+                                     "contentL":  244,
+                                     "sidebarL":  251.66666666666666,
+                                     "cf":  false,
+                                     "sf":  false
+                                 },
+                                 {
+                                     "t":  540.8999999985099,
+                                     "theme":  "light",
+                                     "contentBg":  "rgb(242, 243, 247)",
+                                     "sidebarBg":  "rgb(251, 251, 253)",
+                                     "contentL":  244,
+                                     "sidebarL":  251.66666666666666,
+                                     "cf":  false,
+                                     "sf":  false
+                                 },
+                                 {
+                                     "t":  545.1999999992549,
+                                     "theme":  "light",
+                                     "contentBg":  "rgb(242, 243, 247)",
+                                     "sidebarBg":  "rgb(251, 251, 253)",
+                                     "contentL":  244,
+                                     "sidebarL":  251.66666666666666,
+                                     "cf":  false,
+                                     "sf":  false
+                                 },
+                                 {
+                                     "t":  549.3000000007451,
+                                     "theme":  "light",
+                                     "contentBg":  "rgb(242, 243, 247)",
+                                     "sidebarBg":  "rgb(251, 251, 253)",
+                                     "contentL":  244,
+                                     "sidebarL":  251.66666666666666,
+                                     "cf":  false,
+                                     "sf":  false
+                                 },
+                                 {
+                                     "t":  553.3999999985099,
+                                     "theme":  "light",
+                                     "contentBg":  "rgb(242, 243, 247)",
+                                     "sidebarBg":  "rgb(251, 251, 253)",
+                                     "contentL":  244,
+                                     "sidebarL":  251.66666666666666,
+                                     "cf":  false,
+                                     "sf":  false
+                                 },
+                                 {
+                                     "t":  557.6999999992549,
+                                     "theme":  "light",
+                                     "contentBg":  "rgb(242, 243, 247)",
+                                     "sidebarBg":  "rgb(251, 251, 253)",
+                                     "contentL":  244,
+                                     "sidebarL":  251.66666666666666,
+                                     "cf":  false,
+                                     "sf":  false
+                                 },
+                                 {
+                                     "t":  561.6999999992549,
+                                     "theme":  "light",
+                                     "contentBg":  "rgb(242, 243, 247)",
+                                     "sidebarBg":  "rgb(251, 251, 253)",
+                                     "contentL":  244,
+                                     "sidebarL":  251.66666666666666,
+                                     "cf":  false,
+                                     "sf":  false
+                                 },
+                                 {
+                                     "t":  566,
+                                     "theme":  "light",
+                                     "contentBg":  "rgb(242, 243, 247)",
+                                     "sidebarBg":  "rgb(251, 251, 253)",
+                                     "contentL":  244,
+                                     "sidebarL":  251.66666666666666,
+                                     "cf":  false,
+                                     "sf":  false
+                                 },
+                                 {
+                                     "t":  570.1999999992549,
+                                     "theme":  "light",
+                                     "contentBg":  "rgb(242, 243, 247)",
+                                     "sidebarBg":  "rgb(251, 251, 253)",
+                                     "contentL":  244,
+                                     "sidebarL":  251.66666666666666,
+                                     "cf":  false,
+                                     "sf":  false
+                                 },
+                                 {
+                                     "t":  574.1999999992549,
+                                     "theme":  "light",
+                                     "contentBg":  "rgb(242, 243, 247)",
+                                     "sidebarBg":  "rgb(251, 251, 253)",
+                                     "contentL":  244,
+                                     "sidebarL":  251.66666666666666,
+                                     "cf":  false,
+                                     "sf":  false
+                                 },
+                                 {
+                                     "t":  578.5999999977648,
+                                     "theme":  "light",
+                                     "contentBg":  "rgb(242, 243, 247)",
+                                     "sidebarBg":  "rgb(251, 251, 253)",
+                                     "contentL":  244,
+                                     "sidebarL":  251.66666666666666,
+                                     "cf":  false,
+                                     "sf":  false
+                                 },
+                                 {
+                                     "t":  582.5,
+                                     "theme":  "light",
+                                     "contentBg":  "rgb(242, 243, 247)",
+                                     "sidebarBg":  "rgb(251, 251, 253)",
+                                     "contentL":  244,
+                                     "sidebarL":  251.66666666666666,
+                                     "cf":  false,
+                                     "sf":  false
+                                 },
+                                 {
+                                     "t":  587.3000000007451,
+                                     "theme":  "light",
+                                     "contentBg":  "rgb(242, 243, 247)",
+                                     "sidebarBg":  "rgb(251, 251, 253)",
+                                     "contentL":  244,
+                                     "sidebarL":  251.66666666666666,
+                                     "cf":  false,
+                                     "sf":  false
+                                 },
+                                 {
+                                     "t":  591,
+                                     "theme":  "light",
+                                     "contentBg":  "rgb(242, 243, 247)",
+                                     "sidebarBg":  "rgb(251, 251, 253)",
+                                     "contentL":  244,
+                                     "sidebarL":  251.66666666666666,
+                                     "cf":  false,
+                                     "sf":  false
+                                 },
+                                 {
+                                     "t":  595.1999999992549,
+                                     "theme":  "light",
+                                     "contentBg":  "rgb(242, 243, 247)",
+                                     "sidebarBg":  "rgb(251, 251, 253)",
+                                     "contentL":  244,
+                                     "sidebarL":  251.66666666666666,
+                                     "cf":  false,
+                                     "sf":  false
+                                 },
+                                 {
+                                     "t":  599.3999999985099,
+                                     "theme":  "light",
+                                     "contentBg":  "rgb(242, 243, 247)",
+                                     "sidebarBg":  "rgb(251, 251, 253)",
+                                     "contentL":  244,
+                                     "sidebarL":  251.66666666666666,
+                                     "cf":  false,
+                                     "sf":  false
+                                 },
+                                 {
+                                     "t":  603.5999999977648,
+                                     "theme":  "light",
+                                     "contentBg":  "rgb(242, 243, 247)",
+                                     "sidebarBg":  "rgb(251, 251, 253)",
+                                     "contentL":  244,
+                                     "sidebarL":  251.66666666666666,
+                                     "cf":  false,
+                                     "sf":  false
+                                 }
+                             ],
+                 "conclusion":  {
+                                    "samples":  23,
+                                    "usable":  23,
+                                    "sidebarInFade":  0,
+                                    "contentInFade":  2,
+                                    "verdict":  "same-scope-same-properties",
+                                    "pixelSyncVerified":  false,
+                                    "note":  "Both elements are in .theme-fade with identical transition-property; JS sampling is starved by the fade, so pixel-level sync still relies on the T26 pixel evidence (base.css unchanged)."
+                                }
+             },
+    "doubleClick":  {
+                        "samples":  [
+                                        {
+                                            "t":  216,
+                                            "theme":  "dark",
+                                            "bg":  "rgb(10, 10, 12)",
+                                            "bodyL":  10.666666666666666,
+                                            "fade":  3,
+                                            "tr":  26
+                                        },
+                                        {
+                                            "t":  380.8999999985099,
+                                            "theme":  "dark",
+                                            "bg":  "rgb(10, 10, 12)",
+                                            "bodyL":  10.666666666666666,
+                                            "fade":  3,
+                                            "tr":  26
+                                        },
+                                        {
+                                            "t":  772.5,
+                                            "theme":  "dark",
+                                            "bg":  "rgb(10, 10, 12)",
+                                            "bodyL":  10.666666666666666,
+                                            "fade":  0,
+                                            "tr":  0
+                                        },
+                                        {
+                                            "t":  774.1999999992549,
+                                            "theme":  "dark",
+                                            "bg":  "rgb(10, 10, 12)",
+                                            "bodyL":  10.666666666666666,
+                                            "fade":  0,
+                                            "tr":  0
+                                        },
+                                        {
+                                            "t":  777.6999999992549,
+                                            "theme":  "dark",
+                                            "bg":  "rgb(10, 10, 12)",
+                                            "bodyL":  10.666666666666666,
+                                            "fade":  0,
+                                            "tr":  0
+                                        },
+                                        {
+                                            "t":  782,
+                                            "theme":  "dark",
+                                            "bg":  "rgb(10, 10, 12)",
+                                            "bodyL":  10.666666666666666,
+                                            "fade":  0,
+                                            "tr":  0
+                                        },
+                                        {
+                                            "t":  786.3000000007451,
+                                            "theme":  "dark",
+                                            "bg":  "rgb(10, 10, 12)",
+                                            "bodyL":  10.666666666666666,
+                                            "fade":  0,
+                                            "tr":  0
+                                        },
+                                        {
+                                            "t":  790.1999999992549,
+                                            "theme":  "dark",
+                                            "bg":  "rgb(10, 10, 12)",
+                                            "bodyL":  10.666666666666666,
+                                            "fade":  0,
+                                            "tr":  0
+                                        },
+                                        {
+                                            "t":  794.3999999985099,
+                                            "theme":  "dark",
+                                            "bg":  "rgb(10, 10, 12)",
+                                            "bodyL":  10.666666666666666,
+                                            "fade":  0,
+                                            "tr":  0
+                                        },
+                                        {
+                                            "t":  798.6000000014901,
+                                            "theme":  "dark",
+                                            "bg":  "rgb(10, 10, 12)",
+                                            "bodyL":  10.666666666666666,
+                                            "fade":  0,
+                                            "tr":  0
+                                        },
+                                        {
+                                            "t":  802.6999999992549,
+                                            "theme":  "dark",
+                                            "bg":  "rgb(10, 10, 12)",
+                                            "bodyL":  10.666666666666666,
+                                            "fade":  0,
+                                            "tr":  0
+                                        },
+                                        {
+                                            "t":  806.8999999985099,
+                                            "theme":  "dark",
+                                            "bg":  "rgb(10, 10, 12)",
+                                            "bodyL":  10.666666666666666,
+                                            "fade":  0,
+                                            "tr":  0
+                                        },
+                                        {
+                                            "t":  811,
+                                            "theme":  "dark",
+                                            "bg":  "rgb(10, 10, 12)",
+                                            "bodyL":  10.666666666666666,
+                                            "fade":  0,
+                                            "tr":  0
+                                        },
+                                        {
+                                            "t":  815.1999999992549,
+                                            "theme":  "dark",
+                                            "bg":  "rgb(10, 10, 12)",
+                                            "bodyL":  10.666666666666666,
+                                            "fade":  0,
+                                            "tr":  0
+                                        },
+                                        {
+                                            "t":  819.3999999985099,
+                                            "theme":  "dark",
+                                            "bg":  "rgb(10, 10, 12)",
+                                            "bodyL":  10.666666666666666,
+                                            "fade":  0,
+                                            "tr":  0
+                                        },
+                                        {
+                                            "t":  823.6000000014901,
+                                            "theme":  "dark",
+                                            "bg":  "rgb(10, 10, 12)",
+                                            "bodyL":  10.666666666666666,
+                                            "fade":  0,
+                                            "tr":  0
+                                        },
+                                        {
+                                            "t":  827.8999999985099,
+                                            "theme":  "dark",
+                                            "bg":  "rgb(10, 10, 12)",
+                                            "bodyL":  10.666666666666666,
+                                            "fade":  0,
+                                            "tr":  0
+                                        },
+                                        {
+                                            "t":  832,
+                                            "theme":  "dark",
+                                            "bg":  "rgb(10, 10, 12)",
+                                            "bodyL":  10.666666666666666,
+                                            "fade":  0,
+                                            "tr":  0
+                                        },
+                                        {
+                                            "t":  836,
+                                            "theme":  "dark",
+                                            "bg":  "rgb(10, 10, 12)",
+                                            "bodyL":  10.666666666666666,
+                                            "fade":  0,
+                                            "tr":  0
+                                        },
+                                        {
+                                            "t":  840.1999999992549,
+                                            "theme":  "dark",
+                                            "bg":  "rgb(10, 10, 12)",
+                                            "bodyL":  10.666666666666666,
+                                            "fade":  0,
+                                            "tr":  0
+                                        },
+                                        {
+                                            "t":  844.6000000014901,
+                                            "theme":  "dark",
+                                            "bg":  "rgb(10, 10, 12)",
+                                            "bodyL":  10.666666666666666,
+                                            "fade":  0,
+                                            "tr":  0
+                                        },
+                                        {
+                                            "t":  848.6000000014901,
+                                            "theme":  "dark",
+                                            "bg":  "rgb(10, 10, 12)",
+                                            "bodyL":  10.666666666666666,
+                                            "fade":  0,
+                                            "tr":  0
+                                        },
+                                        {
+                                            "t":  852.6999999992549,
+                                            "theme":  "dark",
+                                            "bg":  "rgb(10, 10, 12)",
+                                            "bodyL":  10.666666666666666,
+                                            "fade":  0,
+                                            "tr":  0
+                                        },
+                                        {
+                                            "t":  857,
+                                            "theme":  "dark",
+                                            "bg":  "rgb(10, 10, 12)",
+                                            "bodyL":  10.666666666666666,
+                                            "fade":  0,
+                                            "tr":  0
+                                        },
+                                        {
+                                            "t":  861.1999999992549,
+                                            "theme":  "dark",
+                                            "bg":  "rgb(10, 10, 12)",
+                                            "bodyL":  10.666666666666666,
+                                            "fade":  0,
+                                            "tr":  0
+                                        },
+                                        {
+                                            "t":  865.3999999985099,
+                                            "theme":  "dark",
+                                            "bg":  "rgb(10, 10, 12)",
+                                            "bodyL":  10.666666666666666,
+                                            "fade":  0,
+                                            "tr":  0
+                                        },
+                                        {
+                                            "t":  869.3999999985099,
+                                            "theme":  "dark",
+                                            "bg":  "rgb(10, 10, 12)",
+                                            "bodyL":  10.666666666666666,
+                                            "fade":  0,
+                                            "tr":  0
+                                        },
+                                        {
+                                            "t":  873.6000000014901,
+                                            "theme":  "dark",
+                                            "bg":  "rgb(10, 10, 12)",
+                                            "bodyL":  10.666666666666666,
+                                            "fade":  0,
+                                            "tr":  0
+                                        },
+                                        {
+                                            "t":  877.6999999992549,
+                                            "theme":  "dark",
+                                            "bg":  "rgb(10, 10, 12)",
+                                            "bodyL":  10.666666666666666,
+                                            "fade":  0,
+                                            "tr":  0
+                                        },
+                                        {
+                                            "t":  881.8999999985099,
+                                            "theme":  "dark",
+                                            "bg":  "rgb(10, 10, 12)",
+                                            "bodyL":  10.666666666666666,
+                                            "fade":  0,
+                                            "tr":  0
+                                        },
+                                        {
+                                            "t":  886.1000000014901,
+                                            "theme":  "dark",
+                                            "bg":  "rgb(10, 10, 12)",
+                                            "bodyL":  10.666666666666666,
+                                            "fade":  0,
+                                            "tr":  0
+                                        },
+                                        {
+                                            "t":  890.6999999992549,
+                                            "theme":  "dark",
+                                            "bg":  "rgb(10, 10, 12)",
+                                            "bodyL":  10.666666666666666,
+                                            "fade":  0,
+                                            "tr":  0
+                                        },
+                                        {
+                                            "t":  894.3999999985099,
+                                            "theme":  "dark",
+                                            "bg":  "rgb(10, 10, 12)",
+                                            "bodyL":  10.666666666666666,
+                                            "fade":  0,
+                                            "tr":  0
+                                        },
+                                        {
+                                            "t":  898.8000000007451,
+                                            "theme":  "dark",
+                                            "bg":  "rgb(10, 10, 12)",
+                                            "bodyL":  10.666666666666666,
+                                            "fade":  0,
+                                            "tr":  0
+                                        },
+                                        {
+                                            "t":  903.1000000014901,
+                                            "theme":  "dark",
+                                            "bg":  "rgb(10, 10, 12)",
+                                            "bodyL":  10.666666666666666,
+                                            "fade":  0,
+                                            "tr":  0
+                                        }
+                                    ],
+                        "info":  {
+                                     "firstClick":  0,
+                                     "secondClick":  214.60000000149012,
+                                     "finalTheme":  "dark",
+                                     "fade":  0,
+                                     "tr":  0
+                                 },
+                        "conclusion":  {
+                                           "secondClickMs":  215,
+                                           "samples":  35,
+                                           "finalTheme":  "dark",
+                                           "finalFadeScopes":  0,
+                                           "finalTransitions":  0,
+                                           "flashBackObserved":  false,
+                                           "verdict":  "clean-final-state",
+                                           "limitation":  "State-level only; rAF sampling is starved during the fade."
+                                       }
+                    },
+    "border":  {
+                   "samples":  [
+                                   {
+                                       "t":  512.8000000007451,
+                                       "borderColor":  "rgb(38, 38, 46)",
+                                       "bgColor":  "rgb(19, 19, 23)",
+                                       "contrast":  20.333333333333332,
+                                       "cf":  true,
+                                       "tp":  "background-color, color, border-color"
+                                   },
+                                   {
+                                       "t":  556.6999999992549,
+                                       "borderColor":  "rgb(215, 218, 227)",
+                                       "bgColor":  "rgb(242, 243, 247)",
+                                       "contrast":  -24,
+                                       "cf":  false,
+                                       "tp":  "all"
+                                   },
+                                   {
+                                       "t":  559.0999999977648,
+                                       "borderColor":  "rgb(215, 218, 227)",
+                                       "bgColor":  "rgb(242, 243, 247)",
+                                       "contrast":  -24,
+                                       "cf":  false,
+                                       "tp":  "all"
+                                   },
+                                   {
+                                       "t":  573.6999999992549,
+                                       "borderColor":  "rgb(215, 218, 227)",
+                                       "bgColor":  "rgb(242, 243, 247)",
+                                       "contrast":  -24,
+                                       "cf":  false,
+                                       "tp":  "all"
+                                   },
+                                   {
+                                       "t":  589.0999999977648,
+                                       "borderColor":  "rgb(215, 218, 227)",
+                                       "bgColor":  "rgb(242, 243, 247)",
+                                       "contrast":  -24,
+                                       "cf":  false,
+                                       "tp":  "all"
+                                   },
+                                   {
+                                       "t":  603.1999999992549,
+                                       "borderColor":  "rgb(215, 218, 227)",
+                                       "bgColor":  "rgb(242, 243, 247)",
+                                       "contrast":  -24,
+                                       "cf":  false,
+                                       "tp":  "all"
+                                   }
+                               ],
+                   "nearZeroFrames":  0,
+                   "crossings":  1,
+                   "maxInvertedMs":  2,
+                   "verdict":  "pass_with_sparse_sampling",
+                   "caveat":  "Re-run on the T27 snapshot; computed-style sampling is main-thread limited (6 usable samples, so nearZeroFrames 0 and maxInvertedMs 2 ms are lower bounds). base.css is unchanged from T26, whose screencast pixel run (24 frames, 18 intermediate, nearZeroFrames 2, maxInvertedMs 150) remains the pixel-level basis."
+               }
+}

@@ -1,0 +1,1689 @@
+{
+    "schemaVersion":  1,
+    "kind":  "theme-border-diagnosis",
+    "task":  "T019c",
+    "capturedAt":  "2026-12-16T12:00:36.7917444+08:00",
+    "url":  "file:///C:/Users/ruiha/AppData/Local/Temp/pr-perf-theme-border-snapshot/index.html",
+    "viewport":  {
+                     "width":  1440,
+                     "height":  900,
+                     "deviceScaleFactor":  1
+                 },
+    "themeBefore":  "dark",
+    "themeAfterClick":  "light",
+    "preState":  {
+                     "themeBefore":  "dark",
+                     "tableRect":  {
+                                       "x":  518.546875,
+                                       "y":  242,
+                                       "width":  675.90625,
+                                       "height":  416.765625
+                                   },
+                     "wrapRect":  {
+                                      "x":  517.546875,
+                                      "y":  241,
+                                      "width":  677.90625,
+                                      "height":  418.765625
+                                  },
+                     "chapterRect":  {
+                                         "x":  517.546875,
+                                         "y":  -329,
+                                         "width":  677.90625,
+                                         "height":  9293.671875
+                                     },
+                     "elements":  [
+                                      {
+                                          "path":  "div.chapter__body\u003esection#t01-1.subtopic\u003ediv.subtopic__blocks\u003ediv.content-card.table-wrap\u003etable.content-table",
+                                          "tag":  "TABLE",
+                                          "inThemeFade":  false,
+                                          "fadeOwner":  null,
+                                          "transitionProperty":  "all",
+                                          "transitionDuration":  "0s",
+                                          "transitionDelay":  "0s",
+                                          "borderTopColor":  "rgb(233, 233, 238)",
+                                          "borderRightColor":  "rgb(233, 233, 238)",
+                                          "borderBottomColor":  "rgb(233, 233, 238)",
+                                          "borderLeftColor":  "rgb(233, 233, 238)",
+                                          "borderTopStyle":  "none",
+                                          "borderBottomStyle":  "none",
+                                          "borderBottomWidth":  "0px",
+                                          "backgroundColor":  "rgba(0, 0, 0, 0)",
+                                          "color":  "rgb(233, 233, 238)",
+                                          "rect":  {
+                                                       "x":  518.546875,
+                                                       "y":  242,
+                                                       "width":  675.90625,
+                                                       "height":  416.765625
+                                                   }
+                                      },
+                                      {
+                                          "path":  "div.content-card.table-wrap\u003etable.content-table\u003ethead\u003etr\u003eth",
+                                          "tag":  "TH",
+                                          "inThemeFade":  false,
+                                          "fadeOwner":  null,
+                                          "transitionProperty":  "all",
+                                          "transitionDuration":  "0s",
+                                          "transitionDelay":  "0s",
+                                          "borderTopColor":  "rgb(160, 160, 172)",
+                                          "borderRightColor":  "rgb(160, 160, 172)",
+                                          "borderBottomColor":  "rgb(38, 38, 46)",
+                                          "borderLeftColor":  "rgb(160, 160, 172)",
+                                          "borderTopStyle":  "none",
+                                          "borderBottomStyle":  "solid",
+                                          "borderBottomWidth":  "1px",
+                                          "backgroundColor":  "rgba(0, 0, 0, 0)",
+                                          "color":  "rgb(160, 160, 172)",
+                                          "rect":  {
+                                                       "x":  518.546875,
+                                                       "y":  242,
+                                                       "width":  306.046875,
+                                                       "height":  45.9375
+                                                   }
+                                      },
+                                      {
+                                          "path":  "div.content-card.table-wrap\u003etable.content-table\u003etbody\u003etr\u003etd",
+                                          "tag":  "TD",
+                                          "inThemeFade":  false,
+                                          "fadeOwner":  null,
+                                          "transitionProperty":  "all",
+                                          "transitionDuration":  "0s",
+                                          "transitionDelay":  "0s",
+                                          "borderTopColor":  "rgb(233, 233, 238)",
+                                          "borderRightColor":  "rgb(233, 233, 238)",
+                                          "borderBottomColor":  "rgb(38, 38, 46)",
+                                          "borderLeftColor":  "rgb(233, 233, 238)",
+                                          "borderTopStyle":  "none",
+                                          "borderBottomStyle":  "solid",
+                                          "borderBottomWidth":  "1px",
+                                          "backgroundColor":  "rgba(0, 0, 0, 0)",
+                                          "color":  "rgb(233, 233, 238)",
+                                          "rect":  {
+                                                       "x":  518.546875,
+                                                       "y":  287.9375,
+                                                       "width":  306.046875,
+                                                       "height":  53.046875
+                                                   }
+                                      },
+                                      {
+                                          "path":  "div.subtopic__blocks\u003ediv.content-card.table-wrap\u003etable.content-table\u003etbody\u003etr",
+                                          "tag":  "TR",
+                                          "inThemeFade":  false,
+                                          "fadeOwner":  null,
+                                          "transitionProperty":  "all",
+                                          "transitionDuration":  "0s",
+                                          "transitionDelay":  "0s",
+                                          "borderTopColor":  "rgb(233, 233, 238)",
+                                          "borderRightColor":  "rgb(233, 233, 238)",
+                                          "borderBottomColor":  "rgb(233, 233, 238)",
+                                          "borderLeftColor":  "rgb(233, 233, 238)",
+                                          "borderTopStyle":  "none",
+                                          "borderBottomStyle":  "none",
+                                          "borderBottomWidth":  "0px",
+                                          "backgroundColor":  "rgba(0, 0, 0, 0)",
+                                          "color":  "rgb(233, 233, 238)",
+                                          "rect":  {
+                                                       "x":  518.546875,
+                                                       "y":  287.9375,
+                                                       "width":  675.90625,
+                                                       "height":  53.046875
+                                                   }
+                                      },
+                                      {
+                                          "path":  "section#topic-01.chapter\u003ediv.chapter__body\u003esection#t01-1.subtopic\u003ediv.subtopic__blocks\u003ediv.content-card.table-wrap",
+                                          "tag":  "DIV",
+                                          "inThemeFade":  false,
+                                          "fadeOwner":  null,
+                                          "transitionProperty":  "all",
+                                          "transitionDuration":  "0s",
+                                          "transitionDelay":  "0s",
+                                          "borderTopColor":  "rgb(38, 38, 46)",
+                                          "borderRightColor":  "rgb(38, 38, 46)",
+                                          "borderBottomColor":  "rgb(38, 38, 46)",
+                                          "borderLeftColor":  "rgb(38, 38, 46)",
+                                          "borderTopStyle":  "solid",
+                                          "borderBottomStyle":  "solid",
+                                          "borderBottomWidth":  "1px",
+                                          "backgroundColor":  "rgb(19, 19, 23)",
+                                          "color":  "rgb(233, 233, 238)",
+                                          "rect":  {
+                                                       "x":  517.546875,
+                                                       "y":  241,
+                                                       "width":  677.90625,
+                                                       "height":  418.765625
+                                                   }
+                                      },
+                                      {
+                                          "path":  "body\u003emain#content.content\u003esection#topic-01.chapter\u003ediv.chapter__body\u003esection#t01-1.subtopic",
+                                          "tag":  "SECTION",
+                                          "inThemeFade":  false,
+                                          "fadeOwner":  null,
+                                          "transitionProperty":  "all",
+                                          "transitionDuration":  "0s",
+                                          "transitionDelay":  "0s",
+                                          "borderTopColor":  "rgb(233, 233, 238)",
+                                          "borderRightColor":  "rgb(233, 233, 238)",
+                                          "borderBottomColor":  "rgb(233, 233, 238)",
+                                          "borderLeftColor":  "rgb(233, 233, 238)",
+                                          "borderTopStyle":  "none",
+                                          "borderBottomStyle":  "none",
+                                          "borderBottomWidth":  "0px",
+                                          "backgroundColor":  "rgba(0, 0, 0, 0)",
+                                          "color":  "rgb(233, 233, 238)",
+                                          "rect":  {
+                                                       "x":  517.546875,
+                                                       "y":  -216.375,
+                                                       "width":  677.90625,
+                                                       "height":  1262.5625
+                                                   }
+                                      },
+                                      {
+                                          "path":  "html\u003ebody\u003emain#content.content\u003esection#topic-01.chapter",
+                                          "tag":  "SECTION",
+                                          "inThemeFade":  false,
+                                          "fadeOwner":  null,
+                                          "transitionProperty":  "all",
+                                          "transitionDuration":  "0s",
+                                          "transitionDelay":  "0s",
+                                          "borderTopColor":  "rgb(233, 233, 238)",
+                                          "borderRightColor":  "rgb(233, 233, 238)",
+                                          "borderBottomColor":  "rgb(233, 233, 238)",
+                                          "borderLeftColor":  "rgb(233, 233, 238)",
+                                          "borderTopStyle":  "none",
+                                          "borderBottomStyle":  "none",
+                                          "borderBottomWidth":  "0px",
+                                          "backgroundColor":  "rgba(0, 0, 0, 0)",
+                                          "color":  "rgb(233, 233, 238)",
+                                          "rect":  {
+                                                       "x":  517.546875,
+                                                       "y":  -329,
+                                                       "width":  677.90625,
+                                                       "height":  9293.671875
+                                                   }
+                                      },
+                                      {
+                                          "path":  "html\u003ebody",
+                                          "tag":  "BODY",
+                                          "inThemeFade":  false,
+                                          "fadeOwner":  null,
+                                          "transitionProperty":  "background-color",
+                                          "transitionDuration":  "0.2s",
+                                          "transitionDelay":  "0s",
+                                          "borderTopColor":  "rgb(233, 233, 238)",
+                                          "borderRightColor":  "rgb(233, 233, 238)",
+                                          "borderBottomColor":  "rgb(233, 233, 238)",
+                                          "borderLeftColor":  "rgb(233, 233, 238)",
+                                          "borderTopStyle":  "none",
+                                          "borderBottomStyle":  "none",
+                                          "borderBottomWidth":  "0px",
+                                          "backgroundColor":  "rgb(10, 10, 12)",
+                                          "color":  "rgb(233, 233, 238)",
+                                          "rect":  {
+                                                       "x":  0,
+                                                       "y":  -393,
+                                                       "width":  1425,
+                                                       "height":  205666.984375
+                                                   }
+                                      }
+                                  ],
+                     "animationsAtRest":  [
+
+                                          ],
+                     "viewport":  {
+                                      "width":  1440,
+                                      "height":  900,
+                                      "dpr":  1
+                                  }
+                 },
+    "pixelFrames":  {
+                        "images":  {
+                                       "width":  1440,
+                                       "height":  900
+                                   },
+                        "regions":  {
+                                        "table":  {
+                                                      "y":  242,
+                                                      "w":  676,
+                                                      "h":  417,
+                                                      "x":  519
+                                                  },
+                                        "wrap":  {
+                                                     "y":  241,
+                                                     "w":  678,
+                                                     "h":  419,
+                                                     "x":  518
+                                                 },
+                                        "chapterBorder":  {
+                                                              "y":  0,
+                                                              "w":  2,
+                                                              "h":  900,
+                                                              "x":  517
+                                                          }
+                                    },
+                        "frames":  [
+                                       {
+                                           "name":  "pre",
+                                           "elapsedMs":  0,
+                                           "file":  null,
+                                           "sameAsPre":  true
+                                       },
+                                       {
+                                           "name":  "frame1@-6ms",
+                                           "elapsedMs":  -6,
+                                           "file":  null,
+                                           "tableChangedPixels":  0,
+                                           "tableChangedPct":  0,
+                                           "tableDiffBox":  [
+                                                                2147483647,
+                                                                2147483647,
+                                                                -1,
+                                                                -1
+                                                            ],
+                                           "tableMeanRgb":  [
+                                                                24,
+                                                                24,
+                                                                28.1
+                                                            ],
+                                           "tableMeanAbsDiff":  0,
+                                           "chapterBorderRgb":  [
+                                                                    22,
+                                                                    22.4,
+                                                                    27.2
+                                                                ]
+                                       },
+                                       {
+                                           "name":  "frame2@217ms",
+                                           "elapsedMs":  217,
+                                           "file":  null,
+                                           "tableChangedPixels":  0,
+                                           "tableChangedPct":  0,
+                                           "tableDiffBox":  [
+                                                                2147483647,
+                                                                2147483647,
+                                                                -1,
+                                                                -1
+                                                            ],
+                                           "tableMeanRgb":  [
+                                                                24,
+                                                                24,
+                                                                28.1
+                                                            ],
+                                           "tableMeanAbsDiff":  0,
+                                           "chapterBorderRgb":  [
+                                                                    22,
+                                                                    22.4,
+                                                                    27.2
+                                                                ]
+                                       },
+                                       {
+                                           "name":  "frame3@230ms",
+                                           "elapsedMs":  230,
+                                           "file":  null,
+                                           "tableChangedPixels":  271264,
+                                           "tableChangedPct":  96.23,
+                                           "tableDiffBox":  [
+                                                                519,
+                                                                242,
+                                                                1194,
+                                                                658
+                                                            ],
+                                           "tableMeanRgb":  [
+                                                                29.8,
+                                                                29.8,
+                                                                33.9
+                                                            ],
+                                           "tableMeanAbsDiff":  17.29,
+                                           "chapterBorderRgb":  [
+                                                                    25.5,
+                                                                    25.9,
+                                                                    30.7
+                                                                ]
+                                       },
+                                       {
+                                           "name":  "frame4@355ms",
+                                           "elapsedMs":  355,
+                                           "file":  null,
+                                           "tableChangedPixels":  281691,
+                                           "tableChangedPct":  99.93,
+                                           "tableDiffBox":  [
+                                                                519,
+                                                                242,
+                                                                1194,
+                                                                658
+                                                            ],
+                                           "tableMeanRgb":  [
+                                                                219.8,
+                                                                220.8,
+                                                                224.9
+                                                            ],
+                                           "tableMeanAbsDiff":  589.66,
+                                           "chapterBorderRgb":  [
+                                                                    151.8,
+                                                                    152.3,
+                                                                    156.8
+                                                                ]
+                                       },
+                                       {
+                                           "name":  "frame5@384ms",
+                                           "elapsedMs":  384,
+                                           "file":  null,
+                                           "tableChangedPixels":  281892,
+                                           "tableChangedPct":  100,
+                                           "tableDiffBox":  [
+                                                                519,
+                                                                242,
+                                                                1194,
+                                                                658
+                                                            ],
+                                           "tableMeanRgb":  [
+                                                                231.9,
+                                                                232.9,
+                                                                237
+                                                            ],
+                                           "tableMeanAbsDiff":  637.12,
+                                           "chapterBorderRgb":  [
+                                                                    208.7,
+                                                                    209.3,
+                                                                    213.6
+                                                                ]
+                                       },
+                                       {
+                                           "name":  "frame6@392ms",
+                                           "elapsedMs":  392,
+                                           "file":  null,
+                                           "tableChangedPixels":  281892,
+                                           "tableChangedPct":  100,
+                                           "tableDiffBox":  [
+                                                                519,
+                                                                242,
+                                                                1194,
+                                                                658
+                                                            ],
+                                           "tableMeanRgb":  [
+                                                                233.8,
+                                                                234.8,
+                                                                238.9
+                                                            ],
+                                           "tableMeanAbsDiff":  642.87,
+                                           "chapterBorderRgb":  [
+                                                                    209.8,
+                                                                    210.5,
+                                                                    214.7
+                                                                ]
+                                       },
+                                       {
+                                           "name":  "frame7@405ms",
+                                           "elapsedMs":  405,
+                                           "file":  null,
+                                           "tableChangedPixels":  281892,
+                                           "tableChangedPct":  100,
+                                           "tableDiffBox":  [
+                                                                519,
+                                                                242,
+                                                                1194,
+                                                                658
+                                                            ],
+                                           "tableMeanRgb":  [
+                                                                236.7,
+                                                                237.7,
+                                                                241.8
+                                                            ],
+                                           "tableMeanAbsDiff":  651.48,
+                                           "chapterBorderRgb":  [
+                                                                    211,
+                                                                    211.6,
+                                                                    215.9
+                                                                ]
+                                       },
+                                       {
+                                           "name":  "frame8@413ms",
+                                           "elapsedMs":  413,
+                                           "file":  null,
+                                           "tableChangedPixels":  281892,
+                                           "tableChangedPct":  100,
+                                           "tableDiffBox":  [
+                                                                519,
+                                                                242,
+                                                                1194,
+                                                                658
+                                                            ],
+                                           "tableMeanRgb":  [
+                                                                236.7,
+                                                                237.7,
+                                                                241.8
+                                                            ],
+                                           "tableMeanAbsDiff":  651.48,
+                                           "chapterBorderRgb":  [
+                                                                    211.6,
+                                                                    212.2,
+                                                                    216.5
+                                                                ]
+                                       },
+                                       {
+                                           "name":  "frame9@421ms",
+                                           "elapsedMs":  421,
+                                           "file":  null,
+                                           "tableChangedPixels":  281892,
+                                           "tableChangedPct":  100,
+                                           "tableDiffBox":  [
+                                                                519,
+                                                                242,
+                                                                1194,
+                                                                658
+                                                            ],
+                                           "tableMeanRgb":  [
+                                                                237.7,
+                                                                238.7,
+                                                                242.8
+                                                            ],
+                                           "tableMeanAbsDiff":  654.36,
+                                           "chapterBorderRgb":  [
+                                                                    212.2,
+                                                                    212.8,
+                                                                    217
+                                                                ]
+                                       },
+                                       {
+                                           "name":  "frame10@442ms",
+                                           "elapsedMs":  442,
+                                           "file":  null,
+                                           "tableChangedPixels":  281892,
+                                           "tableChangedPct":  100,
+                                           "tableDiffBox":  [
+                                                                519,
+                                                                242,
+                                                                1194,
+                                                                658
+                                                            ],
+                                           "tableMeanRgb":  [
+                                                                237.7,
+                                                                238.7,
+                                                                242.8
+                                                            ],
+                                           "tableMeanAbsDiff":  654.36,
+                                           "chapterBorderRgb":  [
+                                                                    212.2,
+                                                                    212.8,
+                                                                    217
+                                                                ]
+                                       },
+                                       {
+                                           "name":  "frame11@459ms",
+                                           "elapsedMs":  459,
+                                           "file":  null,
+                                           "tableChangedPixels":  281892,
+                                           "tableChangedPct":  100,
+                                           "tableDiffBox":  [
+                                                                519,
+                                                                242,
+                                                                1194,
+                                                                658
+                                                            ],
+                                           "tableMeanRgb":  [
+                                                                237.5,
+                                                                238.6,
+                                                                242.7
+                                                            ],
+                                           "tableMeanAbsDiff":  659.58,
+                                           "chapterBorderRgb":  [
+                                                                    233.3,
+                                                                    234.3,
+                                                                    238.8
+                                                                ]
+                                       }
+                                   ],
+                        "edgeRows":  [
+                                         17,
+                                         18,
+                                         26,
+                                         27,
+                                         45,
+                                         46,
+                                         69,
+                                         71,
+                                         77,
+                                         78,
+                                         98,
+                                         99,
+                                         122,
+                                         126,
+                                         127,
+                                         130,
+                                         131,
+                                         152,
+                                         153,
+                                         176,
+                                         178,
+                                         180,
+                                         181,
+                                         185,
+                                         205,
+                                         206,
+                                         229,
+                                         230,
+                                         231,
+                                         233,
+                                         234,
+                                         236,
+                                         237,
+                                         238,
+                                         258,
+                                         259,
+                                         279,
+                                         280,
+                                         282,
+                                         283,
+                                         284,
+                                         286,
+                                         287,
+                                         289,
+                                         290,
+                                         291,
+                                         311,
+                                         312,
+                                         335,
+                                         337,
+                                         339,
+                                         340,
+                                         342,
+                                         343,
+                                         344,
+                                         364,
+                                         365,
+                                         388,
+                                         389,
+                                         390,
+                                         392,
+                                         393,
+                                         396,
+                                         397
+                                     ],
+                        "borderRowColorSeries":  [
+                                                     {
+                                                         "name":  "pre",
+                                                         "elapsedMs":  0,
+                                                         "rows":  [
+                                                                      17,
+                                                                      18,
+                                                                      26,
+                                                                      27,
+                                                                      45,
+                                                                      46
+                                                                  ],
+                                                         "meanRgb":  [
+                                                                         34.1,
+                                                                         34.2,
+                                                                         39.5
+                                                                     ]
+                                                     },
+                                                     {
+                                                         "name":  "frame1@-6ms",
+                                                         "elapsedMs":  -6,
+                                                         "rows":  [
+                                                                      17,
+                                                                      18,
+                                                                      26,
+                                                                      27,
+                                                                      45,
+                                                                      46
+                                                                  ],
+                                                         "meanRgb":  [
+                                                                         34.1,
+                                                                         34.2,
+                                                                         39.5
+                                                                     ]
+                                                     },
+                                                     {
+                                                         "name":  "frame2@217ms",
+                                                         "elapsedMs":  217,
+                                                         "rows":  [
+                                                                      17,
+                                                                      18,
+                                                                      26,
+                                                                      27,
+                                                                      45,
+                                                                      46
+                                                                  ],
+                                                         "meanRgb":  [
+                                                                         34.1,
+                                                                         34.2,
+                                                                         39.5
+                                                                     ]
+                                                     },
+                                                     {
+                                                         "name":  "frame3@230ms",
+                                                         "elapsedMs":  230,
+                                                         "rows":  [
+                                                                      17,
+                                                                      18,
+                                                                      26,
+                                                                      27,
+                                                                      45,
+                                                                      46
+                                                                  ],
+                                                         "meanRgb":  [
+                                                                         38.6,
+                                                                         38.7,
+                                                                         44
+                                                                     ]
+                                                     },
+                                                     {
+                                                         "name":  "frame4@355ms",
+                                                         "elapsedMs":  355,
+                                                         "rows":  [
+                                                                      17,
+                                                                      18,
+                                                                      26,
+                                                                      27,
+                                                                      45,
+                                                                      46
+                                                                  ],
+                                                         "meanRgb":  [
+                                                                         187.5,
+                                                                         188.4,
+                                                                         193.6
+                                                                     ]
+                                                     },
+                                                     {
+                                                         "name":  "frame5@384ms",
+                                                         "elapsedMs":  384,
+                                                         "rows":  [
+                                                                      17,
+                                                                      18,
+                                                                      26,
+                                                                      27,
+                                                                      45,
+                                                                      46
+                                                                  ],
+                                                         "meanRgb":  [
+                                                                         213,
+                                                                         214.4,
+                                                                         219.5
+                                                                     ]
+                                                     },
+                                                     {
+                                                         "name":  "frame6@392ms",
+                                                         "elapsedMs":  392,
+                                                         "rows":  [
+                                                                      17,
+                                                                      18,
+                                                                      26,
+                                                                      27,
+                                                                      45,
+                                                                      46
+                                                                  ],
+                                                         "meanRgb":  [
+                                                                         214.5,
+                                                                         215.9,
+                                                                         221.1
+                                                                     ]
+                                                     },
+                                                     {
+                                                         "name":  "frame7@405ms",
+                                                         "elapsedMs":  405,
+                                                         "rows":  [
+                                                                      17,
+                                                                      18,
+                                                                      26,
+                                                                      27,
+                                                                      45,
+                                                                      46
+                                                                  ],
+                                                         "meanRgb":  [
+                                                                         216.8,
+                                                                         218.2,
+                                                                         223.3
+                                                                     ]
+                                                     },
+                                                     {
+                                                         "name":  "frame8@413ms",
+                                                         "elapsedMs":  413,
+                                                         "rows":  [
+                                                                      17,
+                                                                      18,
+                                                                      26,
+                                                                      27,
+                                                                      45,
+                                                                      46
+                                                                  ],
+                                                         "meanRgb":  [
+                                                                         216.8,
+                                                                         218.2,
+                                                                         223.3
+                                                                     ]
+                                                     },
+                                                     {
+                                                         "name":  "frame9@421ms",
+                                                         "elapsedMs":  421,
+                                                         "rows":  [
+                                                                      17,
+                                                                      18,
+                                                                      26,
+                                                                      27,
+                                                                      45,
+                                                                      46
+                                                                  ],
+                                                         "meanRgb":  [
+                                                                         217.5,
+                                                                         218.9,
+                                                                         224.1
+                                                                     ]
+                                                     },
+                                                     {
+                                                         "name":  "frame10@442ms",
+                                                         "elapsedMs":  442,
+                                                         "rows":  [
+                                                                      17,
+                                                                      18,
+                                                                      26,
+                                                                      27,
+                                                                      45,
+                                                                      46
+                                                                  ],
+                                                         "meanRgb":  [
+                                                                         217.5,
+                                                                         218.9,
+                                                                         224.1
+                                                                     ]
+                                                     },
+                                                     {
+                                                         "name":  "frame11@459ms",
+                                                         "elapsedMs":  459,
+                                                         "rows":  [
+                                                                      17,
+                                                                      18,
+                                                                      26,
+                                                                      27,
+                                                                      45,
+                                                                      46
+                                                                  ],
+                                                         "meanRgb":  [
+                                                                         224.6,
+                                                                         226.3,
+                                                                         231.7
+                                                                     ]
+                                                     }
+                                                 ]
+                    },
+    "cssSeries":  [
+                      {
+                          "t":  1.199999999254942,
+                          "items":  [
+                                        {
+                                            "tp":  "background-color, color, border-color",
+                                            "bt":  "rgb(233, 233, 238)",
+                                            "br":  "rgb(233, 233, 238)",
+                                            "bb":  "rgb(233, 233, 238)",
+                                            "bl":  "rgb(233, 233, 238)",
+                                            "bg":  "rgba(0, 0, 0, 0)",
+                                            "fg":  "rgb(233, 233, 238)",
+                                            "inFade":  true,
+                                            "label":  "table"
+                                        },
+                                        {
+                                            "tp":  "background-color, color, border-color",
+                                            "bt":  "rgb(160, 160, 172)",
+                                            "br":  "rgb(160, 160, 172)",
+                                            "bb":  "rgb(38, 38, 46)",
+                                            "bl":  "rgb(160, 160, 172)",
+                                            "bg":  "rgba(0, 0, 0, 0)",
+                                            "fg":  "rgb(160, 160, 172)",
+                                            "inFade":  true,
+                                            "label":  "th"
+                                        },
+                                        {
+                                            "tp":  "background-color, color, border-color",
+                                            "bt":  "rgb(233, 233, 238)",
+                                            "br":  "rgb(233, 233, 238)",
+                                            "bb":  "rgb(38, 38, 46)",
+                                            "bl":  "rgb(233, 233, 238)",
+                                            "bg":  "rgba(0, 0, 0, 0)",
+                                            "fg":  "rgb(233, 233, 238)",
+                                            "inFade":  true,
+                                            "label":  "td"
+                                        },
+                                        {
+                                            "tp":  "background-color, color, border-color",
+                                            "bt":  "rgb(233, 233, 238)",
+                                            "br":  "rgb(233, 233, 238)",
+                                            "bb":  "rgb(233, 233, 238)",
+                                            "bl":  "rgb(233, 233, 238)",
+                                            "bg":  "rgba(0, 0, 0, 0)",
+                                            "fg":  "rgb(233, 233, 238)",
+                                            "inFade":  true,
+                                            "label":  "row"
+                                        },
+                                        {
+                                            "tp":  "background-color, color, border-color",
+                                            "bt":  "rgb(38, 38, 46)",
+                                            "br":  "rgb(38, 38, 46)",
+                                            "bb":  "rgb(38, 38, 46)",
+                                            "bl":  "rgb(38, 38, 46)",
+                                            "bg":  "rgb(19, 19, 23)",
+                                            "fg":  "rgb(233, 233, 238)",
+                                            "inFade":  true,
+                                            "label":  "table-wrap"
+                                        },
+                                        {
+                                            "tp":  "background-color, color, border-color",
+                                            "bt":  "rgb(233, 233, 238)",
+                                            "br":  "rgb(233, 233, 238)",
+                                            "bb":  "rgb(233, 233, 238)",
+                                            "bl":  "rgb(233, 233, 238)",
+                                            "bg":  "rgba(0, 0, 0, 0)",
+                                            "fg":  "rgb(233, 233, 238)",
+                                            "inFade":  true,
+                                            "label":  "scope"
+                                        },
+                                        {
+                                            "tp":  "all",
+                                            "bt":  "rgb(20, 22, 27)",
+                                            "br":  "rgb(20, 22, 27)",
+                                            "bb":  "rgb(20, 22, 27)",
+                                            "bl":  "rgb(20, 22, 27)",
+                                            "bg":  "rgba(0, 0, 0, 0)",
+                                            "fg":  "rgb(20, 22, 27)",
+                                            "inFade":  false,
+                                            "label":  "chapter"
+                                        },
+                                        {
+                                            "tp":  "background-color",
+                                            "bt":  "rgb(20, 22, 27)",
+                                            "br":  "rgb(20, 22, 27)",
+                                            "bb":  "rgb(20, 22, 27)",
+                                            "bl":  "rgb(20, 22, 27)",
+                                            "bg":  "rgb(10, 10, 12)",
+                                            "fg":  "rgb(20, 22, 27)",
+                                            "inFade":  false,
+                                            "label":  "body"
+                                        }
+                                    ],
+                          "transitionCount":  2532,
+                          "transitionProperties":  [
+                                                       "background-color",
+                                                       "background-color",
+                                                       "color",
+                                                       "color",
+                                                       "color",
+                                                       "color",
+                                                       "color",
+                                                       "color",
+                                                       "color",
+                                                       "color",
+                                                       "color",
+                                                       "background-color",
+                                                       "color",
+                                                       "color",
+                                                       "color",
+                                                       "color",
+                                                       "color",
+                                                       "background-color",
+                                                       "color",
+                                                       "color",
+                                                       "color",
+                                                       "color",
+                                                       "color",
+                                                       "color",
+                                                       "color",
+                                                       "color",
+                                                       "color",
+                                                       "color",
+                                                       "color",
+                                                       "color",
+                                                       "color",
+                                                       "color",
+                                                       "color",
+                                                       "color",
+                                                       "color",
+                                                       "color",
+                                                       "color",
+                                                       "color",
+                                                       "color",
+                                                       "color"
+                                                   ]
+                      },
+                      {
+                          "t":  233.29999999925485,
+                          "items":  [
+                                        {
+                                            "tp":  "background-color, color, border-color",
+                                            "bt":  "rgb(233, 233, 238)",
+                                            "br":  "rgb(233, 233, 238)",
+                                            "bb":  "rgb(233, 233, 238)",
+                                            "bl":  "rgb(233, 233, 238)",
+                                            "bg":  "rgba(0, 0, 0, 0)",
+                                            "fg":  "rgb(233, 233, 238)",
+                                            "inFade":  true,
+                                            "label":  "table"
+                                        },
+                                        {
+                                            "tp":  "background-color, color, border-color",
+                                            "bt":  "rgb(160, 160, 172)",
+                                            "br":  "rgb(160, 160, 172)",
+                                            "bb":  "rgb(38, 38, 46)",
+                                            "bl":  "rgb(160, 160, 172)",
+                                            "bg":  "rgba(0, 0, 0, 0)",
+                                            "fg":  "rgb(160, 160, 172)",
+                                            "inFade":  true,
+                                            "label":  "th"
+                                        },
+                                        {
+                                            "tp":  "background-color, color, border-color",
+                                            "bt":  "rgb(233, 233, 238)",
+                                            "br":  "rgb(233, 233, 238)",
+                                            "bb":  "rgb(38, 38, 46)",
+                                            "bl":  "rgb(233, 233, 238)",
+                                            "bg":  "rgba(0, 0, 0, 0)",
+                                            "fg":  "rgb(233, 233, 238)",
+                                            "inFade":  true,
+                                            "label":  "td"
+                                        },
+                                        {
+                                            "tp":  "background-color, color, border-color",
+                                            "bt":  "rgb(233, 233, 238)",
+                                            "br":  "rgb(233, 233, 238)",
+                                            "bb":  "rgb(233, 233, 238)",
+                                            "bl":  "rgb(233, 233, 238)",
+                                            "bg":  "rgba(0, 0, 0, 0)",
+                                            "fg":  "rgb(233, 233, 238)",
+                                            "inFade":  true,
+                                            "label":  "row"
+                                        },
+                                        {
+                                            "tp":  "background-color, color, border-color",
+                                            "bt":  "rgb(38, 38, 46)",
+                                            "br":  "rgb(38, 38, 46)",
+                                            "bb":  "rgb(38, 38, 46)",
+                                            "bl":  "rgb(38, 38, 46)",
+                                            "bg":  "rgb(19, 19, 23)",
+                                            "fg":  "rgb(233, 233, 238)",
+                                            "inFade":  true,
+                                            "label":  "table-wrap"
+                                        },
+                                        {
+                                            "tp":  "background-color, color, border-color",
+                                            "bt":  "rgb(233, 233, 238)",
+                                            "br":  "rgb(233, 233, 238)",
+                                            "bb":  "rgb(233, 233, 238)",
+                                            "bl":  "rgb(233, 233, 238)",
+                                            "bg":  "rgba(0, 0, 0, 0)",
+                                            "fg":  "rgb(233, 233, 238)",
+                                            "inFade":  true,
+                                            "label":  "scope"
+                                        },
+                                        {
+                                            "tp":  "all",
+                                            "bt":  "rgb(20, 22, 27)",
+                                            "br":  "rgb(20, 22, 27)",
+                                            "bb":  "rgb(20, 22, 27)",
+                                            "bl":  "rgb(20, 22, 27)",
+                                            "bg":  "rgba(0, 0, 0, 0)",
+                                            "fg":  "rgb(20, 22, 27)",
+                                            "inFade":  false,
+                                            "label":  "chapter"
+                                        },
+                                        {
+                                            "tp":  "background-color",
+                                            "bt":  "rgb(20, 22, 27)",
+                                            "br":  "rgb(20, 22, 27)",
+                                            "bb":  "rgb(20, 22, 27)",
+                                            "bl":  "rgb(20, 22, 27)",
+                                            "bg":  "rgb(10, 10, 12)",
+                                            "fg":  "rgb(20, 22, 27)",
+                                            "inFade":  false,
+                                            "label":  "body"
+                                        }
+                                    ],
+                          "transitionCount":  2532,
+                          "transitionProperties":  [
+                                                       "background-color",
+                                                       "background-color",
+                                                       "color",
+                                                       "color",
+                                                       "color",
+                                                       "color",
+                                                       "color",
+                                                       "color",
+                                                       "color",
+                                                       "color",
+                                                       "color",
+                                                       "background-color",
+                                                       "color",
+                                                       "color",
+                                                       "color",
+                                                       "color",
+                                                       "color",
+                                                       "background-color",
+                                                       "color",
+                                                       "color",
+                                                       "color",
+                                                       "color",
+                                                       "color",
+                                                       "color",
+                                                       "color",
+                                                       "color",
+                                                       "color",
+                                                       "color",
+                                                       "color",
+                                                       "color",
+                                                       "color",
+                                                       "color",
+                                                       "color",
+                                                       "color",
+                                                       "color",
+                                                       "color",
+                                                       "color",
+                                                       "color",
+                                                       "color",
+                                                       "color"
+                                                   ]
+                      },
+                      {
+                          "t":  533.2999999992549,
+                          "items":  [
+                                        {
+                                            "tp":  "all",
+                                            "bt":  "rgb(20, 22, 27)",
+                                            "br":  "rgb(20, 22, 27)",
+                                            "bb":  "rgb(20, 22, 27)",
+                                            "bl":  "rgb(20, 22, 27)",
+                                            "bg":  "rgba(0, 0, 0, 0)",
+                                            "fg":  "rgb(20, 22, 27)",
+                                            "inFade":  false,
+                                            "label":  "table"
+                                        },
+                                        {
+                                            "tp":  "all",
+                                            "bt":  "rgb(86, 92, 107)",
+                                            "br":  "rgb(86, 92, 107)",
+                                            "bb":  "rgb(215, 218, 227)",
+                                            "bl":  "rgb(86, 92, 107)",
+                                            "bg":  "rgba(0, 0, 0, 0)",
+                                            "fg":  "rgb(86, 92, 107)",
+                                            "inFade":  false,
+                                            "label":  "th"
+                                        },
+                                        {
+                                            "tp":  "all",
+                                            "bt":  "rgb(20, 22, 27)",
+                                            "br":  "rgb(20, 22, 27)",
+                                            "bb":  "rgb(215, 218, 227)",
+                                            "bl":  "rgb(20, 22, 27)",
+                                            "bg":  "rgba(0, 0, 0, 0)",
+                                            "fg":  "rgb(20, 22, 27)",
+                                            "inFade":  false,
+                                            "label":  "td"
+                                        },
+                                        {
+                                            "tp":  "all",
+                                            "bt":  "rgb(20, 22, 27)",
+                                            "br":  "rgb(20, 22, 27)",
+                                            "bb":  "rgb(20, 22, 27)",
+                                            "bl":  "rgb(20, 22, 27)",
+                                            "bg":  "rgba(0, 0, 0, 0)",
+                                            "fg":  "rgb(20, 22, 27)",
+                                            "inFade":  false,
+                                            "label":  "row"
+                                        },
+                                        {
+                                            "tp":  "all",
+                                            "bt":  "rgb(215, 218, 227)",
+                                            "br":  "rgb(215, 218, 227)",
+                                            "bb":  "rgb(215, 218, 227)",
+                                            "bl":  "rgb(215, 218, 227)",
+                                            "bg":  "rgb(242, 243, 247)",
+                                            "fg":  "rgb(20, 22, 27)",
+                                            "inFade":  false,
+                                            "label":  "table-wrap"
+                                        },
+                                        {
+                                            "tp":  "all",
+                                            "bt":  "rgb(20, 22, 27)",
+                                            "br":  "rgb(20, 22, 27)",
+                                            "bb":  "rgb(20, 22, 27)",
+                                            "bl":  "rgb(20, 22, 27)",
+                                            "bg":  "rgba(0, 0, 0, 0)",
+                                            "fg":  "rgb(20, 22, 27)",
+                                            "inFade":  false,
+                                            "label":  "scope"
+                                        },
+                                        {
+                                            "tp":  "all",
+                                            "bt":  "rgb(20, 22, 27)",
+                                            "br":  "rgb(20, 22, 27)",
+                                            "bb":  "rgb(20, 22, 27)",
+                                            "bl":  "rgb(20, 22, 27)",
+                                            "bg":  "rgba(0, 0, 0, 0)",
+                                            "fg":  "rgb(20, 22, 27)",
+                                            "inFade":  false,
+                                            "label":  "chapter"
+                                        },
+                                        {
+                                            "tp":  "background-color",
+                                            "bt":  "rgb(20, 22, 27)",
+                                            "br":  "rgb(20, 22, 27)",
+                                            "bb":  "rgb(20, 22, 27)",
+                                            "bl":  "rgb(20, 22, 27)",
+                                            "bg":  "rgb(251, 251, 253)",
+                                            "fg":  "rgb(20, 22, 27)",
+                                            "inFade":  false,
+                                            "label":  "body"
+                                        }
+                                    ],
+                          "transitionCount":  0,
+                          "transitionProperties":  [
+
+                                                   ]
+                      }
+                  ],
+    "cssSeriesMeta":  {
+                          "clickedAt":  2004.800000000745,
+                          "frameCount":  3,
+                          "timeWindowMs":  360
+                      },
+    "cssSeriesFast":  [
+                          {
+                              "t":  206.80000000074506,
+                              "items":  [
+                                            {
+                                                "tp":  "background-color, color, border-color",
+                                                "bt":  "rgb(233, 233, 238)",
+                                                "br":  "rgb(233, 233, 238)",
+                                                "bb":  "rgb(233, 233, 238)",
+                                                "bl":  "rgb(233, 233, 238)",
+                                                "bg":  "rgba(0, 0, 0, 0)",
+                                                "fg":  "rgb(233, 233, 238)",
+                                                "inFade":  true,
+                                                "label":  "table"
+                                            },
+                                            {
+                                                "tp":  "background-color, color, border-color",
+                                                "bt":  "rgb(160, 160, 172)",
+                                                "br":  "rgb(160, 160, 172)",
+                                                "bb":  "rgb(38, 38, 46)",
+                                                "bl":  "rgb(160, 160, 172)",
+                                                "bg":  "rgba(0, 0, 0, 0)",
+                                                "fg":  "rgb(160, 160, 172)",
+                                                "inFade":  true,
+                                                "label":  "th"
+                                            },
+                                            {
+                                                "tp":  "background-color, color, border-color",
+                                                "bt":  "rgb(233, 233, 238)",
+                                                "br":  "rgb(233, 233, 238)",
+                                                "bb":  "rgb(38, 38, 46)",
+                                                "bl":  "rgb(233, 233, 238)",
+                                                "bg":  "rgba(0, 0, 0, 0)",
+                                                "fg":  "rgb(233, 233, 238)",
+                                                "inFade":  true,
+                                                "label":  "td"
+                                            },
+                                            {
+                                                "tp":  "background-color, color, border-color",
+                                                "bt":  "rgb(233, 233, 238)",
+                                                "br":  "rgb(233, 233, 238)",
+                                                "bb":  "rgb(233, 233, 238)",
+                                                "bl":  "rgb(233, 233, 238)",
+                                                "bg":  "rgba(0, 0, 0, 0)",
+                                                "fg":  "rgb(233, 233, 238)",
+                                                "inFade":  true,
+                                                "label":  "row"
+                                            },
+                                            {
+                                                "tp":  "background-color, color, border-color",
+                                                "bt":  "rgb(38, 38, 46)",
+                                                "br":  "rgb(38, 38, 46)",
+                                                "bb":  "rgb(38, 38, 46)",
+                                                "bl":  "rgb(38, 38, 46)",
+                                                "bg":  "rgb(19, 19, 23)",
+                                                "fg":  "rgb(233, 233, 238)",
+                                                "inFade":  true,
+                                                "label":  "table-wrap"
+                                            },
+                                            {
+                                                "tp":  "background-color, color, border-color",
+                                                "bt":  "rgb(233, 233, 238)",
+                                                "br":  "rgb(233, 233, 238)",
+                                                "bb":  "rgb(233, 233, 238)",
+                                                "bl":  "rgb(233, 233, 238)",
+                                                "bg":  "rgba(0, 0, 0, 0)",
+                                                "fg":  "rgb(233, 233, 238)",
+                                                "inFade":  true,
+                                                "label":  "scope"
+                                            },
+                                            {
+                                                "tp":  "all",
+                                                "bt":  "rgb(20, 22, 27)",
+                                                "br":  "rgb(20, 22, 27)",
+                                                "bb":  "rgb(20, 22, 27)",
+                                                "bl":  "rgb(20, 22, 27)",
+                                                "bg":  "rgba(0, 0, 0, 0)",
+                                                "fg":  "rgb(20, 22, 27)",
+                                                "inFade":  false,
+                                                "label":  "chapter"
+                                            },
+                                            {
+                                                "tp":  "background-color",
+                                                "bt":  "rgb(20, 22, 27)",
+                                                "br":  "rgb(20, 22, 27)",
+                                                "bb":  "rgb(20, 22, 27)",
+                                                "bl":  "rgb(20, 22, 27)",
+                                                "bg":  "rgb(10, 10, 12)",
+                                                "fg":  "rgb(20, 22, 27)",
+                                                "inFade":  false,
+                                                "label":  "body"
+                                            }
+                                        ],
+                              "transitionCount":  2346,
+                              "theme":  "light"
+                          },
+                          {
+                              "t":  284.80000000074506,
+                              "items":  [
+                                            {
+                                                "tp":  "background-color, color, border-color",
+                                                "bt":  "rgb(110, 111, 116)",
+                                                "br":  "rgb(110, 111, 116)",
+                                                "bb":  "rgb(110, 111, 116)",
+                                                "bl":  "rgb(110, 111, 116)",
+                                                "bg":  "rgba(0, 0, 0, 0)",
+                                                "fg":  "rgb(110, 111, 116)",
+                                                "inFade":  true,
+                                                "label":  "table"
+                                            },
+                                            {
+                                                "tp":  "background-color, color, border-color",
+                                                "bt":  "rgb(117, 121, 135)",
+                                                "br":  "rgb(117, 121, 135)",
+                                                "bb":  "rgb(140, 142, 150)",
+                                                "bl":  "rgb(117, 121, 135)",
+                                                "bg":  "rgba(0, 0, 0, 0)",
+                                                "fg":  "rgb(117, 121, 135)",
+                                                "inFade":  true,
+                                                "label":  "th"
+                                            },
+                                            {
+                                                "tp":  "background-color, color, border-color",
+                                                "bt":  "rgb(110, 111, 116)",
+                                                "br":  "rgb(110, 111, 116)",
+                                                "bb":  "rgb(140, 142, 150)",
+                                                "bl":  "rgb(110, 111, 116)",
+                                                "bg":  "rgba(0, 0, 0, 0)",
+                                                "fg":  "rgb(110, 111, 116)",
+                                                "inFade":  true,
+                                                "label":  "td"
+                                            },
+                                            {
+                                                "tp":  "background-color, color, border-color",
+                                                "bt":  "rgb(110, 111, 116)",
+                                                "br":  "rgb(110, 111, 116)",
+                                                "bb":  "rgb(110, 111, 116)",
+                                                "bl":  "rgb(110, 111, 116)",
+                                                "bg":  "rgba(0, 0, 0, 0)",
+                                                "fg":  "rgb(110, 111, 116)",
+                                                "inFade":  true,
+                                                "label":  "row"
+                                            },
+                                            {
+                                                "tp":  "background-color, color, border-color",
+                                                "bt":  "rgb(140, 142, 150)",
+                                                "br":  "rgb(140, 142, 150)",
+                                                "bb":  "rgb(140, 142, 150)",
+                                                "bl":  "rgb(140, 142, 150)",
+                                                "bg":  "rgb(147, 148, 152)",
+                                                "fg":  "rgb(110, 111, 116)",
+                                                "inFade":  true,
+                                                "label":  "table-wrap"
+                                            },
+                                            {
+                                                "tp":  "background-color, color, border-color",
+                                                "bt":  "rgb(110, 111, 116)",
+                                                "br":  "rgb(110, 111, 116)",
+                                                "bb":  "rgb(110, 111, 116)",
+                                                "bl":  "rgb(110, 111, 116)",
+                                                "bg":  "rgba(0, 0, 0, 0)",
+                                                "fg":  "rgb(110, 111, 116)",
+                                                "inFade":  true,
+                                                "label":  "scope"
+                                            },
+                                            {
+                                                "tp":  "all",
+                                                "bt":  "rgb(20, 22, 27)",
+                                                "br":  "rgb(20, 22, 27)",
+                                                "bb":  "rgb(20, 22, 27)",
+                                                "bl":  "rgb(20, 22, 27)",
+                                                "bg":  "rgba(0, 0, 0, 0)",
+                                                "fg":  "rgb(20, 22, 27)",
+                                                "inFade":  false,
+                                                "label":  "chapter"
+                                            },
+                                            {
+                                                "tp":  "background-color",
+                                                "bt":  "rgb(20, 22, 27)",
+                                                "br":  "rgb(20, 22, 27)",
+                                                "bb":  "rgb(20, 22, 27)",
+                                                "bl":  "rgb(20, 22, 27)",
+                                                "bg":  "rgb(149, 149, 151)",
+                                                "fg":  "rgb(20, 22, 27)",
+                                                "inFade":  false,
+                                                "label":  "body"
+                                            }
+                                        ],
+                              "transitionCount":  2532,
+                              "theme":  "light"
+                          },
+                          {
+                              "t":  414,
+                              "items":  [
+                                            {
+                                                "tp":  "all",
+                                                "bt":  "rgb(21, 23, 28)",
+                                                "br":  "rgb(21, 23, 28)",
+                                                "bb":  "rgb(21, 23, 28)",
+                                                "bl":  "rgb(21, 23, 28)",
+                                                "bg":  "rgba(0, 0, 0, 0)",
+                                                "fg":  "rgb(21, 23, 28)",
+                                                "inFade":  false,
+                                                "label":  "table"
+                                            },
+                                            {
+                                                "tp":  "all",
+                                                "bt":  "rgb(86, 92, 107)",
+                                                "br":  "rgb(86, 92, 107)",
+                                                "bb":  "rgb(214, 217, 226)",
+                                                "bl":  "rgb(86, 92, 107)",
+                                                "bg":  "rgba(0, 0, 0, 0)",
+                                                "fg":  "rgb(86, 92, 107)",
+                                                "inFade":  false,
+                                                "label":  "th"
+                                            },
+                                            {
+                                                "tp":  "all",
+                                                "bt":  "rgb(21, 23, 28)",
+                                                "br":  "rgb(21, 23, 28)",
+                                                "bb":  "rgb(214, 217, 226)",
+                                                "bl":  "rgb(21, 23, 28)",
+                                                "bg":  "rgba(0, 0, 0, 0)",
+                                                "fg":  "rgb(21, 23, 28)",
+                                                "inFade":  false,
+                                                "label":  "td"
+                                            },
+                                            {
+                                                "tp":  "all",
+                                                "bt":  "rgb(21, 23, 28)",
+                                                "br":  "rgb(21, 23, 28)",
+                                                "bb":  "rgb(21, 23, 28)",
+                                                "bl":  "rgb(21, 23, 28)",
+                                                "bg":  "rgba(0, 0, 0, 0)",
+                                                "fg":  "rgb(21, 23, 28)",
+                                                "inFade":  false,
+                                                "label":  "row"
+                                            },
+                                            {
+                                                "tp":  "all",
+                                                "bt":  "rgb(214, 217, 226)",
+                                                "br":  "rgb(214, 217, 226)",
+                                                "bb":  "rgb(214, 217, 226)",
+                                                "bl":  "rgb(214, 217, 226)",
+                                                "bg":  "rgb(241, 242, 246)",
+                                                "fg":  "rgb(21, 23, 28)",
+                                                "inFade":  false,
+                                                "label":  "table-wrap"
+                                            },
+                                            {
+                                                "tp":  "all",
+                                                "bt":  "rgb(21, 23, 28)",
+                                                "br":  "rgb(21, 23, 28)",
+                                                "bb":  "rgb(21, 23, 28)",
+                                                "bl":  "rgb(21, 23, 28)",
+                                                "bg":  "rgba(0, 0, 0, 0)",
+                                                "fg":  "rgb(21, 23, 28)",
+                                                "inFade":  false,
+                                                "label":  "scope"
+                                            },
+                                            {
+                                                "tp":  "all",
+                                                "bt":  "rgb(20, 22, 27)",
+                                                "br":  "rgb(20, 22, 27)",
+                                                "bb":  "rgb(20, 22, 27)",
+                                                "bl":  "rgb(20, 22, 27)",
+                                                "bg":  "rgba(0, 0, 0, 0)",
+                                                "fg":  "rgb(20, 22, 27)",
+                                                "inFade":  false,
+                                                "label":  "chapter"
+                                            },
+                                            {
+                                                "tp":  "background-color",
+                                                "bt":  "rgb(20, 22, 27)",
+                                                "br":  "rgb(20, 22, 27)",
+                                                "bb":  "rgb(20, 22, 27)",
+                                                "bl":  "rgb(20, 22, 27)",
+                                                "bg":  "rgb(250, 250, 252)",
+                                                "fg":  "rgb(20, 22, 27)",
+                                                "inFade":  false,
+                                                "label":  "body"
+                                            }
+                                        ],
+                              "transitionCount":  2372,
+                              "theme":  "light"
+                          },
+                          {
+                              "t":  840.4000000003725,
+                              "items":  [
+                                            {
+                                                "tp":  "all",
+                                                "bt":  "rgb(20, 22, 27)",
+                                                "br":  "rgb(20, 22, 27)",
+                                                "bb":  "rgb(20, 22, 27)",
+                                                "bl":  "rgb(20, 22, 27)",
+                                                "bg":  "rgba(0, 0, 0, 0)",
+                                                "fg":  "rgb(20, 22, 27)",
+                                                "inFade":  false,
+                                                "label":  "table"
+                                            },
+                                            {
+                                                "tp":  "all",
+                                                "bt":  "rgb(86, 92, 107)",
+                                                "br":  "rgb(86, 92, 107)",
+                                                "bb":  "rgb(215, 218, 227)",
+                                                "bl":  "rgb(86, 92, 107)",
+                                                "bg":  "rgba(0, 0, 0, 0)",
+                                                "fg":  "rgb(86, 92, 107)",
+                                                "inFade":  false,
+                                                "label":  "th"
+                                            },
+                                            {
+                                                "tp":  "all",
+                                                "bt":  "rgb(20, 22, 27)",
+                                                "br":  "rgb(20, 22, 27)",
+                                                "bb":  "rgb(215, 218, 227)",
+                                                "bl":  "rgb(20, 22, 27)",
+                                                "bg":  "rgba(0, 0, 0, 0)",
+                                                "fg":  "rgb(20, 22, 27)",
+                                                "inFade":  false,
+                                                "label":  "td"
+                                            },
+                                            {
+                                                "tp":  "all",
+                                                "bt":  "rgb(20, 22, 27)",
+                                                "br":  "rgb(20, 22, 27)",
+                                                "bb":  "rgb(20, 22, 27)",
+                                                "bl":  "rgb(20, 22, 27)",
+                                                "bg":  "rgba(0, 0, 0, 0)",
+                                                "fg":  "rgb(20, 22, 27)",
+                                                "inFade":  false,
+                                                "label":  "row"
+                                            },
+                                            {
+                                                "tp":  "all",
+                                                "bt":  "rgb(215, 218, 227)",
+                                                "br":  "rgb(215, 218, 227)",
+                                                "bb":  "rgb(215, 218, 227)",
+                                                "bl":  "rgb(215, 218, 227)",
+                                                "bg":  "rgb(242, 243, 247)",
+                                                "fg":  "rgb(20, 22, 27)",
+                                                "inFade":  false,
+                                                "label":  "table-wrap"
+                                            },
+                                            {
+                                                "tp":  "all",
+                                                "bt":  "rgb(20, 22, 27)",
+                                                "br":  "rgb(20, 22, 27)",
+                                                "bb":  "rgb(20, 22, 27)",
+                                                "bl":  "rgb(20, 22, 27)",
+                                                "bg":  "rgba(0, 0, 0, 0)",
+                                                "fg":  "rgb(20, 22, 27)",
+                                                "inFade":  false,
+                                                "label":  "scope"
+                                            },
+                                            {
+                                                "tp":  "all",
+                                                "bt":  "rgb(20, 22, 27)",
+                                                "br":  "rgb(20, 22, 27)",
+                                                "bb":  "rgb(20, 22, 27)",
+                                                "bl":  "rgb(20, 22, 27)",
+                                                "bg":  "rgba(0, 0, 0, 0)",
+                                                "fg":  "rgb(20, 22, 27)",
+                                                "inFade":  false,
+                                                "label":  "chapter"
+                                            },
+                                            {
+                                                "tp":  "background-color",
+                                                "bt":  "rgb(20, 22, 27)",
+                                                "br":  "rgb(20, 22, 27)",
+                                                "bb":  "rgb(20, 22, 27)",
+                                                "bl":  "rgb(20, 22, 27)",
+                                                "bg":  "rgb(251, 251, 253)",
+                                                "fg":  "rgb(20, 22, 27)",
+                                                "inFade":  false,
+                                                "label":  "body"
+                                            }
+                                        ],
+                              "transitionCount":  0,
+                              "theme":  "light"
+                          }
+                      ],
+    "cssSeriesFastMeta":  {
+                              "clickedAt":  3307,
+                              "samples":  4,
+                              "intervalMs":  10,
+                              "timeWindowMs":  520
+                          },
+    "pngFiles":  [
+
+                 ],
+    "build":  {
+                  "themeJs":  "3641f45847d48ba9d5e9b9e0791314c1f8d01bc1d8a8b9dc6b8af45706de7edb",
+                  "baseCss":  "f287cf16617b7837fea0ce010102224cc79693f44e83aa7708ac46bcbb5bef73",
+                  "snapshot":  "%TEMP%\\pr-perf-theme-border-snapshot",
+                  "cwdNote":  "Diagnosis only; no product file was modified."
+              },
+    "conclusion":  {
+                       "scopeCheck":  {
+                                          "tableInsideThemeFade":  true,
+                                          "thInsideThemeFade":  true,
+                                          "tdInsideThemeFade":  true,
+                                          "tableWrapInsideThemeFade":  true,
+                                          "subtopicScopeInsideThemeFade":  true,
+                                          "chapterInsideThemeFade":  false,
+                                          "bodyInsideThemeFade":  false,
+                                          "fadeTransitionProperty":  "background-color, color, border-color",
+                                          "note":  "The table subtree is fully inside .theme-fade; the chapter/body are not, but the chapter has no relevant visible border (the .definition border-left is inside the subtopic scope). This is not an out-of-scope table bug."
+                                      },
+                       "computedTimeSeries":  {
+                                                  "sampleRate":  "requestAnimationFrame ~3 usable frames plus setInterval ~10ms (main thread limited); 4 fast samples at ~207/285/414/840ms",
+                                                  "tdBorderBottom":  [
+                                                                         "rgb(38,38,46) at 207ms",
+                                                                         "rgb(140,142,150) at 285ms",
+                                                                         "rgb(215,218,227) at 414ms"
+                                                                     ],
+                                                  "tableWrapBackground":  [
+                                                                              "rgb(19,19,23) at 207ms",
+                                                                              "rgb(147,148,152) at 285ms",
+                                                                              "rgb(242,243,247) at 414ms"
+                                                                          ],
+                                                  "thForeground":  [
+                                                                       "rgb(160,160,172) at 207ms",
+                                                                       "rgb(117,121,135) at 285ms",
+                                                                       "rgb(86,92,107) at 414ms"
+                                                                   ],
+                                                  "transitionCount":  [
+                                                                          "2346 at 207ms",
+                                                                          "2532 at 285ms",
+                                                                          "2372 at 414ms",
+                                                                          "0 at 840ms"
+                                                                      ],
+                                                  "note":  "Computed values do interpolate (285ms is a real midpoint), so the CSS transition itself is smooth; the problem is how few rendered frames it gets."
+                                              },
+                       "pixelConclusion":  {
+                                               "firstVisualCommitMs":  217,
+                                               "preToFirstChangedFrame":  "table mean luminance 24.0 -\u003e 29.8 (+5.8) with 96.2% of pixels already changed; no hard snap at the first commit",
+                                               "fadeRenderedIn":  "after 230ms the next captured frame is 355ms with table mean luminance 31.2 -\u003e 221.8, i.e. ~80% of the total change arrives in one rendered step",
+                                               "borderRowContrast":  [
+                                                                         "+10.5 (border lighter than cell background) before the fade",
+                                                                         "-32.0 at 355ms (border darker)",
+                                                                         "final -19.3"
+                                                                     ],
+                                               "borderVerdict":  "The 1px table borders do not jump in a single frame before the fade starts, but their contrast with the cell background crosses zero during the fade and the whole transition is rendered in about two visible steps. On screen this reads as the grid lines vanishing and flipping, i.e. the reported table/border jump."
+                                           },
+                       "causeClassification":  [
+                                                   {
+                                                       "id":  "A",
+                                                       "severity":  "primary",
+                                                       "cause":  "Border-versus-background contrast inversion",
+                                                       "evidence":  "Border row mean starts lighter than the cell background (+10.5) and ends darker (-19.3); both properties transition over the same 200ms easing, so contrast must pass through zero. The pixel series shows +10.5 -\u003e -32.0 across the 230-355ms frame gap, so the 1px grid lines become invisible mid-fade and then reappear darker."
+                                                   },
+                                                   {
+                                                       "id":  "B",
+                                                       "severity":  "amplifier",
+                                                       "cause":  "Frame cadence collapse under ~2,500 concurrent transitions",
+                                                       "evidence":  "Computed style samples show 2346-2532 running transitions after the click, and the pixel/series frames show only ~2 rendered steps between 230ms and 384ms. Mathematically smooth interpolation is rendered in too few frames, so a 200ms fade reads as one large step."
+                                                   },
+                                                   {
+                                                       "id":  "C",
+                                                       "severity":  "amplifier",
+                                                       "cause":  "Late first commit after the full-document recolour",
+                                                       "evidence":  "No pixel changes until 217ms; the first computed midpoint appears only at 285ms. During that window the old theme is frozen, then a fast two-step fade follows, which makes the change feel like a jump rather than a cross-fade."
+                                                   },
+                                                   {
+                                                       "id":  "D",
+                                                       "severity":  "latent",
+                                                       "cause":  "Class lifetime measured from the click, not from first paint",
+                                                       "evidence":  "theme.js removes .theme-fade 220ms after the click (THEME_FADE_MS). On this headless run the timer fired late (class still present at 285ms) so it did not cut the fade, but on a fast device the class can be removed before/soon after the first commit, which cancels the running transitions and snaps all colours. This is a plausible additional hard-jump source on real hardware."
+                                                   }
+                                               ],
+                       "fixOptions":  [
+                                          {
+                                              "rank":  1,
+                                              "change":  "Remove border-color from the universal fade rule: `.theme-fade, .theme-fade * { transition: background-color 200ms ease, color 200ms ease; }` (and keep borders switching at the commit).",
+                                              "why":  "Eliminates cause A (contrast inversion) and removes one animated property per element, cutting transition count and improving frame cadence (cause B).",
+                                              "risk":  "Borders then change once at the first commit; verify visually that the one-step border change is less noticeable than the mid-fade vanish."
+                                          },
+                                          {
+                                              "rank":  2,
+                                              "change":  "Stop animating every descendant: transition `color` on `.theme-fade` itself and let inheritance carry the animated text colour; transition `background-color` only on elements that actually paint a background (`.content-card`, `.table-wrap`, `.formula`, summary/list surfaces).",
+                                              "why":  "The universal selector is what produces 2,346-2,532 concurrent transitions for a 66,931-element document; inheritance already propagates an animated parent colour. Fewer transitions raise the rendered frame rate (cause B) and reduce the main-thread cost that delays the first commit (cause C).",
+                                              "risk":  "Elements that set their own `color` or `background-color` must be listed; missed elements snap. Requires an audit of colour-setting selectors in content/sidebar CSS."
+                                          },
+                                          {
+                                              "rank":  3,
+                                              "change":  "Drive `.theme-fade` removal from the transition lifecycle: keep the class until `transitionend` (with a safety timeout of at least 400ms) or remove it no sooner than one rAF after the first style commit, instead of a fixed 220ms from the click.",
+                                              "why":  "Fixes latent cause D: the current 220ms timer can cancel the transition on a fast device and snap colours.",
+                                              "risk":  "Rapid repeated toggles need the timer/listener to be reset; test double-click behaviour."
+                                          },
+                                          {
+                                              "rank":  4,
+                                              "change":  "If the fade must stay as-is, stagger or flatten the border interpolation: give border-color a shorter duration (e.g. 80ms) or a delay so the contrast does not cross zero while surfaces fade, or set a constant mid-tone grid-line colour during `.theme-fade`.",
+                                              "why":  "Addresses cause A without removing the border fade.",
+                                              "risk":  "Visual design change; needs a pixel-contrast check (contrast should not cross zero) and a re-measure under the T15 budget."
+                                          },
+                                          {
+                                              "rank":  5,
+                                              "change":  "Fallback: ship the instant switch again (no theme animation) and keep the accepted one-shot recalc cost.",
+                                              "why":  "The instant build already passed the T009/T15 measurements and has no border/contrast artifact.",
+                                              "risk":  "Loses the requested visual fade; product decision."
+                                          }
+                                      ],
+                       "notChanged":  "Diagnosis only: no product source, CSS, measure.ps1, docs or Agent.MD changes were made for this task."
+                   },
+    "framesDeleted":  true
+}

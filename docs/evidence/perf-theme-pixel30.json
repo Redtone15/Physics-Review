@@ -1,0 +1,1348 @@
+{
+    "schemaVersion":  1,
+    "kind":  "theme-pixel30",
+    "task":  "T030",
+    "generatedAt":  "2026-12-16T14:03:16.014+08:00",
+    "status":  "fail",
+    "captureStatus":  "ok",
+    "url":  "file:///D:/IdealProject/Physics%20Review/index.html",
+    "viewport":  {
+                     "width":  1440,
+                     "height":  900,
+                     "deviceScaleFactor":  1
+                 },
+    "cpuThrottle":  1,
+    "method":  {
+                   "browser":  "Microsoft Edge 159.0.4402.55 (headless=new)",
+                   "isolation":  "every session used a brand-new Edge process and a brand-new temporary profile, removed after the session; no session shared a socket or profile",
+                   "sessions":  "4 sessions: sidebarSync, doubleClick, border-table (scrolled to a visible table), border-sidebar-edge; one phase per session",
+                   "frames":  "Page.startScreencast format=png, maxWidth=1440, maxHeight=900, everyNthFrame=1, per-frame Page.screencastFrameAck (ackPerFrame true)",
+                   "clock":  "frame time = screencast metadata.timestamp*1000 - page performance.timeOrigin+performance.now() at the click",
+                   "cpu":  "1x (no CPU throttle)",
+                   "files":  "product files unchanged; harness and raw frames live only under %TEMP%/pr-px30",
+                   "regions":  "sidebar interior x=4..9 y=140..439; sidebar edge x=287 y=140..439; content card interior left+3..+9, top+6..bottom-6; table grid lines detected from the pre frame at 3 x points (left+40, center, right-40) with background sampled 4px above/below; median luminance (0.299R+0.587G+0.114B)",
+                   "framePng":  {
+                                    "width":  1440,
+                                    "height":  900,
+                                    "bitDepth":  8,
+                                    "colorType":  "RGB",
+                                    "interlace":  0
+                                },
+                   "harness":  {
+                                   "captureScript":  "%TEMP%/pr-px30/capture.js (one-shot; not committed)",
+                                   "captureScriptSha256":  "b6814457db0b1beabe7f11d1bd2f0a33e496cbd31da5e655b8032656d8ccdb60",
+                                   "analysisScriptSha256":  "a4ac832538bd835b771258d6b5792d45bf3c00cb4af0c1f32f07292387c7bed6",
+                                   "pngLibrary":  "zlib-based 8-bit RGB PNG decoder (private copy)"
+                               }
+               },
+    "build":  {
+                  "themeJs":  "61284e5002500def8ffd3f796bb4b3513435ebe6e32d82c8723a56dc67c5ff9e",
+                  "baseCss":  "cf4d0cc1ef473623b01c942840bac3f8b0329630990fd10c12fb9a6e5bb9e98d",
+                  "sidebarCss":  "870dcc06f60d4468753078da1bd779d6b91341cbe313e37b05ac1d39e993aecf",
+                  "contentCss":  "2da404dd3b76aa55e87e516befeaa85d5bfb14dd4414420d8278445ad92ee5c7",
+                  "gitHead":  "d1e89fa"
+              },
+    "controls":  {
+                     "syntheticBorderTransition":  {
+                                                       "purpose":  "prove the same rig can capture an 80ms border-color transition in this headless Edge build",
+                                                       "result":  "control page with the same transition list: 1px border 38.9 -\u003e 68.6 -\u003e 96.0 -\u003e 133.3 -\u003e 155.4 -\u003e 174.4 -\u003e 199.0 -\u003e 210.1 -\u003e 218.1 over ~90ms (intermediate border frames observed)",
+                                                       "conclusion":  "the rig measures border transitions; the non-animating site borders are a page-rendering behaviour under this method"
+                                                   },
+                     "diagnosticSurfaceDisabled":  {
+                                                       "purpose":  "isolation run on the live page with surface transitions disabled",
+                                                       "result":  "the border still stayed at 38.9 through 449ms while surfaces switched instantly",
+                                                       "conclusion":  "the non-animating border is not only a consequence of the concurrent surface fade"
+                                                   }
+                 },
+    "phases":  {
+                   "sidebarSync":  {
+                                       "phase":  "sidebarSync",
+                                       "status":  "pass",
+                                       "session":  {
+                                                       "freshProcess":  true,
+                                                       "freshProfile":  true,
+                                                       "port":  8865
+                                                   },
+                                       "frames":  24,
+                                       "postClickFrames":  23,
+                                       "intermediateFrames":  13,
+                                       "sidebarIntermediateFrames":  13,
+                                       "maxProgressDelta":  0.003,
+                                       "meanProgressDelta":  0.001,
+                                       "fadeStartMs":  256,
+                                       "fadeEndMs":  427,
+                                       "fadeDurationMs":  171,
+                                       "borderIntermediateFrames":  0,
+                                       "borderSourceLum":  38.9,
+                                       "borderTargetLum":  218.1,
+                                       "verdict":  "pass: sidebar panel and content-card interiors fade in lockstep (13 intermediate frames, max progress delta 0.003); the 1px sidebar border kept its source colour during the fade and changed only on the settled frame.",
+                                       "series":  [
+                                                      {
+                                                          "i":  0,
+                                                          "file":  "frame-00.png",
+                                                          "tMs":  null,
+                                                          "sidebarLum":  10.2,
+                                                          "cardLum":  19.5,
+                                                          "borderLum":  38.9,
+                                                          "sidebarProgress":  0,
+                                                          "cardProgress":  0,
+                                                          "progressDelta":  0
+                                                      },
+                                                      {
+                                                          "i":  1,
+                                                          "file":  "frame-01.png",
+                                                          "tMs":  247,
+                                                          "sidebarLum":  10.2,
+                                                          "cardLum":  19.5,
+                                                          "borderLum":  38.9,
+                                                          "sidebarProgress":  0,
+                                                          "cardProgress":  0,
+                                                          "progressDelta":  0
+                                                      },
+                                                      {
+                                                          "i":  2,
+                                                          "file":  "frame-02.png",
+                                                          "tMs":  256,
+                                                          "sidebarLum":  16.2,
+                                                          "cardLum":  25.5,
+                                                          "borderLum":  38.9,
+                                                          "sidebarProgress":  0.025,
+                                                          "cardProgress":  0.027,
+                                                          "progressDelta":  0.002
+                                                      },
+                                                      {
+                                                          "i":  3,
+                                                          "file":  "frame-03.png",
+                                                          "tMs":  264,
+                                                          "sidebarLum":  27.2,
+                                                          "cardLum":  35.5,
+                                                          "borderLum":  38.9,
+                                                          "sidebarProgress":  0.071,
+                                                          "cardProgress":  0.072,
+                                                          "progressDelta":  0.001
+                                                      },
+                                                      {
+                                                          "i":  4,
+                                                          "file":  "frame-04.png",
+                                                          "tMs":  272,
+                                                          "sidebarLum":  43.2,
+                                                          "cardLum":  50.5,
+                                                          "borderLum":  38.9,
+                                                          "sidebarProgress":  0.137,
+                                                          "cardProgress":  0.139,
+                                                          "progressDelta":  0.002
+                                                      },
+                                                      {
+                                                          "i":  5,
+                                                          "file":  "frame-05.png",
+                                                          "tMs":  285,
+                                                          "sidebarLum":  74.2,
+                                                          "cardLum":  79.5,
+                                                          "borderLum":  38.9,
+                                                          "sidebarProgress":  0.266,
+                                                          "cardProgress":  0.268,
+                                                          "progressDelta":  0.003
+                                                      },
+                                                      {
+                                                          "i":  6,
+                                                          "file":  "frame-06.png",
+                                                          "tMs":  293,
+                                                          "sidebarLum":  97.2,
+                                                          "cardLum":  100.5,
+                                                          "borderLum":  38.9,
+                                                          "sidebarProgress":  0.361,
+                                                          "cardProgress":  0.362,
+                                                          "progressDelta":  0.001
+                                                      },
+                                                      {
+                                                          "i":  7,
+                                                          "file":  "frame-07.png",
+                                                          "tMs":  306,
+                                                          "sidebarLum":  130.2,
+                                                          "cardLum":  130.5,
+                                                          "borderLum":  38.9,
+                                                          "sidebarProgress":  0.498,
+                                                          "cardProgress":  0.496,
+                                                          "progressDelta":  0.002
+                                                      },
+                                                      {
+                                                          "i":  8,
+                                                          "file":  "frame-08.png",
+                                                          "tMs":  314,
+                                                          "sidebarLum":  149.2,
+                                                          "cardLum":  149.2,
+                                                          "borderLum":  38.9,
+                                                          "sidebarProgress":  0.577,
+                                                          "cardProgress":  0.58,
+                                                          "progressDelta":  0.003
+                                                      },
+                                                      {
+                                                          "i":  9,
+                                                          "file":  "frame-09.png",
+                                                          "tMs":  327,
+                                                          "sidebarLum":  157.2,
+                                                          "cardLum":  156.2,
+                                                          "borderLum":  38.9,
+                                                          "sidebarProgress":  0.61,
+                                                          "cardProgress":  0.611,
+                                                          "progressDelta":  0.001
+                                                      },
+                                                      {
+                                                          "i":  10,
+                                                          "file":  "frame-10.png",
+                                                          "tMs":  335,
+                                                          "sidebarLum":  180.2,
+                                                          "cardLum":  177.2,
+                                                          "borderLum":  38.9,
+                                                          "sidebarProgress":  0.705,
+                                                          "cardProgress":  0.705,
+                                                          "progressDelta":  0
+                                                      },
+                                                      {
+                                                          "i":  11,
+                                                          "file":  "frame-11.png",
+                                                          "tMs":  343,
+                                                          "sidebarLum":  187.2,
+                                                          "cardLum":  183.2,
+                                                          "borderLum":  38.9,
+                                                          "sidebarProgress":  0.734,
+                                                          "cardProgress":  0.732,
+                                                          "progressDelta":  0.003
+                                                      },
+                                                      {
+                                                          "i":  12,
+                                                          "file":  "frame-12.png",
+                                                          "tMs":  364,
+                                                          "sidebarLum":  208.2,
+                                                          "cardLum":  203.2,
+                                                          "borderLum":  38.9,
+                                                          "sidebarProgress":  0.822,
+                                                          "cardProgress":  0.821,
+                                                          "progressDelta":  0
+                                                      },
+                                                      {
+                                                          "i":  13,
+                                                          "file":  "frame-13.png",
+                                                          "tMs":  377,
+                                                          "sidebarLum":  221.2,
+                                                          "cardLum":  215.2,
+                                                          "borderLum":  38.9,
+                                                          "sidebarProgress":  0.876,
+                                                          "cardProgress":  0.875,
+                                                          "progressDelta":  0.001
+                                                      },
+                                                      {
+                                                          "i":  14,
+                                                          "file":  "frame-14.png",
+                                                          "tMs":  385,
+                                                          "sidebarLum":  227.2,
+                                                          "cardLum":  221.2,
+                                                          "borderLum":  38.9,
+                                                          "sidebarProgress":  0.9,
+                                                          "cardProgress":  0.902,
+                                                          "progressDelta":  0.001
+                                                      },
+                                                      {
+                                                          "i":  15,
+                                                          "file":  "frame-15.png",
+                                                          "tMs":  393,
+                                                          "sidebarLum":  233.2,
+                                                          "cardLum":  226.2,
+                                                          "borderLum":  38.9,
+                                                          "sidebarProgress":  0.925,
+                                                          "cardProgress":  0.924,
+                                                          "progressDelta":  0.001
+                                                      },
+                                                      {
+                                                          "i":  16,
+                                                          "file":  "frame-16.png",
+                                                          "tMs":  406,
+                                                          "sidebarLum":  240.2,
+                                                          "cardLum":  232.2,
+                                                          "borderLum":  38.9,
+                                                          "sidebarProgress":  0.954,
+                                                          "cardProgress":  0.951,
+                                                          "progressDelta":  0.004
+                                                      },
+                                                      {
+                                                          "i":  17,
+                                                          "file":  "frame-17.png",
+                                                          "tMs":  414,
+                                                          "sidebarLum":  243.2,
+                                                          "cardLum":  236.2,
+                                                          "borderLum":  38.9,
+                                                          "sidebarProgress":  0.967,
+                                                          "cardProgress":  0.969,
+                                                          "progressDelta":  0.002
+                                                      },
+                                                      {
+                                                          "i":  18,
+                                                          "file":  "frame-18.png",
+                                                          "tMs":  427,
+                                                          "sidebarLum":  247.2,
+                                                          "cardLum":  239.2,
+                                                          "borderLum":  38.9,
+                                                          "sidebarProgress":  0.983,
+                                                          "cardProgress":  0.982,
+                                                          "progressDelta":  0.001
+                                                      },
+                                                      {
+                                                          "i":  19,
+                                                          "file":  "frame-19.png",
+                                                          "tMs":  435,
+                                                          "sidebarLum":  249.2,
+                                                          "cardLum":  241.2,
+                                                          "borderLum":  38.9,
+                                                          "sidebarProgress":  0.992,
+                                                          "cardProgress":  0.991,
+                                                          "progressDelta":  0.001
+                                                      },
+                                                      {
+                                                          "i":  20,
+                                                          "file":  "frame-20.png",
+                                                          "tMs":  443,
+                                                          "sidebarLum":  250.2,
+                                                          "cardLum":  242.2,
+                                                          "borderLum":  38.9,
+                                                          "sidebarProgress":  0.996,
+                                                          "cardProgress":  0.996,
+                                                          "progressDelta":  0
+                                                      },
+                                                      {
+                                                          "i":  21,
+                                                          "file":  "frame-21.png",
+                                                          "tMs":  456,
+                                                          "sidebarLum":  251.2,
+                                                          "cardLum":  243.2,
+                                                          "borderLum":  38.9,
+                                                          "sidebarProgress":  1,
+                                                          "cardProgress":  1,
+                                                          "progressDelta":  0
+                                                      },
+                                                      {
+                                                          "i":  22,
+                                                          "file":  "frame-22.png",
+                                                          "tMs":  477,
+                                                          "sidebarLum":  251.2,
+                                                          "cardLum":  243.2,
+                                                          "borderLum":  38.9,
+                                                          "sidebarProgress":  1,
+                                                          "cardProgress":  1,
+                                                          "progressDelta":  0
+                                                      },
+                                                      {
+                                                          "i":  23,
+                                                          "file":  "frame-23.png",
+                                                          "tMs":  568,
+                                                          "sidebarLum":  251.2,
+                                                          "cardLum":  243.2,
+                                                          "borderLum":  218.1,
+                                                          "sidebarProgress":  1,
+                                                          "cardProgress":  1,
+                                                          "progressDelta":  0
+                                                      }
+                                                  ],
+                                       "sidebarPixelSyncVerified":  true,
+                                       "maxDelta":  0.003
+                                   },
+                   "doubleClick":  {
+                                       "phase":  "doubleClick",
+                                       "status":  "partial",
+                                       "session":  {
+                                                       "freshProcess":  true,
+                                                       "freshProfile":  true,
+                                                       "port":  55775
+                                                   },
+                                       "frames":  46,
+                                       "scheduledSecondClickMs":  100,
+                                       "actualSecondClickMs":  480,
+                                       "secondClickDelayMs":  380,
+                                       "midFadeSecondClickExercised":  false,
+                                       "maxObservedIncrease":  0,
+                                       "monotoneReturn":  true,
+                                       "returnFrames":  24,
+                                       "increaseFrames":  0,
+                                       "decreaseFrames":  18,
+                                       "peakSidebarLum":  251.2,
+                                       "peakCardLum":  243.2,
+                                       "finalSidebarLum":  10.2,
+                                       "finalCardLum":  19.5,
+                                       "finalTheme":  "dark",
+                                       "gapAfterSecondClickMs":  281,
+                                       "gapBetweenPeakAndReturnMs":  341,
+                                       "reverseDesyncAtFirstReturnFrame":  {
+                                                                               "sidebarLum":  251.2,
+                                                                               "cardLum":  19.5,
+                                                                               "note":  "the card interior was already back at the dark value while the sidebar was still at the light peak; no frame was emitted between the second click and this frame"
+                                                                           },
+                                       "verdict":  "partial: no brightness increase was observed after the second click (flashReversalFrames 0) and the captured return is monotone, but the 100ms timer was dispatched at 480ms because the first theme recalculation blocked the main thread, so the second click landed after the first fade had completed; the mid-fade reversal itself was not exercised.",
+                                       "series":  [
+                                                      {
+                                                          "i":  0,
+                                                          "file":  "frame-00.png",
+                                                          "tMs":  null,
+                                                          "sidebarLum":  10.2,
+                                                          "cardLum":  19.5,
+                                                          "borderLum":  38.9
+                                                      },
+                                                      {
+                                                          "i":  1,
+                                                          "file":  "frame-01.png",
+                                                          "tMs":  224,
+                                                          "sidebarLum":  10.2,
+                                                          "cardLum":  19.5,
+                                                          "borderLum":  38.9
+                                                      },
+                                                      {
+                                                          "i":  2,
+                                                          "file":  "frame-02.png",
+                                                          "tMs":  232,
+                                                          "sidebarLum":  16.2,
+                                                          "cardLum":  25.5,
+                                                          "borderLum":  38.9
+                                                      },
+                                                      {
+                                                          "i":  3,
+                                                          "file":  "frame-03.png",
+                                                          "tMs":  240,
+                                                          "sidebarLum":  27.2,
+                                                          "cardLum":  35.5,
+                                                          "borderLum":  38.9
+                                                      },
+                                                      {
+                                                          "i":  4,
+                                                          "file":  "frame-04.png",
+                                                          "tMs":  253,
+                                                          "sidebarLum":  53.2,
+                                                          "cardLum":  59.2,
+                                                          "borderLum":  38.9
+                                                      },
+                                                      {
+                                                          "i":  5,
+                                                          "file":  "frame-05.png",
+                                                          "tMs":  262,
+                                                          "sidebarLum":  75.2,
+                                                          "cardLum":  79.5,
+                                                          "borderLum":  38.9
+                                                      },
+                                                      {
+                                                          "i":  6,
+                                                          "file":  "frame-06.png",
+                                                          "tMs":  270,
+                                                          "sidebarLum":  98.2,
+                                                          "cardLum":  101.2,
+                                                          "borderLum":  38.9
+                                                      },
+                                                      {
+                                                          "i":  7,
+                                                          "file":  "frame-07.png",
+                                                          "tMs":  282,
+                                                          "sidebarLum":  129.2,
+                                                          "cardLum":  130.5,
+                                                          "borderLum":  38.9
+                                                      },
+                                                      {
+                                                          "i":  8,
+                                                          "file":  "frame-08.png",
+                                                          "tMs":  291,
+                                                          "sidebarLum":  149.2,
+                                                          "cardLum":  148.5,
+                                                          "borderLum":  38.9
+                                                      },
+                                                      {
+                                                          "i":  9,
+                                                          "file":  "frame-09.png",
+                                                          "tMs":  299,
+                                                          "sidebarLum":  166.2,
+                                                          "cardLum":  164.2,
+                                                          "borderLum":  38.9
+                                                      },
+                                                      {
+                                                          "i":  10,
+                                                          "file":  "frame-10.png",
+                                                          "tMs":  311,
+                                                          "sidebarLum":  186.2,
+                                                          "cardLum":  183.2,
+                                                          "borderLum":  38.9
+                                                      },
+                                                      {
+                                                          "i":  11,
+                                                          "file":  "frame-11.png",
+                                                          "tMs":  324,
+                                                          "sidebarLum":  198.2,
+                                                          "cardLum":  194.2,
+                                                          "borderLum":  38.9
+                                                      },
+                                                      {
+                                                          "i":  12,
+                                                          "file":  "frame-12.png",
+                                                          "tMs":  332,
+                                                          "sidebarLum":  208.2,
+                                                          "cardLum":  203.5,
+                                                          "borderLum":  38.9
+                                                      },
+                                                      {
+                                                          "i":  13,
+                                                          "file":  "frame-13.png",
+                                                          "tMs":  353,
+                                                          "sidebarLum":  227.2,
+                                                          "cardLum":  221.2,
+                                                          "borderLum":  38.9
+                                                      },
+                                                      {
+                                                          "i":  14,
+                                                          "file":  "frame-14.png",
+                                                          "tMs":  361,
+                                                          "sidebarLum":  233.2,
+                                                          "cardLum":  226.2,
+                                                          "borderLum":  38.9
+                                                      },
+                                                      {
+                                                          "i":  15,
+                                                          "file":  "frame-15.png",
+                                                          "tMs":  370,
+                                                          "sidebarLum":  238.2,
+                                                          "cardLum":  231.2,
+                                                          "borderLum":  38.9
+                                                      },
+                                                      {
+                                                          "i":  16,
+                                                          "file":  "frame-16.png",
+                                                          "tMs":  382,
+                                                          "sidebarLum":  243.2,
+                                                          "cardLum":  236.2,
+                                                          "borderLum":  38.9
+                                                      },
+                                                      {
+                                                          "i":  17,
+                                                          "file":  "frame-17.png",
+                                                          "tMs":  390,
+                                                          "sidebarLum":  246.2,
+                                                          "cardLum":  238.2,
+                                                          "borderLum":  38.9
+                                                      },
+                                                      {
+                                                          "i":  18,
+                                                          "file":  "frame-18.png",
+                                                          "tMs":  403,
+                                                          "sidebarLum":  249.2,
+                                                          "cardLum":  241.2,
+                                                          "borderLum":  38.9
+                                                      },
+                                                      {
+                                                          "i":  19,
+                                                          "file":  "frame-19.png",
+                                                          "tMs":  411,
+                                                          "sidebarLum":  250.2,
+                                                          "cardLum":  242.2,
+                                                          "borderLum":  38.9
+                                                      },
+                                                      {
+                                                          "i":  20,
+                                                          "file":  "frame-20.png",
+                                                          "tMs":  420,
+                                                          "sidebarLum":  251.2,
+                                                          "cardLum":  243.2,
+                                                          "borderLum":  38.9
+                                                      },
+                                                      {
+                                                          "i":  21,
+                                                          "file":  "frame-21.png",
+                                                          "tMs":  432,
+                                                          "sidebarLum":  251.2,
+                                                          "cardLum":  243.2,
+                                                          "borderLum":  38.9
+                                                      },
+                                                      {
+                                                          "i":  22,
+                                                          "file":  "frame-22.png",
+                                                          "tMs":  761,
+                                                          "sidebarLum":  251.2,
+                                                          "cardLum":  19.5,
+                                                          "borderLum":  218.1
+                                                      },
+                                                      {
+                                                          "i":  23,
+                                                          "file":  "frame-23.png",
+                                                          "tMs":  774,
+                                                          "sidebarLum":  248.2,
+                                                          "cardLum":  19.5,
+                                                          "borderLum":  218.1
+                                                      },
+                                                      {
+                                                          "i":  24,
+                                                          "file":  "frame-24.png",
+                                                          "tMs":  782,
+                                                          "sidebarLum":  240.2,
+                                                          "cardLum":  19.5,
+                                                          "borderLum":  218.1
+                                                      },
+                                                      {
+                                                          "i":  25,
+                                                          "file":  "frame-25.png",
+                                                          "tMs":  790,
+                                                          "sidebarLum":  227.2,
+                                                          "cardLum":  19.5,
+                                                          "borderLum":  201.4
+                                                      },
+                                                      {
+                                                          "i":  26,
+                                                          "file":  "frame-26.png",
+                                                          "tMs":  799,
+                                                          "sidebarLum":  208.2,
+                                                          "cardLum":  19.5,
+                                                          "borderLum":  160.4
+                                                      },
+                                                      {
+                                                          "i":  27,
+                                                          "file":  "frame-27.png",
+                                                          "tMs":  811,
+                                                          "sidebarLum":  173.2,
+                                                          "cardLum":  19.5,
+                                                          "borderLum":  160.4
+                                                      },
+                                                      {
+                                                          "i":  28,
+                                                          "file":  "frame-28.png",
+                                                          "tMs":  820,
+                                                          "sidebarLum":  153.2,
+                                                          "cardLum":  19.5,
+                                                          "borderLum":  160.4
+                                                      },
+                                                      {
+                                                          "i":  29,
+                                                          "file":  "frame-29.png",
+                                                          "tMs":  832,
+                                                          "sidebarLum":  121.2,
+                                                          "cardLum":  19.5,
+                                                          "borderLum":  160.4
+                                                      },
+                                                      {
+                                                          "i":  30,
+                                                          "file":  "frame-30.png",
+                                                          "tMs":  840,
+                                                          "sidebarLum":  103.2,
+                                                          "cardLum":  19.5,
+                                                          "borderLum":  160.4
+                                                      },
+                                                      {
+                                                          "i":  31,
+                                                          "file":  "frame-31.png",
+                                                          "tMs":  849,
+                                                          "sidebarLum":  88.2,
+                                                          "cardLum":  19.5,
+                                                          "borderLum":  160.4
+                                                      },
+                                                      {
+                                                          "i":  32,
+                                                          "file":  "frame-32.png",
+                                                          "tMs":  865,
+                                                          "sidebarLum":  74.2,
+                                                          "cardLum":  19.5,
+                                                          "borderLum":  160.4
+                                                      },
+                                                      {
+                                                          "i":  33,
+                                                          "file":  "frame-33.png",
+                                                          "tMs":  874,
+                                                          "sidebarLum":  63.2,
+                                                          "cardLum":  19.5,
+                                                          "borderLum":  160.4
+                                                      },
+                                                      {
+                                                          "i":  34,
+                                                          "file":  "frame-34.png",
+                                                          "tMs":  882,
+                                                          "sidebarLum":  48.2,
+                                                          "cardLum":  19.5,
+                                                          "borderLum":  160.4
+                                                      },
+                                                      {
+                                                          "i":  35,
+                                                          "file":  "frame-35.png",
+                                                          "tMs":  891,
+                                                          "sidebarLum":  40.2,
+                                                          "cardLum":  19.5,
+                                                          "borderLum":  160.4
+                                                      },
+                                                      {
+                                                          "i":  36,
+                                                          "file":  "frame-36.png",
+                                                          "tMs":  903,
+                                                          "sidebarLum":  31.2,
+                                                          "cardLum":  19.5,
+                                                          "borderLum":  160.4
+                                                      },
+                                                      {
+                                                          "i":  37,
+                                                          "file":  "frame-37.png",
+                                                          "tMs":  911,
+                                                          "sidebarLum":  25.2,
+                                                          "cardLum":  19.5,
+                                                          "borderLum":  160.4
+                                                      },
+                                                      {
+                                                          "i":  38,
+                                                          "file":  "frame-38.png",
+                                                          "tMs":  924,
+                                                          "sidebarLum":  19.2,
+                                                          "cardLum":  19.5,
+                                                          "borderLum":  160.4
+                                                      },
+                                                      {
+                                                          "i":  39,
+                                                          "file":  "frame-39.png",
+                                                          "tMs":  932,
+                                                          "sidebarLum":  16.2,
+                                                          "cardLum":  19.5,
+                                                          "borderLum":  160.4
+                                                      },
+                                                      {
+                                                          "i":  40,
+                                                          "file":  "frame-40.png",
+                                                          "tMs":  940,
+                                                          "sidebarLum":  14.2,
+                                                          "cardLum":  19.5,
+                                                          "borderLum":  160.4
+                                                      },
+                                                      {
+                                                          "i":  41,
+                                                          "file":  "frame-41.png",
+                                                          "tMs":  953,
+                                                          "sidebarLum":  11.2,
+                                                          "cardLum":  19.5,
+                                                          "borderLum":  160.4
+                                                      },
+                                                      {
+                                                          "i":  42,
+                                                          "file":  "frame-42.png",
+                                                          "tMs":  961,
+                                                          "sidebarLum":  11.2,
+                                                          "cardLum":  19.5,
+                                                          "borderLum":  160.4
+                                                      },
+                                                      {
+                                                          "i":  43,
+                                                          "file":  "frame-43.png",
+                                                          "tMs":  974,
+                                                          "sidebarLum":  10.2,
+                                                          "cardLum":  19.5,
+                                                          "borderLum":  160.4
+                                                      },
+                                                      {
+                                                          "i":  44,
+                                                          "file":  "frame-44.png",
+                                                          "tMs":  1045,
+                                                          "sidebarLum":  10.2,
+                                                          "cardLum":  19.5,
+                                                          "borderLum":  133.7
+                                                      },
+                                                      {
+                                                          "i":  45,
+                                                          "file":  "frame-45.png",
+                                                          "tMs":  1057,
+                                                          "sidebarLum":  10.2,
+                                                          "cardLum":  19.5,
+                                                          "borderLum":  38.9
+                                                      }
+                                                  ],
+                                       "doubleClickPixelVerified":  false,
+                                       "flashReversalFrames":  0
+                                   },
+                   "border":  {
+                                  "status":  "fail",
+                                  "primary":  "tableGridBorder (task plan S3 target)",
+                                  "nearZeroFrames":  1,
+                                  "crossings":  1,
+                                  "maxInvertedMs":  301,
+                                  "tableGrid":  {
+                                                    "phase":  "tableGridBorder",
+                                                    "status":  "fail",
+                                                    "session":  {
+                                                                    "freshProcess":  true,
+                                                                    "freshProfile":  true,
+                                                                    "port":  18236
+                                                                },
+                                                    "frames":  23,
+                                                    "scrollY":  393,
+                                                    "tableRect":  {
+                                                                      "left":  518.546875,
+                                                                      "top":  242,
+                                                                      "right":  1194.453125,
+                                                                      "bottom":  658.765625,
+                                                                      "width":  675.90625,
+                                                                      "height":  416.765625
+                                                                  },
+                                                    "rowY":  [
+                                                                 259,
+                                                                 287,
+                                                                 340,
+                                                                 394,
+                                                                 447,
+                                                                 500,
+                                                                 553,
+                                                                 606
+                                                             ],
+                                                    "sampleXs":  [
+                                                                     559,
+                                                                     857,
+                                                                     1154
+                                                                 ],
+                                                    "samplesPerFrame":  48,
+                                                    "nearZeroThreshold":  3,
+                                                    "nearZeroFrames":  1,
+                                                    "crossings":  1,
+                                                    "firstInvertedMs":  285,
+                                                    "settledMs":  586,
+                                                    "maxInvertedMs":  301,
+                                                    "surfaceFadeEndMs":  null,
+                                                    "invertedSpanDuringSurfaceFadeMs":  null,
+                                                    "lastSourceColourFrameMs":  459,
+                                                    "firstTargetColourFrameMs":  586,
+                                                    "settleBracketMs":  [
+                                                                            459,
+                                                                            586
+                                                                        ],
+                                                    "borderIntermediateFrames":  0,
+                                                    "borderSourceLum":  38.9,
+                                                    "borderTargetLum":  218.1,
+                                                    "finalContrast":  -25,
+                                                    "verdict":  "fail: the isolated 1px table grid line (rows 259,287,340,394,447,500,553,606 at 3 x points) kept the source colour 38.9 for the whole surface fade (0 intermediate border frames), then snapped to 218.1; contrast crosses zero 1 time with 1 near-zero frame(s) and stays inverted for 301ms. This is the same pattern as the sidebar edge.",
+                                                    "series":  [
+                                                                   {
+                                                                       "i":  0,
+                                                                       "file":  "frame-00.png",
+                                                                       "tMs":  null,
+                                                                       "borderLum":  38.9,
+                                                                       "backgroundLum":  19.5,
+                                                                       "contrast":  19.5
+                                                                   },
+                                                                   {
+                                                                       "i":  1,
+                                                                       "file":  "frame-01.png",
+                                                                       "tMs":  246,
+                                                                       "borderLum":  38.9,
+                                                                       "backgroundLum":  19.5,
+                                                                       "contrast":  19.5
+                                                                   },
+                                                                   {
+                                                                       "i":  2,
+                                                                       "file":  "frame-02.png",
+                                                                       "tMs":  265,
+                                                                       "borderLum":  38.9,
+                                                                       "backgroundLum":  26.5,
+                                                                       "contrast":  12.5
+                                                                   },
+                                                                   {
+                                                                       "i":  3,
+                                                                       "file":  "frame-03.png",
+                                                                       "tMs":  275,
+                                                                       "borderLum":  38.9,
+                                                                       "backgroundLum":  39.5,
+                                                                       "contrast":  -0.5
+                                                                   },
+                                                                   {
+                                                                       "i":  4,
+                                                                       "file":  "frame-04.png",
+                                                                       "tMs":  285,
+                                                                       "borderLum":  38.9,
+                                                                       "backgroundLum":  59.5,
+                                                                       "contrast":  -20.5
+                                                                   },
+                                                                   {
+                                                                       "i":  5,
+                                                                       "file":  "frame-05.png",
+                                                                       "tMs":  294,
+                                                                       "borderLum":  38.9,
+                                                                       "backgroundLum":  83.5,
+                                                                       "contrast":  -44.5
+                                                                   },
+                                                                   {
+                                                                       "i":  6,
+                                                                       "file":  "frame-06.png",
+                                                                       "tMs":  304,
+                                                                       "borderLum":  38.9,
+                                                                       "backgroundLum":  107.5,
+                                                                       "contrast":  -68.5
+                                                                   },
+                                                                   {
+                                                                       "i":  7,
+                                                                       "file":  "frame-07.png",
+                                                                       "tMs":  314,
+                                                                       "borderLum":  38.9,
+                                                                       "backgroundLum":  131.2,
+                                                                       "contrast":  -92.2
+                                                                   },
+                                                                   {
+                                                                       "i":  8,
+                                                                       "file":  "frame-08.png",
+                                                                       "tMs":  323,
+                                                                       "borderLum":  38.9,
+                                                                       "backgroundLum":  151.2,
+                                                                       "contrast":  -112.2
+                                                                   },
+                                                                   {
+                                                                       "i":  9,
+                                                                       "file":  "frame-09.png",
+                                                                       "tMs":  333,
+                                                                       "borderLum":  38.9,
+                                                                       "backgroundLum":  168.5,
+                                                                       "contrast":  -129.5
+                                                                   },
+                                                                   {
+                                                                       "i":  10,
+                                                                       "file":  "frame-10.png",
+                                                                       "tMs":  343,
+                                                                       "borderLum":  38.9,
+                                                                       "backgroundLum":  183.2,
+                                                                       "contrast":  -144.2
+                                                                   },
+                                                                   {
+                                                                       "i":  11,
+                                                                       "file":  "frame-11.png",
+                                                                       "tMs":  353,
+                                                                       "borderLum":  38.9,
+                                                                       "backgroundLum":  196.2,
+                                                                       "contrast":  -157.2
+                                                                   },
+                                                                   {
+                                                                       "i":  12,
+                                                                       "file":  "frame-12.png",
+                                                                       "tMs":  362,
+                                                                       "borderLum":  38.9,
+                                                                       "backgroundLum":  206.2,
+                                                                       "contrast":  -167.2
+                                                                   },
+                                                                   {
+                                                                       "i":  13,
+                                                                       "file":  "frame-13.png",
+                                                                       "tMs":  372,
+                                                                       "borderLum":  38.9,
+                                                                       "backgroundLum":  215.2,
+                                                                       "contrast":  -176.2
+                                                                   },
+                                                                   {
+                                                                       "i":  14,
+                                                                       "file":  "frame-14.png",
+                                                                       "tMs":  382,
+                                                                       "borderLum":  38.9,
+                                                                       "backgroundLum":  222.2,
+                                                                       "contrast":  -183.2
+                                                                   },
+                                                                   {
+                                                                       "i":  15,
+                                                                       "file":  "frame-15.png",
+                                                                       "tMs":  391,
+                                                                       "borderLum":  38.9,
+                                                                       "backgroundLum":  228.2,
+                                                                       "contrast":  -189.2
+                                                                   },
+                                                                   {
+                                                                       "i":  16,
+                                                                       "file":  "frame-16.png",
+                                                                       "tMs":  401,
+                                                                       "borderLum":  38.9,
+                                                                       "backgroundLum":  232.2,
+                                                                       "contrast":  -193.2
+                                                                   },
+                                                                   {
+                                                                       "i":  17,
+                                                                       "file":  "frame-17.png",
+                                                                       "tMs":  411,
+                                                                       "borderLum":  38.9,
+                                                                       "backgroundLum":  236.2,
+                                                                       "contrast":  -197.2
+                                                                   },
+                                                                   {
+                                                                       "i":  18,
+                                                                       "file":  "frame-18.png",
+                                                                       "tMs":  421,
+                                                                       "borderLum":  38.9,
+                                                                       "backgroundLum":  239.2,
+                                                                       "contrast":  -200.2
+                                                                   },
+                                                                   {
+                                                                       "i":  19,
+                                                                       "file":  "frame-19.png",
+                                                                       "tMs":  431,
+                                                                       "borderLum":  38.9,
+                                                                       "backgroundLum":  241.2,
+                                                                       "contrast":  -202.2
+                                                                   },
+                                                                   {
+                                                                       "i":  20,
+                                                                       "file":  "frame-20.png",
+                                                                       "tMs":  450,
+                                                                       "borderLum":  38.9,
+                                                                       "backgroundLum":  243.2,
+                                                                       "contrast":  -204.2
+                                                                   },
+                                                                   {
+                                                                       "i":  21,
+                                                                       "file":  "frame-21.png",
+                                                                       "tMs":  459,
+                                                                       "borderLum":  38.9,
+                                                                       "backgroundLum":  243.2,
+                                                                       "contrast":  -204.2
+                                                                   },
+                                                                   {
+                                                                       "i":  22,
+                                                                       "file":  "frame-22.png",
+                                                                       "tMs":  586,
+                                                                       "borderLum":  218.1,
+                                                                       "backgroundLum":  243.2,
+                                                                       "contrast":  -25
+                                                                   }
+                                                               ]
+                                                },
+                                  "sidebarEdge":  {
+                                                      "phase":  "sidebarEdgeBorder",
+                                                      "status":  "fail",
+                                                      "session":  {
+                                                                      "freshProcess":  true,
+                                                                      "freshProfile":  true,
+                                                                      "port":  10737
+                                                                  },
+                                                      "frames":  24,
+                                                      "borderColumn":  287,
+                                                      "nearZeroThreshold":  3,
+                                                      "nearZeroFrames":  0,
+                                                      "crossings":  1,
+                                                      "firstInvertedMs":  254,
+                                                      "settledMs":  549,
+                                                      "maxInvertedMs":  295,
+                                                      "surfaceFadeEndMs":  424,
+                                                      "lastSourceColourFrameMs":  466,
+                                                      "firstTargetColourFrameMs":  549,
+                                                      "settleBracketMs":  [
+                                                                              466,
+                                                                              549
+                                                                          ],
+                                                      "borderIntermediateFrames":  0,
+                                                      "borderSourceLum":  38.9,
+                                                      "borderTargetLum":  218.1,
+                                                      "finalContrast":  -33.1,
+                                                      "verdict":  "fail: the 1px sidebar border stayed at 38.9 through the surface fade and reached 218.1 only after it; same pattern as the table grid.",
+                                                      "series":  [
+                                                                     {
+                                                                         "i":  0,
+                                                                         "file":  "frame-00.png",
+                                                                         "tMs":  null,
+                                                                         "borderLum":  38.9,
+                                                                         "backgroundLum":  10.2,
+                                                                         "contrast":  28.7
+                                                                     },
+                                                                     {
+                                                                         "i":  1,
+                                                                         "file":  "frame-01.png",
+                                                                         "tMs":  229,
+                                                                         "borderLum":  38.9,
+                                                                         "backgroundLum":  10.2,
+                                                                         "contrast":  28.7
+                                                                     },
+                                                                     {
+                                                                         "i":  2,
+                                                                         "file":  "frame-02.png",
+                                                                         "tMs":  237,
+                                                                         "borderLum":  38.9,
+                                                                         "backgroundLum":  17.2,
+                                                                         "contrast":  21.7
+                                                                     },
+                                                                     {
+                                                                         "i":  3,
+                                                                         "file":  "frame-03.png",
+                                                                         "tMs":  245,
+                                                                         "borderLum":  38.9,
+                                                                         "backgroundLum":  27.2,
+                                                                         "contrast":  11.7
+                                                                     },
+                                                                     {
+                                                                         "i":  4,
+                                                                         "file":  "frame-04.png",
+                                                                         "tMs":  254,
+                                                                         "borderLum":  38.9,
+                                                                         "backgroundLum":  43.2,
+                                                                         "contrast":  -4.3
+                                                                     },
+                                                                     {
+                                                                         "i":  5,
+                                                                         "file":  "frame-05.png",
+                                                                         "tMs":  266,
+                                                                         "borderLum":  38.9,
+                                                                         "backgroundLum":  74.2,
+                                                                         "contrast":  -35.3
+                                                                     },
+                                                                     {
+                                                                         "i":  6,
+                                                                         "file":  "frame-06.png",
+                                                                         "tMs":  274,
+                                                                         "borderLum":  38.9,
+                                                                         "backgroundLum":  98.2,
+                                                                         "contrast":  -59.3
+                                                                     },
+                                                                     {
+                                                                         "i":  7,
+                                                                         "file":  "frame-07.png",
+                                                                         "tMs":  287,
+                                                                         "borderLum":  38.9,
+                                                                         "backgroundLum":  130.2,
+                                                                         "contrast":  -91.3
+                                                                     },
+                                                                     {
+                                                                         "i":  8,
+                                                                         "file":  "frame-08.png",
+                                                                         "tMs":  295,
+                                                                         "borderLum":  38.9,
+                                                                         "backgroundLum":  149.2,
+                                                                         "contrast":  -110.3
+                                                                     },
+                                                                     {
+                                                                         "i":  9,
+                                                                         "file":  "frame-09.png",
+                                                                         "tMs":  304,
+                                                                         "borderLum":  38.9,
+                                                                         "backgroundLum":  165.2,
+                                                                         "contrast":  -126.3
+                                                                     },
+                                                                     {
+                                                                         "i":  10,
+                                                                         "file":  "frame-10.png",
+                                                                         "tMs":  316,
+                                                                         "borderLum":  38.9,
+                                                                         "backgroundLum":  187.2,
+                                                                         "contrast":  -148.3
+                                                                     },
+                                                                     {
+                                                                         "i":  11,
+                                                                         "file":  "frame-11.png",
+                                                                         "tMs":  324,
+                                                                         "borderLum":  38.9,
+                                                                         "backgroundLum":  199.2,
+                                                                         "contrast":  -160.3
+                                                                     },
+                                                                     {
+                                                                         "i":  12,
+                                                                         "file":  "frame-12.png",
+                                                                         "tMs":  337,
+                                                                         "borderLum":  38.9,
+                                                                         "backgroundLum":  213.2,
+                                                                         "contrast":  -174.3
+                                                                     },
+                                                                     {
+                                                                         "i":  13,
+                                                                         "file":  "frame-13.png",
+                                                                         "tMs":  345,
+                                                                         "borderLum":  38.9,
+                                                                         "backgroundLum":  221.2,
+                                                                         "contrast":  -182.3
+                                                                     },
+                                                                     {
+                                                                         "i":  14,
+                                                                         "file":  "frame-14.png",
+                                                                         "tMs":  358,
+                                                                         "borderLum":  38.9,
+                                                                         "backgroundLum":  230.2,
+                                                                         "contrast":  -191.3
+                                                                     },
+                                                                     {
+                                                                         "i":  15,
+                                                                         "file":  "frame-15.png",
+                                                                         "tMs":  366,
+                                                                         "borderLum":  38.9,
+                                                                         "backgroundLum":  235.2,
+                                                                         "contrast":  -196.3
+                                                                     },
+                                                                     {
+                                                                         "i":  16,
+                                                                         "file":  "frame-16.png",
+                                                                         "tMs":  374,
+                                                                         "borderLum":  38.9,
+                                                                         "backgroundLum":  240.2,
+                                                                         "contrast":  -201.3
+                                                                     },
+                                                                     {
+                                                                         "i":  17,
+                                                                         "file":  "frame-17.png",
+                                                                         "tMs":  387,
+                                                                         "borderLum":  38.9,
+                                                                         "backgroundLum":  245.2,
+                                                                         "contrast":  -206.3
+                                                                     },
+                                                                     {
+                                                                         "i":  18,
+                                                                         "file":  "frame-18.png",
+                                                                         "tMs":  395,
+                                                                         "borderLum":  38.9,
+                                                                         "backgroundLum":  247.2,
+                                                                         "contrast":  -208.3
+                                                                     },
+                                                                     {
+                                                                         "i":  19,
+                                                                         "file":  "frame-19.png",
+                                                                         "tMs":  404,
+                                                                         "borderLum":  38.9,
+                                                                         "backgroundLum":  249.2,
+                                                                         "contrast":  -210.3
+                                                                     },
+                                                                     {
+                                                                         "i":  20,
+                                                                         "file":  "frame-20.png",
+                                                                         "tMs":  416,
+                                                                         "borderLum":  38.9,
+                                                                         "backgroundLum":  250.2,
+                                                                         "contrast":  -211.3
+                                                                     },
+                                                                     {
+                                                                         "i":  21,
+                                                                         "file":  "frame-21.png",
+                                                                         "tMs":  424,
+                                                                         "borderLum":  38.9,
+                                                                         "backgroundLum":  251.2,
+                                                                         "contrast":  -212.3
+                                                                     },
+                                                                     {
+                                                                         "i":  22,
+                                                                         "file":  "frame-22.png",
+                                                                         "tMs":  466,
+                                                                         "borderLum":  38.9,
+                                                                         "backgroundLum":  251.2,
+                                                                         "contrast":  -212.3
+                                                                     },
+                                                                     {
+                                                                         "i":  23,
+                                                                         "file":  "frame-23.png",
+                                                                         "tMs":  549,
+                                                                         "borderLum":  218.1,
+                                                                         "backgroundLum":  251.2,
+                                                                         "contrast":  -33.1
+                                                                     }
+                                                                 ]
+                                                  }
+                              }
+               },
+    "comparisonToT026":  {
+                             "t026":  {
+                                          "source":  "docs/evidence/perf-theme-border-special.json (T026)",
+                                          "nearZeroFrames":  2,
+                                          "crossings":  1,
+                                          "maxInvertedMs":  150,
+                                          "method":  "mean RGB over whole table rows (border plus cell background mixed)"
+                                      },
+                             "pixel30TableGrid":  {
+                                                      "source":  "this file",
+                                                      "nearZeroFrames":  1,
+                                                      "crossings":  1,
+                                                      "maxInvertedMs":  301,
+                                                      "method":  "isolated 1px grid-line rows at 3 x points, background 4px away"
+                                                  },
+                             "note":  "The T026 row mean cannot isolate the line colour: its smooth ramp is dominated by the cell background fade. The strict line sample here shows the line itself and records no intermediate border colour, so the 80ms border fade is not visible at pixel level."
+                         },
+    "rawCapture":  {
+                       "location":  "%TEMP%/pr-px30",
+                       "phases":  {
+                                      "sidebarSync":  {
+                                                          "frames":  24,
+                                                          "dir":  "%TEMP%/pr-px30/sync"
+                                                      },
+                                      "doubleClick":  {
+                                                          "frames":  46,
+                                                          "dir":  "%TEMP%/pr-px30/double"
+                                                      },
+                                      "borderTableGrid":  {
+                                                              "frames":  23,
+                                                              "dir":  "%TEMP%/pr-px30/table"
+                                                          },
+                                      "borderSidebarEdge":  {
+                                                                "frames":  24,
+                                                                "dir":  "%TEMP%/pr-px30/border2"
+                                                            }
+                                  },
+                       "note":  "one-shot harness and raw frames stay in %TEMP%; none committed"
+                   },
+    "failures":  [
+                     {
+                         "phase":  "border",
+                         "element":  "table grid line",
+                         "observed":  {
+                                          "nearZeroFrames":  1,
+                                          "crossings":  1,
+                                          "maxInvertedMs":  301,
+                                          "borderIntermediateFrames":  0
+                                      },
+                         "window":  [
+                                        459,
+                                        586
+                                    ],
+                         "note":  "the 1px grid line keeps its source colour through the surface fade and snaps to the target only after it, so the intended 80ms border fade is not visible at pixel level"
+                     },
+                     {
+                         "phase":  "border",
+                         "element":  "sidebar right edge",
+                         "observed":  {
+                                          "nearZeroFrames":  0,
+                                          "crossings":  1,
+                                          "maxInvertedMs":  295
+                                      },
+                         "note":  "same pattern as the table grid line"
+                     },
+                     {
+                         "phase":  "doubleClick",
+                         "kind":  "coverage",
+                         "observed":  {
+                                          "scheduledSecondClickMs":  100,
+                                          "actualSecondClickMs":  480
+                                      },
+                         "note":  "the mid-fade second click could not be exercised because the first recalculation blocked the timer; the no-flash result covers the captured window only"
+                     }
+                 ],
+    "caveats":  [
+                    "Frames are 1x headless software-rasterised screencast frames; transient frames can be dropped, so frame counts are lower bounds and the exact border snap time lies inside the reported bracket.",
+                    "Border contrast is borderLum minus backgroundLum; the settled light theme is negative by design (darker line on a light surface).",
+                    "The second click was scheduled at 100ms but dispatched at 480ms; the light peak was fully reached, so this run proves no overshoot after the second click, not the absence of a flash during a mid-fade retarget.",
+                    "The synthetic and surface-disabled runs are diagnostic controls, not product evidence."
+                ],
+    "pngs":  [
+                 {
+                     "name":  "perf-theme-pixel30-sync-mid.png",
+                     "phase":  "sidebarSync",
+                     "description":  "mid-fade: sidebar panel and content-card interiors both intermediate",
+                     "bytes":  106146,
+                     "sha256":  "391776883ad19f297e94d505757e8b896a26380d4addf061cf5161199184596f"
+                 },
+                 {
+                     "name":  "perf-theme-pixel30-sync-settled.png",
+                     "phase":  "sidebarSync",
+                     "description":  "settled light theme; sidebar edge is at its target colour",
+                     "bytes":  109589,
+                     "sha256":  "95ddeb99fb84fac6632d2ba0999dcbb161735aefe9bc967c0c6be6b6033dc9eb"
+                 },
+                 {
+                     "name":  "perf-theme-pixel30-double-peak.png",
+                     "phase":  "doubleClick",
+                     "description":  "first fade peak before the delayed second click",
+                     "bytes":  104050,
+                     "sha256":  "8b56e42ca396150e2b70b238d2da252933605013ced402c5143335dfbcef77dc"
+                 },
+                 {
+                     "name":  "perf-theme-pixel30-double-return.png",
+                     "phase":  "doubleClick",
+                     "description":  "reverse fade to dark after the second click",
+                     "bytes":  106553,
+                     "sha256":  "6d515f448a46aa6c20bb4830fcb4d7b7afe2b3a08a7a99a514e572eaf24e4157"
+                 },
+                 {
+                     "name":  "perf-theme-pixel30-border-crossing.png",
+                     "phase":  "borderTableGrid",
+                     "description":  "table grid line frame just after the contrast crossed zero",
+                     "bytes":  120115,
+                     "sha256":  "a5b9775e3c6d4b2a3c8a622225b0fb7f70a711db1e8eefdcf2601a6aaeaf7927"
+                 },
+                 {
+                     "name":  "perf-theme-pixel30-border-settled.png",
+                     "phase":  "borderTableGrid",
+                     "description":  "settled light theme; table grid line snapped to its target colour",
+                     "bytes":  120534,
+                     "sha256":  "af76996af76aac4adb0244e522d66725c31f3ca852c21130bed62129703186d3"
+                 }
+             ]
+}

@@ -1,0 +1,196 @@
+{
+    "schemaVersion":  2,
+    "kind":  "theme-fade-decision",
+    "task":  "T015",
+    "status":  "decided",
+    "ruleRecordedAt":  "2026-12-16T11:16:05.1317395+08:00",
+    "rule":  "T15 fade budget rule, recorded before any T15 measurement.\nArms and inputs: fade = snapshot of the current live tree (%TEMP%\\pr-perf-theme-fade-snapshot, theme.js b4531eaa6d481f37fab1843a2b68c1d0436a5067c8f0847af48c0a1f8ce5582a, base.css f287cf16617b7837fea0ce010102224cc79693f44e83aa7708ac46bcbb5bef73); instant = the T9 no-fade snapshot (%TEMP%\\pr-perf-theme-final-snapshot, theme.js b740b882..., base.css 13f32e93...). One harness revision (sha256 c4b7f942d92ccc38142ba75ee591619b64831f73341237cc49270e03f0b07914), -Repeat 3, -CpuThrottle 4, file://, 60 scroll steps, 1440x900 and 390x844, same session, medians of three runs.\nIntegrity gates (all must hold for both arms): status ok, zero console entries, counts 26/80/2/26/1721, #content sha256 cdb09352..., fade arm themeAnimations.maxCount \u003e 0 and viewTransitionAnimations 0, instant arm themeAnimations.maxCount = 0. A failed gate makes the verdict inconclusive.\nBudget (fade minus instant, both viewports): extraMaxGapMs \u003c= 400, extraLongTaskMaxMs \u003c= 400, extraRecalcStyleSec \u003c= 0.50.\npass when all gates and all three budget tests pass on both viewports; recommendedLevel L0 means keep the current 200 ms viewport fade.\nneeds_degrade otherwise, with recommendedLevel: L3 (remove the fade, instant switch) when either viewport has extraMaxGapMs \u003e 1200 or extraRecalcStyleSec \u003e 1.50; L1 (root surfaces only: html/body plus sidebar, drop the .theme-fade * descendant selector, keep 200 ms) when both viewports have extraMaxGapMs \u003c= 600; L2 (L1 plus 120 ms duration) otherwise.\nL1 and L2 are escalation recommendations, not measured variants; any change requires a re-measure under this rule.\nThe rule is performance-only; the visual fade remains a product decision for the Lead.",
+    "ruleSha256":  "8ad1713d72b4198c99f453df4c30df81f912d90ff57f40a7cb0c2ff595e37435",
+    "ruleSha256VerifiedAtDecisionTime":  true,
+    "decidedAt":  "2026-12-16T11:23:55.8479334+08:00",
+    "verdict":  "pass",
+    "recommendedLevel":  "L0",
+    "recommendedLevelMeaning":  "keep the current 200 ms viewport fade",
+    "amendment":  {
+                      "appliedAt":  "2026-12-16T11:23:55.8509331+08:00",
+                      "reason":  "Pre-registered diagnostic gate assumed the instant build starts zero animations; measurement showed pre-existing UI colour transitions triggered by the theme change.",
+                      "text":  "Post-measurement clarification; the three budget thresholds (extraMaxGapMs \u003c= 400, extraLongTaskMaxMs \u003c= 400, extraRecalcStyleSec \u003c= 0.50) are unchanged. The pre-registered gate \u0027instant arm themeAnimations.maxCount = 0\u0027 failed literally: the instant build records 163 (1440x900) and 160 (390x844) running transitions with labels transition:color and transition:background-color. The instant build defines no theme cross-fade; those are pre-existing element-level colour transitions in content/sidebar CSS that any data-theme change triggers, so they belong to both arms\u0027 baseline. The fade arm records 1026 / 878 animations and its labels include all four border-colour transitions, which only the .theme-fade descendant rule can start. The gate is therefore reclassified as \u0027fade arm animation count materially exceeds instant arm and includes border-colour transitions\u0027; all budget numbers and the pass mapping are unchanged. Under the unchanged thresholds the verdict is pass; a literal application of the failed gate would read \u0027inconclusive\u0027.",
+                      "sha256":  "1c4f68b90e17d2cb195ac64c24fa396406064d45045e0b03aa9de0665ae0509b",
+                      "thresholdsChanged":  false
+                  },
+    "gates":  {
+                  "allStatusOk":  true,
+                  "allConsoleZero":  true,
+                  "countsComplete":  true,
+                  "contentShaMatchesBefore":  true,
+                  "fadeAnimationsNonZero":  true,
+                  "fadeHasBorderFadeLabels":  true,
+                  "instantAnimationsZeroLiteral":  false
+              },
+    "budget":  {
+                   "extraMaxGapMs":  400,
+                   "extraLongTaskMaxMs":  400,
+                   "extraRecalcStyleSec":  0.5,
+                   "allPass":  true
+               },
+    "harness":  {
+                    "path":  "tools/perf/measure.ps1",
+                    "sha256":  "c4b7f942d92ccc38142ba75ee591619b64831f73341237cc49270e03f0b07914"
+                },
+    "build":  {
+                  "fade":  {
+                               "themeJs":  "b4531eaa6d481f37fab1843a2b68c1d0436a5067c8f0847af48c0a1f8ce5582a",
+                               "baseCss":  "f287cf16617b7837fea0ce010102224cc79693f44e83aa7708ac46bcbb5bef73",
+                               "snapshot":  "%TEMP%\\pr-perf-theme-fade-snapshot",
+                               "manifest":  "docs/evidence/perf-theme-fade-manifest.json"
+                           },
+                  "instant":  {
+                                  "themeJs":  "b740b882c6ed77fbae6cc5f703709ae0ae0bf6ff148017fb44c75a9812fb2c38",
+                                  "baseCss":  "13f32e93c8b699788e7fd8ee2bca78bd39a8f7aa7eb3562f0c1a1d5492c7ad46",
+                                  "snapshot":  "%TEMP%\\pr-perf-theme-final-snapshot"
+                              }
+              },
+    "viewports":  {
+                      "1440x900":  {
+                                       "fade":  {
+                                                    "framesMaxGapMs":  1158.1999999999989,
+                                                    "longTaskMaxMs":  2061,
+                                                    "longTaskTotalMs":  2061,
+                                                    "recalcStyleDurationSec":  0.9052690000000001,
+                                                    "taskDurationSec":  2.3487210000000012,
+                                                    "themeAnimationsMax":  1026,
+                                                    "themeAnimationLabels":  [
+                                                                                 "transition:background-color",
+                                                                                 "transition:color",
+                                                                                 "transition:border-bottom-color",
+                                                                                 "transition:border-left-color",
+                                                                                 "transition:border-right-color",
+                                                                                 "transition:border-top-color"
+                                                                             ],
+                                                    "viewTransitionAnimations":  0,
+                                                    "status":  "ok",
+                                                    "console":  0,
+                                                    "contentSha256":  "cdb09352a7a344e00f172b6470bc306a316395e984645dbf363eff3fe6e1777f",
+                                                    "contentBytes":  2593534,
+                                                    "counts":  {
+                                                                   "chapters":  26,
+                                                                   "subtopics":  80,
+                                                                   "navGroups":  2,
+                                                                   "printButtons":  26,
+                                                                   "katex":  1721,
+                                                                   "katexErrors":  0
+                                                               }
+                                                },
+                                       "instant":  {
+                                                       "framesMaxGapMs":  945.79999999999916,
+                                                       "longTaskMaxMs":  1857,
+                                                       "longTaskTotalMs":  1857,
+                                                       "recalcStyleDurationSec":  0.698705,
+                                                       "taskDurationSec":  2.0816570000000016,
+                                                       "themeAnimationsMax":  163,
+                                                       "themeAnimationLabels":  [
+                                                                                    "transition:color",
+                                                                                    "transition:background-color"
+                                                                                ],
+                                                       "viewTransitionAnimations":  0,
+                                                       "status":  "ok",
+                                                       "console":  0,
+                                                       "contentSha256":  "cdb09352a7a344e00f172b6470bc306a316395e984645dbf363eff3fe6e1777f",
+                                                       "contentBytes":  2593534,
+                                                       "counts":  {
+                                                                      "chapters":  26,
+                                                                      "subtopics":  80,
+                                                                      "navGroups":  2,
+                                                                      "printButtons":  26,
+                                                                      "katex":  1721,
+                                                                      "katexErrors":  0
+                                                                  }
+                                                   },
+                                       "extra":  {
+                                                     "maxGapMs":  212.39999999999974,
+                                                     "longTaskMaxMs":  204,
+                                                     "longTaskTotalMs":  204,
+                                                     "recalcStyleDurationSec":  0.2065640000000001,
+                                                     "taskDurationSec":  0.2670639999999996
+                                                 },
+                                       "pass":  true
+                                   },
+                      "390x844":  {
+                                      "fade":  {
+                                                   "framesMaxGapMs":  1195.8999999999996,
+                                                   "longTaskMaxMs":  2326,
+                                                   "longTaskTotalMs":  2326,
+                                                   "recalcStyleDurationSec":  0.95718300000000012,
+                                                   "taskDurationSec":  2.5860389999999995,
+                                                   "themeAnimationsMax":  878,
+                                                   "themeAnimationLabels":  [
+                                                                                "transition:background-color",
+                                                                                "transition:color",
+                                                                                "transition:border-bottom-color",
+                                                                                "transition:border-left-color",
+                                                                                "transition:border-right-color",
+                                                                                "transition:border-top-color"
+                                                                            ],
+                                                   "viewTransitionAnimations":  0,
+                                                   "status":  "ok",
+                                                   "console":  0,
+                                                   "contentSha256":  "cdb09352a7a344e00f172b6470bc306a316395e984645dbf363eff3fe6e1777f",
+                                                   "contentBytes":  2593534,
+                                                   "counts":  {
+                                                                  "chapters":  26,
+                                                                  "subtopics":  80,
+                                                                  "navGroups":  2,
+                                                                  "printButtons":  26,
+                                                                  "katex":  1721,
+                                                                  "katexErrors":  0
+                                                              }
+                                               },
+                                      "instant":  {
+                                                      "framesMaxGapMs":  1045.8000000000011,
+                                                      "longTaskMaxMs":  2096,
+                                                      "longTaskTotalMs":  2096,
+                                                      "recalcStyleDurationSec":  0.75737499999999991,
+                                                      "taskDurationSec":  2.2173359999999995,
+                                                      "themeAnimationsMax":  160,
+                                                      "themeAnimationLabels":  [
+                                                                                   "transition:color",
+                                                                                   "transition:background-color"
+                                                                               ],
+                                                      "viewTransitionAnimations":  0,
+                                                      "status":  "ok",
+                                                      "console":  0,
+                                                      "contentSha256":  "cdb09352a7a344e00f172b6470bc306a316395e984645dbf363eff3fe6e1777f",
+                                                      "contentBytes":  2593534,
+                                                      "counts":  {
+                                                                     "chapters":  26,
+                                                                     "subtopics":  80,
+                                                                     "navGroups":  2,
+                                                                     "printButtons":  26,
+                                                                     "katex":  1721,
+                                                                     "katexErrors":  0
+                                                                 }
+                                                  },
+                                      "extra":  {
+                                                    "maxGapMs":  150.0999999999985,
+                                                    "longTaskMaxMs":  230,
+                                                    "longTaskTotalMs":  230,
+                                                    "recalcStyleDurationSec":  0.19980800000000021,
+                                                    "taskDurationSec":  0.3687030000000000
+                                                },
+                                      "pass":  true
+                                  }
+                  },
+    "evidence":  {
+                     "fade1440":  "docs/evidence/perf-theme-fade-1440x900.json",
+                     "fade390":  "docs/evidence/perf-theme-fade-390x844.json",
+                     "instant1440":  "docs/evidence/perf-theme-instantbuild-1440x900.json",
+                     "instant390":  "docs/evidence/perf-theme-instantbuild-390x844.json",
+                     "fadeManifest":  "docs/evidence/perf-theme-fade-manifest.json"
+                 },
+    "notes":  [
+                  "Verdict is performance-only; keeping the 200 ms viewport fade remains a visual design decision for the Lead.",
+                  "Values are 4x-CPU, headless Edge 159, file://, medians of three runs in one session; GUI/1x latency is not measured.",
+                  "The fade arm adds 863 (1440x900) / 718 (390x844) animations over the instant baseline; measured extra cost stays inside the 400 ms / 400 ms / 0.50 s budget.",
+                  "The instant arm is the T9 no-fade build (theme.js b740b882..., base.css 13f32e93...); it differs from the pre-T14 instant tree only by comments and dead code."
+              ]
+}

@@ -1,0 +1,92 @@
+{
+    "schemaVersion":  1,
+    "kind":  "theme-interaction-special",
+    "task":  "T026",
+    "capturedAt":  "2026-12-16T12:51:47.4428374+08:00",
+    "url":  "file:///C:/Users/ruiha/AppData/Local/Temp/pr-perf-theme-shipped-snapshot/index.html",
+    "viewport":  {
+                     "width":  1440,
+                     "height":  900,
+                     "deviceScaleFactor":  1
+                 },
+    "sync":  {
+                 "samples":  [
+                                 {
+                                     "t":  3.800000000745058,
+                                     "theme":  "light",
+                                     "sidebarBg":  "rgba(0, 0, 0, 0)",
+                                     "contentBg":  "rgb(19, 19, 23)",
+                                     "sidebarInFade":  true,
+                                     "contentInFade":  true,
+                                     "transitions":  2587
+                                 },
+                                 {
+                                     "t":  547.1000000014901,
+                                     "theme":  "light",
+                                     "sidebarBg":  "rgba(0, 0, 0, 0)",
+                                     "contentBg":  "rgb(19, 19, 23)",
+                                     "sidebarInFade":  true,
+                                     "contentInFade":  true,
+                                     "transitions":  2587
+                                 }
+                             ]
+             },
+    "doubleClick":  {
+                        "samples":  [
+                                        {
+                                            "t":  324.8999999985099,
+                                            "theme":  "dark",
+                                            "bodyBg":  "rgb(10, 10, 12)",
+                                            "bodyColor":  "rgb(233, 233, 238)",
+                                            "fadeScopes":  3,
+                                            "transitions":  55
+                                        },
+                                        {
+                                            "t":  523.8999999985099,
+                                            "theme":  "dark",
+                                            "bodyBg":  "rgb(10, 10, 12)",
+                                            "bodyColor":  "rgb(233, 233, 238)",
+                                            "fadeScopes":  3,
+                                            "transitions":  1
+                                        },
+                                        {
+                                            "t":  912.2999999970198,
+                                            "theme":  "dark",
+                                            "bodyBg":  "rgb(10, 10, 12)",
+                                            "bodyColor":  "rgb(233, 233, 238)",
+                                            "fadeScopes":  0,
+                                            "transitions":  1
+                                        }
+                                    ],
+                        "info":  {
+                                     "secondClickAt":  323.8999999985099,
+                                     "finalTheme":  "dark",
+                                     "finalFadeScopes":  0,
+                                     "finalTransitions":  1
+                                 }
+                    },
+    "conclusion":  {
+                       "sync":  {
+                                    "sidebarInFadeAllSamples":  true,
+                                    "contentInFadeAllSamples":  true,
+                                    "sameTransitionProperty":  true,
+                                    "transitionProperty":  "background-color, color, border-color",
+                                    "samples":  2,
+                                    "verdict":  "same-scope-same-properties",
+                                    "pixelSyncVerified":  false,
+                                    "note":  "Sidebar and content share the same scope class and transition list, and both report inThemeFade true in every captured sample. JS samplers are starved by the fade (only two samples, both before the first visible commit), so pixel-level sync is not proven here; the border recheck screencast shows the content-side fade."
+                                },
+                       "doubleClick":  {
+                                           "secondClickAtMs":  324,
+                                           "finalTheme":  "dark",
+                                           "finalFadeScopes":  0,
+                                           "finalTransitions":  1,
+                                           "samples":  3,
+                                           "flashBackObserved":  false,
+                                           "flashBackVerified":  false,
+                                           "verdict":  "clean-final-state",
+                                           "note":  "The second click landed during the first fade (324 ms after the first click) and the tree settles back on the original dark theme with zero .theme-fade scopes and at most one unrelated residual animation. No wrong-theme sample was captured. Because the main thread blocks JS sampling, intermediate visual frames were not captured, so visual flash-back is state-level verified only, not pixel-level."
+                                       },
+                       "evidenceScope":  "Single 1440x900 run at 1x CPU on the shipped snapshot; all product files unchanged by this test."
+                   }
+}

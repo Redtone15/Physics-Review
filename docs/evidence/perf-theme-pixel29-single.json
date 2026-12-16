@@ -1,0 +1,25 @@
+{
+    "schemaVersion":  1,
+    "kind":  "theme-pixel29d",
+    "task":  "T029",
+    "phase":  "single",
+    "capturedAt":  "2026-12-16T13:25:51.9046166+08:00",
+    "cpuThrottle":  1,
+    "screencast":  {
+                       "format":  "jpeg",
+                       "maxWidth":  720,
+                       "maxHeight":  450,
+                       "quality":  45
+                   },
+    "pre":  {
+                "table":  null,
+                "wrap":  null,
+                "sidebar":  null,
+                "theme":  null
+            },
+    "frames":  [
+
+               ],
+    "frameCount":  0,
+    "error":  "page script exception"
+}

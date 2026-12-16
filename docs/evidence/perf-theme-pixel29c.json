@@ -1,0 +1,18 @@
+{
+    "schemaVersion":  1,
+    "kind":  "theme-pixel29c",
+    "task":  "T029",
+    "capturedAt":  "2026-12-16T13:23:08.3665004+08:00",
+    "cpuThrottle":  1,
+    "screencast":  {
+                       "format":  "jpeg",
+                       "maxWidth":  720,
+                       "maxHeight":  450
+                   },
+    "pre":  null,
+    "frames":  [
+
+               ],
+    "frameCount":  0,
+    "error":  "Cannot find a variable with the name \u002730000\u0027."
+}

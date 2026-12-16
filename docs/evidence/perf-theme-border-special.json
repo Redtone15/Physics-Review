@@ -1,0 +1,134 @@
+{
+    "schemaVersion":  1,
+    "kind":  "theme-border-special",
+    "task":  "T026",
+    "generatedAt":  "2026-12-16T12:52:25.3982486+08:00",
+    "source":  "docs/evidence/perf-theme-border-diagnosis-after.json",
+    "build":  {
+                  "themeJs":  "82c5eedf3a8558621b46a6f964459806f309f594eae121dce51113ad36575c6a",
+                  "baseCss":  "cf4d0cc1ef473623b01c942840bac3f8b0329630990fd10c12fb9a6e5bb9e98d",
+                  "borderFadeMs":  80,
+                  "surfaceFadeMs":  200
+              },
+    "definitions":  {
+                        "nearZeroThreshold":  3,
+                        "nearZeroFrames":  "number of captured frames whose |border-row minus background luminance| is \u003c= 3.0 (grid lines visually indistinguishable)",
+                        "maxInvertedMs":  "longest continuous time from the first inverted (border darker than background) frame to the first settled frame (contrast stable within 0.5 for three consecutive frames)"
+                    },
+    "frames":  23,
+    "intermediateFrames":  18,
+    "contrastSeries":  [
+                           {
+                               "tMs":  -4,
+                               "contrast":  10.6
+                           },
+                           {
+                               "tMs":  182,
+                               "contrast":  10.6
+                           },
+                           {
+                               "tMs":  191,
+                               "contrast":  10.1
+                           },
+                           {
+                               "tMs":  203,
+                               "contrast":  5.7
+                           },
+                           {
+                               "tMs":  212,
+                               "contrast":  2.1
+                           },
+                           {
+                               "tMs":  220,
+                               "contrast":  -2.1
+                           },
+                           {
+                               "tMs":  232,
+                               "contrast":  -8.8
+                           },
+                           {
+                               "tMs":  241,
+                               "contrast":  -13
+                           },
+                           {
+                               "tMs":  249,
+                               "contrast":  -16.7
+                           },
+                           {
+                               "tMs":  262,
+                               "contrast":  -21.5
+                           },
+                           {
+                               "tMs":  270,
+                               "contrast":  -24.1
+                           },
+                           {
+                               "tMs":  278,
+                               "contrast":  -26.4
+                           },
+                           {
+                               "tMs":  291,
+                               "contrast":  -29.3
+                           },
+                           {
+                               "tMs":  299,
+                               "contrast":  -30.9
+                           },
+                           {
+                               "tMs":  312,
+                               "contrast":  -32.8
+                           },
+                           {
+                               "tMs":  320,
+                               "contrast":  -33.7
+                           },
+                           {
+                               "tMs":  328,
+                               "contrast":  -34.5
+                           },
+                           {
+                               "tMs":  341,
+                               "contrast":  -35.5
+                           },
+                           {
+                               "tMs":  349,
+                               "contrast":  -36
+                           },
+                           {
+                               "tMs":  362,
+                               "contrast":  -36.6
+                           },
+                           {
+                               "tMs":  370,
+                               "contrast":  -36.6
+                           },
+                           {
+                               "tMs":  382,
+                               "contrast":  -36.8
+                           },
+                           {
+                               "tMs":  520,
+                               "contrast":  -11.2
+                           }
+                       ],
+    "nearZeroFrames":  2,
+    "nearZeroDetails":  [
+                            {
+                                "tMs":  212,
+                                "contrast":  2.1
+                            },
+                            {
+                                "tMs":  220,
+                                "contrast":  -2.1
+                            }
+                        ],
+    "crossings":  1,
+    "firstNegativeMs":  220,
+    "settledMs":  370,
+    "maxInvertedMs":  150,
+    "verdict":  {
+                    "pass":  true,
+                    "statement":  "The border/background contrast crosses zero exactly once, only 2 frame(s) sit within +/-3 luminance, and the inverted span lasts 150 ms before settling; the long inverted tail is the normal light-theme grid (dark line on light surface), not a mid-fade plateau."
+                },
+    "caveat":  "Frames are compositor screencast frames at 1x headless; transient frames can be dropped, so counts are a lower bound."
+}

@@ -1,0 +1,1142 @@
+{
+    "schemaVersion":  1,
+    "status":  "ok",
+    "environment":  {
+                        "capturedAt":  "2026-12-16T09:36:59.2353597+08:00",
+                        "url":  "file:///C:/Users/ruiha/AppData/Local/Temp/pr-perf-theme-after-snapshot/index.html",
+                        "os":  "Microsoft Windows NT 10.0.26200.0",
+                        "powerShell":  "5.1.26100.10248",
+                        "cpuThrottle":  4,
+                        "width":  1440,
+                        "height":  900,
+                        "scrollSteps":  60,
+                        "scrollStepPixels":  600,
+                        "scrollStepDelayMs":  16,
+                        "repeat":  1,
+                        "protocol":  "Chrome DevTools Protocol over System.Net.WebSockets.ClientWebSocket",
+                        "boundaryChecks":  true,
+                        "emulatedReducedMotion":  true,
+                        "trackedSources":  [
+                                               {
+                                                   "path":  "assets/js/theme.js",
+                                                   "fullPath":  "D:\\IdealProject\\Physics Review\\assets\\js\\theme.js",
+                                                   "exists":  true,
+                                                   "bytes":  4264,
+                                                   "sha256":  "dfb50d119ffc92365f62d49071d2a51e51877be018bacdb0ca307c3eb359ccb8",
+                                                   "lastWriteTimeUtc":  "2026-12-16T01:19:49.3223706Z"
+                                               },
+                                               {
+                                                   "path":  "assets/css/base.css",
+                                                   "fullPath":  "D:\\IdealProject\\Physics Review\\assets\\css\\base.css",
+                                                   "exists":  true,
+                                                   "bytes":  2140,
+                                                   "sha256":  "954fb5b297d7d5f0fd77a7b4c5ab47847ef0ad636012a0059debe686635772ac",
+                                                   "lastWriteTimeUtc":  "2026-12-16T01:17:24.3321171Z"
+                                               }
+                                           ],
+                        "themeProbe":  {
+                                           "windowMs":  600,
+                                           "settleMs":  250,
+                                           "method":  "requestAnimationFrame timestamps for at least 600 ms after the theme button click; inter-frame gap statistics; firstFrameDelayMs clamped to 0; long tasks filtered by startTime; View Transition animations polled with document.getAnimations() each frame; legacyThemeTransitionScope is the retired .theme-transition selector count and is only meaningful on pre-fix trees"
+                                       },
+                        "edgePath":  "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+                        "edgeVersion":  "159.0.4402.55"
+                    },
+    "aggregation":  {
+                        "method":  "Independent numeric medians; arrays and categorical values from the run with median boot.navigation.loadMs",
+                        "repeat":  1,
+                        "medianRun":  1
+                    },
+    "boot":  {
+                 "fcpMs":  568,
+                 "cls":  0,
+                 "navigation":  {
+                                    "responseEndMs":  9,
+                                    "domInteractiveMs":  167.79999999981374,
+                                    "domContentLoadedMs":  308.39999999944121,
+                                    "loadMs":  530
+                                },
+                 "longtaskCount":  10,
+                 "longtaskTotalMs":  1004,
+                 "longtaskMaxMs":  172,
+                 "longtasks":  [
+                                   {
+                                       "name":  "self",
+                                       "startTime":  162.59999999962747,
+                                       "duration":  54
+                                   },
+                                   {
+                                       "name":  "self",
+                                       "startTime":  228.5,
+                                       "duration":  137
+                                   },
+                                   {
+                                       "name":  "self",
+                                       "startTime":  379,
+                                       "duration":  150
+                                   },
+                                   {
+                                       "name":  "self",
+                                       "startTime":  578.3999999994412,
+                                       "duration":  109
+                                   },
+                                   {
+                                       "name":  "self",
+                                       "startTime":  1106,
+                                       "duration":  50
+                                   },
+                                   {
+                                       "name":  "self",
+                                       "startTime":  1263.2000000001863,
+                                       "duration":  54
+                                   },
+                                   {
+                                       "name":  "self",
+                                       "startTime":  4611.0999999996275,
+                                       "duration":  55
+                                   },
+                                   {
+                                       "name":  "self",
+                                       "startTime":  7376.5999999996275,
+                                       "duration":  61
+                                   },
+                                   {
+                                       "name":  "self",
+                                       "startTime":  12859.799999999814,
+                                       "duration":  172
+                                   },
+                                   {
+                                       "name":  "self",
+                                       "startTime":  13033.299999999814,
+                                       "duration":  162
+                                   }
+                               ],
+                 "metrics":  {
+                                 "Timestamp":  5410.698721,
+                                 "AudioHandlers":  0,
+                                 "AudioWorkletProcessors":  0,
+                                 "Documents":  2,
+                                 "Frames":  2,
+                                 "JSEventListeners":  12,
+                                 "LayoutObjects":  90668,
+                                 "MediaKeySessions":  0,
+                                 "MediaKeys":  0,
+                                 "Nodes":  93782,
+                                 "Resources":  104,
+                                 "ContextLifecycleStateObservers":  5,
+                                 "V8PerContextDatas":  1,
+                                 "WorkerGlobalScopes":  0,
+                                 "UACSSResources":  0,
+                                 "RTCPeerConnections":  0,
+                                 "ResourceFetchers":  2,
+                                 "AdSubframes":  0,
+                                 "DetachedScriptStates":  1,
+                                 "ArrayBufferContents":  0,
+                                 "LayoutCount":  94,
+                                 "RecalcStyleCount":  98,
+                                 "LayoutDuration":  3.727865,
+                                 "RecalcStyleDuration":  1.50734,
+                                 "DevToolsCommandDuration":  0.002359,
+                                 "ScriptDuration":  2.169202,
+                                 "V8CompileDuration":  0.003258,
+                                 "TaskDuration":  13.347843,
+                                 "TaskOtherDuration":  5.937819,
+                                 "ThreadTime":  3.186296,
+                                 "ProcessTime":  16.611984,
+                                 "JSHeapUsedSize":  10546964,
+                                 "JSHeapTotalSize":  15728640,
+                                 "FirstMeaningfulPaint":  0,
+                                 "DomContentLoaded":  5397.622122,
+                                 "NavigationStart":  5397.313744
+                             }
+             },
+    "counts":  {
+                   "chapters":  26,
+                   "subtopics":  80,
+                   "navGroups":  2,
+                   "katex":  1721,
+                   "katexErrors":  0,
+                   "rawDollarNodes":  0,
+                   "printButtons":  26,
+                   "domElements":  66931,
+                   "horizontalOverflow":  false
+               },
+    "console":  {
+                    "count":  0,
+                    "entries":  [
+
+                                ],
+                    "allRunCounts":  [
+                                         0
+                                     ]
+                },
+    "scroll":  {
+                   "steps":  60,
+                   "stepPixels":  600,
+                   "requestedDelayMs":  16,
+                   "delta":  {
+                                 "Timestamp":  5.4355199999999968,
+                                 "AudioHandlers":  0,
+                                 "AudioWorkletProcessors":  0,
+                                 "Documents":  0,
+                                 "Frames":  0,
+                                 "JSEventListeners":  0,
+                                 "LayoutObjects":  0,
+                                 "MediaKeySessions":  0,
+                                 "MediaKeys":  0,
+                                 "Nodes":  0,
+                                 "Resources":  0,
+                                 "ContextLifecycleStateObservers":  0,
+                                 "V8PerContextDatas":  0,
+                                 "WorkerGlobalScopes":  0,
+                                 "UACSSResources":  0,
+                                 "RTCPeerConnections":  0,
+                                 "ResourceFetchers":  0,
+                                 "AdSubframes":  0,
+                                 "DetachedScriptStates":  0,
+                                 "ArrayBufferContents":  0,
+                                 "LayoutCount":  4,
+                                 "RecalcStyleCount":  59,
+                                 "LayoutDuration":  0.13413500000000012,
+                                 "RecalcStyleDuration":  0.055942000000000158,
+                                 "DevToolsCommandDuration":  0.002635,
+                                 "ScriptDuration":  0.045650999999999886,
+                                 "V8CompileDuration":  0,
+                                 "TaskDuration":  5.229019000000001,
+                                 "TaskOtherDuration":  4.990656,
+                                 "ThreadTime":  1.255054,
+                                 "ProcessTime":  6.5980339999999984,
+                                 "JSHeapUsedSize":  83784,
+                                 "JSHeapTotalSize":  0,
+                                 "FirstMeaningfulPaint":  0,
+                                 "DomContentLoaded":  0,
+                                 "NavigationStart":  0
+                             },
+                   "medianRun":  1
+               },
+    "interaction":  {
+                        "themeToggle":  {
+                                            "state":  {
+                                                          "before":  "dark",
+                                                          "after":  "light"
+                                                      },
+                                            "frames":  {
+                                                           "count":  2,
+                                                           "measuredMs":  2436.3000000005595,
+                                                           "firstFrameDelayMs":  0,
+                                                           "meanGapMs":  2436.3000000005595,
+                                                           "p50GapMs":  2437.4000000000015,
+                                                           "p95GapMs":  2437.4000000000015,
+                                                           "maxGapMs":  2437.4000000000015,
+                                                           "over16Ms":  1,
+                                                           "over33Ms":  1,
+                                                           "over50Ms":  1,
+                                                           "over100Ms":  1,
+                                                           "classActiveFrames":  0
+                                                       },
+                                            "longTasksDuringTheme":  {
+                                                                         "count":  1,
+                                                                         "totalMs":  4616,
+                                                                         "maxMs":  4616
+                                                                     },
+                                            "legacyThemeTransitionScope":  {
+                                                                               "atClick":  {
+                                                                                               "sampledAtMs":  0,
+                                                                                               "transitionElements":  0,
+                                                                                               "transitionClassActive":  false,
+                                                                                               "domElements":  66931
+                                                                                           },
+                                                                               "firstFrame":  {
+                                                                                                  "sampledAtMs":  -1.099999999441934,
+                                                                                                  "transitionElements":  0,
+                                                                                                  "transitionClassActive":  false
+                                                                                              },
+                                                                               "afterSettle":  {
+                                                                                                   "sampledAtMs":  4980.600000000559,
+                                                                                                   "transitionElements":  0,
+                                                                                                   "transitionClassActive":  false
+                                                                                               }
+                                                                           },
+                                            "viewTransitionApiAvailable":  true,
+                                            "viewTransitionAnimations":  0,
+                                            "viewTransitionFramesWithAnimations":  0,
+                                            "viewTransitionFirstSeenMs":  null,
+                                            "viewTransitionAnimationNames":  [
+
+                                                                             ],
+                                            "viewTransitionAfterSettle":  0,
+                                            "delta":  {
+                                                          "Timestamp":  5.0477450000007593,
+                                                          "AudioHandlers":  0,
+                                                          "AudioWorkletProcessors":  0,
+                                                          "Documents":  0,
+                                                          "Frames":  0,
+                                                          "JSEventListeners":  0,
+                                                          "LayoutObjects":  -99,
+                                                          "MediaKeySessions":  0,
+                                                          "MediaKeys":  0,
+                                                          "Nodes":  -690,
+                                                          "Resources":  0,
+                                                          "ContextLifecycleStateObservers":  0,
+                                                          "V8PerContextDatas":  0,
+                                                          "WorkerGlobalScopes":  0,
+                                                          "UACSSResources":  0,
+                                                          "RTCPeerConnections":  0,
+                                                          "ResourceFetchers":  0,
+                                                          "AdSubframes":  0,
+                                                          "DetachedScriptStates":  0,
+                                                          "ArrayBufferContents":  0,
+                                                          "LayoutCount":  1,
+                                                          "RecalcStyleCount":  3,
+                                                          "LayoutDuration":  0.060569999999999791,
+                                                          "RecalcStyleDuration":  1.9928029999999999,
+                                                          "DevToolsCommandDuration":  0.052514000000000005,
+                                                          "ScriptDuration":  0.093767000000000156,
+                                                          "V8CompileDuration":  0,
+                                                          "TaskDuration":  4.8804620000000014,
+                                                          "TaskOtherDuration":  2.680807999999999,
+                                                          "ThreadTime":  1.145454,
+                                                          "ProcessTime":  6.2659389999999995,
+                                                          "JSHeapUsedSize":  -3292640,
+                                                          "JSHeapTotalSize":  -6553600,
+                                                          "FirstMeaningfulPaint":  0,
+                                                          "DomContentLoaded":  0,
+                                                          "NavigationStart":  0
+                                                      },
+                                            "medianRun":  1
+                                        },
+                        "anchorJump":  {
+                                           "target":  "topic-12",
+                                           "position":  {
+                                                            "hash":  "#topic-12",
+                                                            "top":  32.4375,
+                                                            "scrollMarginTop":  32,
+                                                            "deviation":  0.4375
+                                                        },
+                                           "delta":  {
+                                                         "Timestamp":  0.47711900000012974,
+                                                         "AudioHandlers":  0,
+                                                         "AudioWorkletProcessors":  0,
+                                                         "Documents":  0,
+                                                         "Frames":  0,
+                                                         "JSEventListeners":  0,
+                                                         "LayoutObjects":  0,
+                                                         "MediaKeySessions":  0,
+                                                         "MediaKeys":  0,
+                                                         "Nodes":  0,
+                                                         "Resources":  0,
+                                                         "ContextLifecycleStateObservers":  0,
+                                                         "V8PerContextDatas":  0,
+                                                         "WorkerGlobalScopes":  0,
+                                                         "UACSSResources":  0,
+                                                         "RTCPeerConnections":  0,
+                                                         "ResourceFetchers":  0,
+                                                         "AdSubframes":  0,
+                                                         "DetachedScriptStates":  0,
+                                                         "ArrayBufferContents":  0,
+                                                         "LayoutCount":  1,
+                                                         "RecalcStyleCount":  3,
+                                                         "LayoutDuration":  0.024897999999999865,
+                                                         "RecalcStyleDuration":  0.0051109999999994216,
+                                                         "DevToolsCommandDuration":  0.0034200000000000064,
+                                                         "ScriptDuration":  0.012760000000000105,
+                                                         "V8CompileDuration":  0,
+                                                         "TaskDuration":  0.29832400000000092,
+                                                         "TaskOtherDuration":  0.25213500000000089,
+                                                         "ThreadTime":  0.069590999999999958,
+                                                         "ProcessTime":  0.54023800000000222,
+                                                         "JSHeapUsedSize":  10888,
+                                                         "JSHeapTotalSize":  0,
+                                                         "FirstMeaningfulPaint":  0,
+                                                         "DomContentLoaded":  0,
+                                                         "NavigationStart":  0
+                                                     },
+                                           "medianRun":  1
+                                       }
+                    },
+    "structureFingerprint":  {
+                                 "stableAcrossRuns":  true,
+                                 "normalization":  "outerHTML.replace(/\u003e\\s+\u003c/g, \u0027\u003e\u003c\u0027)",
+                                 "algorithm":  "SHA-256 over UTF-8 normalized outerHTML",
+                                 "contentSha256":  "cdb09352a7a344e00f172b6470bc306a316395e984645dbf363eff3fe6e1777f",
+                                 "navigationSha256":  "e3cb2c93be1b47e4253f2321ac3e48a691e8eb4f97c219e433a8eb5a9a8739c3",
+                                 "contentBytes":  2593534,
+                                 "navigationBytes":  31204,
+                                 "anchors":  [
+                                                 {
+                                                     "id":  "topic-01",
+                                                     "found":  true,
+                                                     "top":  32,
+                                                     "scrollMarginTop":  32,
+                                                     "deviation":  0
+                                                 },
+                                                 {
+                                                     "id":  "topic-12",
+                                                     "found":  true,
+                                                     "top":  32.4375,
+                                                     "scrollMarginTop":  32,
+                                                     "deviation":  0.4375
+                                                 },
+                                                 {
+                                                     "id":  "topic-25",
+                                                     "found":  true,
+                                                     "top":  32.1875,
+                                                     "scrollMarginTop":  32,
+                                                     "deviation":  0.1875
+                                                 },
+                                                 {
+                                                     "id":  "appendix-practical",
+                                                     "found":  true,
+                                                     "top":  31.5,
+                                                     "scrollMarginTop":  32,
+                                                     "deviation":  -0.5
+                                                 }
+                                             ],
+                                 "anchorMethod":  "realGeometry uses scrollIntoView after temporarily forcing .chapter content-visibility:visible",
+                                 "directScrollIntoView":  [
+                                                              {
+                                                                  "id":  "topic-01",
+                                                                  "found":  true,
+                                                                  "top":  32,
+                                                                  "scrollMarginTop":  32,
+                                                                  "deviation":  0
+                                                              },
+                                                              {
+                                                                  "id":  "topic-12",
+                                                                  "found":  true,
+                                                                  "top":  32.4375,
+                                                                  "scrollMarginTop":  32,
+                                                                  "deviation":  0.4375
+                                                              },
+                                                              {
+                                                                  "id":  "topic-25",
+                                                                  "found":  true,
+                                                                  "top":  32.1875,
+                                                                  "scrollMarginTop":  32,
+                                                                  "deviation":  0.1875
+                                                              },
+                                                              {
+                                                                  "id":  "appendix-practical",
+                                                                  "found":  true,
+                                                                  "top":  31.5,
+                                                                  "scrollMarginTop":  32,
+                                                                  "deviation":  -0.5
+                                                              }
+                                                          ]
+                             },
+    "boundary":  {
+                     "beforeReload":  {
+                                          "protocol":  "file:",
+                                          "startTheme":  "dark",
+                                          "supportsViewTransition":  true,
+                                          "reducedMotionMatches":  true,
+                                          "normalToggle":  {
+                                                               "before":  "dark",
+                                                               "after":  "light",
+                                                               "viewTransitionCalls":  0,
+                                                               "themeTransitionClassPresent":  false,
+                                                               "transitionSelectorElements":  0
+                                                           },
+                                          "skipTransition":  {
+                                                                 "startTheme":  "light",
+                                                                 "endTheme":  "light",
+                                                                 "clicks":  2,
+                                                                 "noTransitionClassPresent":  false,
+                                                                 "printApiPresent":  true,
+                                                                 "printButtons":  26,
+                                                                 "renderComplete":  true,
+                                                                 "beforePrintError":  null,
+                                                                 "afterPrintError":  null
+                                                             },
+                                          "viewTransitionFallback":  {
+                                                                         "apiVisibleBeforeToggle":  true,
+                                                                         "apiPresentForToggle":  false,
+                                                                         "before":  "light",
+                                                                         "after":  "dark",
+                                                                         "viewTransitionCalls":  0,
+                                                                         "error":  null
+                                                                     },
+                                          "reducedMotionCss":  {
+                                                                   "mediaMatches":  true,
+                                                                   "ruleText":  null,
+                                                                   "scanError":  "Failed to read the \u0027cssRules\u0027 property from \u0027CSSStyleSheet\u0027: Cannot access rules",
+                                                                   "sheetsRead":  0
+                                                               },
+                                          "persistedTheme":  "light",
+                                          "storedTheme":  "light"
+                                      },
+                     "afterReload":  {
+                                         "protocol":  "file:",
+                                         "dataTheme":  "light",
+                                         "storedTheme":  "light",
+                                         "ariaPressed":  "true",
+                                         "buttonLabel":  "Dark",
+                                         "bootComplete":  true,
+                                         "noTransitionClassRemoved":  true,
+                                         "chapters":  26,
+                                         "katexErrors":  0
+                                     },
+                     "pageUrl":  "file:///C:/Users/ruiha/AppData/Local/Temp/pr-perf-theme-after-snapshot/index.html"
+                 },
+    "runs":  [
+                 {
+                     "run":  1,
+                     "boot":  {
+                                  "fcpMs":  568,
+                                  "cls":  0,
+                                  "navigation":  {
+                                                     "responseEndMs":  9,
+                                                     "domInteractiveMs":  167.79999999981374,
+                                                     "domContentLoadedMs":  308.3999999994412,
+                                                     "loadMs":  530
+                                                 },
+                                  "longtasks":  [
+                                                    {
+                                                        "name":  "self",
+                                                        "startTime":  162.59999999962747,
+                                                        "duration":  54
+                                                    },
+                                                    {
+                                                        "name":  "self",
+                                                        "startTime":  228.5,
+                                                        "duration":  137
+                                                    },
+                                                    {
+                                                        "name":  "self",
+                                                        "startTime":  379,
+                                                        "duration":  150
+                                                    },
+                                                    {
+                                                        "name":  "self",
+                                                        "startTime":  578.3999999994412,
+                                                        "duration":  109
+                                                    },
+                                                    {
+                                                        "name":  "self",
+                                                        "startTime":  1106,
+                                                        "duration":  50
+                                                    },
+                                                    {
+                                                        "name":  "self",
+                                                        "startTime":  1263.2000000001863,
+                                                        "duration":  54
+                                                    },
+                                                    {
+                                                        "name":  "self",
+                                                        "startTime":  4611.0999999996275,
+                                                        "duration":  55
+                                                    },
+                                                    {
+                                                        "name":  "self",
+                                                        "startTime":  7376.5999999996275,
+                                                        "duration":  61
+                                                    },
+                                                    {
+                                                        "name":  "self",
+                                                        "startTime":  12859.799999999814,
+                                                        "duration":  172
+                                                    },
+                                                    {
+                                                        "name":  "self",
+                                                        "startTime":  13033.299999999814,
+                                                        "duration":  162
+                                                    }
+                                                ],
+                                  "longtaskCount":  10,
+                                  "longtaskTotalMs":  1004,
+                                  "longtaskMaxMs":  172,
+                                  "metrics":  {
+                                                  "Timestamp":  5410.698721,
+                                                  "AudioHandlers":  0,
+                                                  "AudioWorkletProcessors":  0,
+                                                  "Documents":  2,
+                                                  "Frames":  2,
+                                                  "JSEventListeners":  12,
+                                                  "LayoutObjects":  90668,
+                                                  "MediaKeySessions":  0,
+                                                  "MediaKeys":  0,
+                                                  "Nodes":  93782,
+                                                  "Resources":  104,
+                                                  "ContextLifecycleStateObservers":  5,
+                                                  "V8PerContextDatas":  1,
+                                                  "WorkerGlobalScopes":  0,
+                                                  "UACSSResources":  0,
+                                                  "RTCPeerConnections":  0,
+                                                  "ResourceFetchers":  2,
+                                                  "AdSubframes":  0,
+                                                  "DetachedScriptStates":  1,
+                                                  "ArrayBufferContents":  0,
+                                                  "LayoutCount":  94,
+                                                  "RecalcStyleCount":  98,
+                                                  "LayoutDuration":  3.727865,
+                                                  "RecalcStyleDuration":  1.50734,
+                                                  "DevToolsCommandDuration":  0.002359,
+                                                  "ScriptDuration":  2.169202,
+                                                  "V8CompileDuration":  0.003258,
+                                                  "TaskDuration":  13.347843,
+                                                  "TaskOtherDuration":  5.937819,
+                                                  "ThreadTime":  3.186296,
+                                                  "ProcessTime":  16.611984,
+                                                  "JSHeapUsedSize":  10546964,
+                                                  "JSHeapTotalSize":  15728640,
+                                                  "FirstMeaningfulPaint":  0,
+                                                  "DomContentLoaded":  5397.622122,
+                                                  "NavigationStart":  5397.313744
+                                              }
+                              },
+                     "counts":  {
+                                    "chapters":  26,
+                                    "subtopics":  80,
+                                    "navGroups":  2,
+                                    "katex":  1721,
+                                    "katexErrors":  0,
+                                    "rawDollarNodes":  0,
+                                    "printButtons":  26,
+                                    "domElements":  66931,
+                                    "horizontalOverflow":  false
+                                },
+                     "console":  [
+
+                                 ],
+                     "scroll":  {
+                                    "steps":  60,
+                                    "stepPixels":  600,
+                                    "requestedDelayMs":  16,
+                                    "before":  {
+                                                   "Timestamp":  5410.715315,
+                                                   "AudioHandlers":  0,
+                                                   "AudioWorkletProcessors":  0,
+                                                   "Documents":  2,
+                                                   "Frames":  2,
+                                                   "JSEventListeners":  12,
+                                                   "LayoutObjects":  90668,
+                                                   "MediaKeySessions":  0,
+                                                   "MediaKeys":  0,
+                                                   "Nodes":  93782,
+                                                   "Resources":  104,
+                                                   "ContextLifecycleStateObservers":  5,
+                                                   "V8PerContextDatas":  1,
+                                                   "WorkerGlobalScopes":  0,
+                                                   "UACSSResources":  0,
+                                                   "RTCPeerConnections":  0,
+                                                   "ResourceFetchers":  2,
+                                                   "AdSubframes":  0,
+                                                   "DetachedScriptStates":  1,
+                                                   "ArrayBufferContents":  0,
+                                                   "LayoutCount":  94,
+                                                   "RecalcStyleCount":  98,
+                                                   "LayoutDuration":  3.727865,
+                                                   "RecalcStyleDuration":  1.50734,
+                                                   "DevToolsCommandDuration":  0.004059,
+                                                   "ScriptDuration":  2.169413,
+                                                   "V8CompileDuration":  0.003258,
+                                                   "TaskDuration":  13.351007,
+                                                   "TaskOtherDuration":  5.939072,
+                                                   "ThreadTime":  3.187224,
+                                                   "ProcessTime":  16.629652,
+                                                   "JSHeapUsedSize":  10548188,
+                                                   "JSHeapTotalSize":  15728640,
+                                                   "FirstMeaningfulPaint":  0,
+                                                   "DomContentLoaded":  5397.622122,
+                                                   "NavigationStart":  5397.313744
+                                               },
+                                    "after":  {
+                                                  "Timestamp":  5416.150835,
+                                                  "AudioHandlers":  0,
+                                                  "AudioWorkletProcessors":  0,
+                                                  "Documents":  2,
+                                                  "Frames":  2,
+                                                  "JSEventListeners":  12,
+                                                  "LayoutObjects":  90668,
+                                                  "MediaKeySessions":  0,
+                                                  "MediaKeys":  0,
+                                                  "Nodes":  93782,
+                                                  "Resources":  104,
+                                                  "ContextLifecycleStateObservers":  5,
+                                                  "V8PerContextDatas":  1,
+                                                  "WorkerGlobalScopes":  0,
+                                                  "UACSSResources":  0,
+                                                  "RTCPeerConnections":  0,
+                                                  "ResourceFetchers":  2,
+                                                  "AdSubframes":  0,
+                                                  "DetachedScriptStates":  1,
+                                                  "ArrayBufferContents":  0,
+                                                  "LayoutCount":  98,
+                                                  "RecalcStyleCount":  157,
+                                                  "LayoutDuration":  3.862,
+                                                  "RecalcStyleDuration":  1.563282,
+                                                  "DevToolsCommandDuration":  0.006694,
+                                                  "ScriptDuration":  2.215064,
+                                                  "V8CompileDuration":  0.003258,
+                                                  "TaskDuration":  18.580026,
+                                                  "TaskOtherDuration":  10.929728,
+                                                  "ThreadTime":  4.442278,
+                                                  "ProcessTime":  23.227686,
+                                                  "JSHeapUsedSize":  10631972,
+                                                  "JSHeapTotalSize":  15728640,
+                                                  "FirstMeaningfulPaint":  0,
+                                                  "DomContentLoaded":  5397.622122,
+                                                  "NavigationStart":  5397.313744
+                                              },
+                                    "delta":  {
+                                                  "Timestamp":  5.4355199999999968,
+                                                  "AudioHandlers":  0,
+                                                  "AudioWorkletProcessors":  0,
+                                                  "Documents":  0,
+                                                  "Frames":  0,
+                                                  "JSEventListeners":  0,
+                                                  "LayoutObjects":  0,
+                                                  "MediaKeySessions":  0,
+                                                  "MediaKeys":  0,
+                                                  "Nodes":  0,
+                                                  "Resources":  0,
+                                                  "ContextLifecycleStateObservers":  0,
+                                                  "V8PerContextDatas":  0,
+                                                  "WorkerGlobalScopes":  0,
+                                                  "UACSSResources":  0,
+                                                  "RTCPeerConnections":  0,
+                                                  "ResourceFetchers":  0,
+                                                  "AdSubframes":  0,
+                                                  "DetachedScriptStates":  0,
+                                                  "ArrayBufferContents":  0,
+                                                  "LayoutCount":  4,
+                                                  "RecalcStyleCount":  59,
+                                                  "LayoutDuration":  0.13413500000000012,
+                                                  "RecalcStyleDuration":  0.055942000000000158,
+                                                  "DevToolsCommandDuration":  0.002635,
+                                                  "ScriptDuration":  0.045650999999999886,
+                                                  "V8CompileDuration":  0,
+                                                  "TaskDuration":  5.229019000000001,
+                                                  "TaskOtherDuration":  4.990656,
+                                                  "ThreadTime":  1.255054,
+                                                  "ProcessTime":  6.5980339999999984,
+                                                  "JSHeapUsedSize":  83784,
+                                                  "JSHeapTotalSize":  0,
+                                                  "FirstMeaningfulPaint":  0,
+                                                  "DomContentLoaded":  0,
+                                                  "NavigationStart":  0
+                                              },
+                                    "position":  {
+                                                     "scrollY":  36000,
+                                                     "scrollHeight":  205667
+                                                 }
+                                },
+                     "interaction":  {
+                                         "themeToggle":  {
+                                                             "state":  {
+                                                                           "before":  "dark",
+                                                                           "after":  "light"
+                                                                       },
+                                                             "frames":  {
+                                                                            "count":  2,
+                                                                            "measuredMs":  2436.3000000005595,
+                                                                            "firstFrameDelayMs":  0,
+                                                                            "meanGapMs":  2436.3000000005595,
+                                                                            "p50GapMs":  2437.4000000000015,
+                                                                            "p95GapMs":  2437.4000000000015,
+                                                                            "maxGapMs":  2437.4000000000015,
+                                                                            "over16Ms":  1,
+                                                                            "over33Ms":  1,
+                                                                            "over50Ms":  1,
+                                                                            "over100Ms":  1,
+                                                                            "classActiveFrames":  0
+                                                                        },
+                                                             "longTasksDuringTheme":  {
+                                                                                          "count":  1,
+                                                                                          "totalMs":  4616,
+                                                                                          "maxMs":  4616
+                                                                                      },
+                                                             "legacyThemeTransitionScope":  {
+                                                                                                "atClick":  {
+                                                                                                                "sampledAtMs":  0,
+                                                                                                                "transitionElements":  0,
+                                                                                                                "transitionClassActive":  false,
+                                                                                                                "domElements":  66931
+                                                                                                            },
+                                                                                                "firstFrame":  {
+                                                                                                                   "sampledAtMs":  -1.099999999441934,
+                                                                                                                   "transitionElements":  0,
+                                                                                                                   "transitionClassActive":  false
+                                                                                                               },
+                                                                                                "afterSettle":  {
+                                                                                                                    "sampledAtMs":  4980.600000000559,
+                                                                                                                    "transitionElements":  0,
+                                                                                                                    "transitionClassActive":  false
+                                                                                                                }
+                                                                                            },
+                                                             "viewTransitionApiAvailable":  true,
+                                                             "viewTransitionAnimations":  0,
+                                                             "viewTransitionFramesWithAnimations":  0,
+                                                             "viewTransitionFirstSeenMs":  null,
+                                                             "viewTransitionAnimationNames":  [
+
+                                                                                              ],
+                                                             "viewTransitionAfterSettle":  0,
+                                                             "before":  {
+                                                                            "Timestamp":  5416.154086,
+                                                                            "AudioHandlers":  0,
+                                                                            "AudioWorkletProcessors":  0,
+                                                                            "Documents":  2,
+                                                                            "Frames":  2,
+                                                                            "JSEventListeners":  12,
+                                                                            "LayoutObjects":  90668,
+                                                                            "MediaKeySessions":  0,
+                                                                            "MediaKeys":  0,
+                                                                            "Nodes":  93782,
+                                                                            "Resources":  104,
+                                                                            "ContextLifecycleStateObservers":  5,
+                                                                            "V8PerContextDatas":  1,
+                                                                            "WorkerGlobalScopes":  0,
+                                                                            "UACSSResources":  0,
+                                                                            "RTCPeerConnections":  0,
+                                                                            "ResourceFetchers":  2,
+                                                                            "AdSubframes":  0,
+                                                                            "DetachedScriptStates":  1,
+                                                                            "ArrayBufferContents":  0,
+                                                                            "LayoutCount":  98,
+                                                                            "RecalcStyleCount":  157,
+                                                                            "LayoutDuration":  3.862,
+                                                                            "RecalcStyleDuration":  1.563282,
+                                                                            "DevToolsCommandDuration":  0.00715,
+                                                                            "ScriptDuration":  2.215064,
+                                                                            "V8CompileDuration":  0.003258,
+                                                                            "TaskDuration":  18.580665,
+                                                                            "TaskOtherDuration":  10.929911,
+                                                                            "ThreadTime":  4.442472,
+                                                                            "ProcessTime":  23.231305,
+                                                                            "JSHeapUsedSize":  10631972,
+                                                                            "JSHeapTotalSize":  15728640,
+                                                                            "FirstMeaningfulPaint":  0,
+                                                                            "DomContentLoaded":  5397.622122,
+                                                                            "NavigationStart":  5397.313744
+                                                                        },
+                                                             "after":  {
+                                                                           "Timestamp":  5421.201831,
+                                                                           "AudioHandlers":  0,
+                                                                           "AudioWorkletProcessors":  0,
+                                                                           "Documents":  2,
+                                                                           "Frames":  2,
+                                                                           "JSEventListeners":  12,
+                                                                           "LayoutObjects":  90569,
+                                                                           "MediaKeySessions":  0,
+                                                                           "MediaKeys":  0,
+                                                                           "Nodes":  93092,
+                                                                           "Resources":  104,
+                                                                           "ContextLifecycleStateObservers":  5,
+                                                                           "V8PerContextDatas":  1,
+                                                                           "WorkerGlobalScopes":  0,
+                                                                           "UACSSResources":  0,
+                                                                           "RTCPeerConnections":  0,
+                                                                           "ResourceFetchers":  2,
+                                                                           "AdSubframes":  0,
+                                                                           "DetachedScriptStates":  1,
+                                                                           "ArrayBufferContents":  0,
+                                                                           "LayoutCount":  99,
+                                                                           "RecalcStyleCount":  160,
+                                                                           "LayoutDuration":  3.92257,
+                                                                           "RecalcStyleDuration":  3.556085,
+                                                                           "DevToolsCommandDuration":  0.059664,
+                                                                           "ScriptDuration":  2.308831,
+                                                                           "V8CompileDuration":  0.003258,
+                                                                           "TaskDuration":  23.461127,
+                                                                           "TaskOtherDuration":  13.610719,
+                                                                           "ThreadTime":  5.587926,
+                                                                           "ProcessTime":  29.497244,
+                                                                           "JSHeapUsedSize":  7339332,
+                                                                           "JSHeapTotalSize":  9175040,
+                                                                           "FirstMeaningfulPaint":  0,
+                                                                           "DomContentLoaded":  5397.622122,
+                                                                           "NavigationStart":  5397.313744
+                                                                       },
+                                                             "delta":  {
+                                                                           "Timestamp":  5.0477450000007593,
+                                                                           "AudioHandlers":  0,
+                                                                           "AudioWorkletProcessors":  0,
+                                                                           "Documents":  0,
+                                                                           "Frames":  0,
+                                                                           "JSEventListeners":  0,
+                                                                           "LayoutObjects":  -99,
+                                                                           "MediaKeySessions":  0,
+                                                                           "MediaKeys":  0,
+                                                                           "Nodes":  -690,
+                                                                           "Resources":  0,
+                                                                           "ContextLifecycleStateObservers":  0,
+                                                                           "V8PerContextDatas":  0,
+                                                                           "WorkerGlobalScopes":  0,
+                                                                           "UACSSResources":  0,
+                                                                           "RTCPeerConnections":  0,
+                                                                           "ResourceFetchers":  0,
+                                                                           "AdSubframes":  0,
+                                                                           "DetachedScriptStates":  0,
+                                                                           "ArrayBufferContents":  0,
+                                                                           "LayoutCount":  1,
+                                                                           "RecalcStyleCount":  3,
+                                                                           "LayoutDuration":  0.060569999999999791,
+                                                                           "RecalcStyleDuration":  1.9928029999999999,
+                                                                           "DevToolsCommandDuration":  0.052514000000000005,
+                                                                           "ScriptDuration":  0.093767000000000156,
+                                                                           "V8CompileDuration":  0,
+                                                                           "TaskDuration":  4.8804620000000014,
+                                                                           "TaskOtherDuration":  2.680807999999999,
+                                                                           "ThreadTime":  1.145454,
+                                                                           "ProcessTime":  6.2659389999999995,
+                                                                           "JSHeapUsedSize":  -3292640,
+                                                                           "JSHeapTotalSize":  -6553600,
+                                                                           "FirstMeaningfulPaint":  0,
+                                                                           "DomContentLoaded":  0,
+                                                                           "NavigationStart":  0
+                                                                       }
+                                                         },
+                                         "anchorJump":  {
+                                                            "target":  "topic-12",
+                                                            "click":  {
+                                                                          "hashAfterClick":  "#topic-12"
+                                                                      },
+                                                            "position":  {
+                                                                             "hash":  "#topic-12",
+                                                                             "top":  32.4375,
+                                                                             "scrollMarginTop":  32,
+                                                                             "deviation":  0.4375
+                                                                         },
+                                                            "before":  {
+                                                                           "Timestamp":  5426.73338,
+                                                                           "AudioHandlers":  0,
+                                                                           "AudioWorkletProcessors":  0,
+                                                                           "Documents":  2,
+                                                                           "Frames":  2,
+                                                                           "JSEventListeners":  12,
+                                                                           "LayoutObjects":  90570,
+                                                                           "MediaKeySessions":  0,
+                                                                           "MediaKeys":  0,
+                                                                           "Nodes":  93093,
+                                                                           "Resources":  104,
+                                                                           "ContextLifecycleStateObservers":  5,
+                                                                           "V8PerContextDatas":  1,
+                                                                           "WorkerGlobalScopes":  0,
+                                                                           "UACSSResources":  0,
+                                                                           "RTCPeerConnections":  0,
+                                                                           "ResourceFetchers":  2,
+                                                                           "AdSubframes":  0,
+                                                                           "DetachedScriptStates":  1,
+                                                                           "ArrayBufferContents":  0,
+                                                                           "LayoutCount":  100,
+                                                                           "RecalcStyleCount":  162,
+                                                                           "LayoutDuration":  3.979949,
+                                                                           "RecalcStyleDuration":  5.544195,
+                                                                           "DevToolsCommandDuration":  0.063567,
+                                                                           "ScriptDuration":  2.311892,
+                                                                           "V8CompileDuration":  0.003258,
+                                                                           "TaskDuration":  27.801775,
+                                                                           "TaskOtherDuration":  15.898914,
+                                                                           "ThreadTime":  6.606522,
+                                                                           "ProcessTime":  35.781197,
+                                                                           "JSHeapUsedSize":  7348620,
+                                                                           "JSHeapTotalSize":  9175040,
+                                                                           "FirstMeaningfulPaint":  5398.209982,
+                                                                           "DomContentLoaded":  5397.622122,
+                                                                           "NavigationStart":  5397.313744
+                                                                       },
+                                                            "after":  {
+                                                                          "Timestamp":  5427.210499,
+                                                                          "AudioHandlers":  0,
+                                                                          "AudioWorkletProcessors":  0,
+                                                                          "Documents":  2,
+                                                                          "Frames":  2,
+                                                                          "JSEventListeners":  12,
+                                                                          "LayoutObjects":  90570,
+                                                                          "MediaKeySessions":  0,
+                                                                          "MediaKeys":  0,
+                                                                          "Nodes":  93093,
+                                                                          "Resources":  104,
+                                                                          "ContextLifecycleStateObservers":  5,
+                                                                          "V8PerContextDatas":  1,
+                                                                          "WorkerGlobalScopes":  0,
+                                                                          "UACSSResources":  0,
+                                                                          "RTCPeerConnections":  0,
+                                                                          "ResourceFetchers":  2,
+                                                                          "AdSubframes":  0,
+                                                                          "DetachedScriptStates":  1,
+                                                                          "ArrayBufferContents":  0,
+                                                                          "LayoutCount":  101,
+                                                                          "RecalcStyleCount":  165,
+                                                                          "LayoutDuration":  4.004847,
+                                                                          "RecalcStyleDuration":  5.549306,
+                                                                          "DevToolsCommandDuration":  0.066987,
+                                                                          "ScriptDuration":  2.324652,
+                                                                          "V8CompileDuration":  0.003258,
+                                                                          "TaskDuration":  28.100099,
+                                                                          "TaskOtherDuration":  16.151049,
+                                                                          "ThreadTime":  6.676113,
+                                                                          "ProcessTime":  36.321435,
+                                                                          "JSHeapUsedSize":  7359508,
+                                                                          "JSHeapTotalSize":  9175040,
+                                                                          "FirstMeaningfulPaint":  5398.209982,
+                                                                          "DomContentLoaded":  5397.622122,
+                                                                          "NavigationStart":  5397.313744
+                                                                      },
+                                                            "delta":  {
+                                                                          "Timestamp":  0.47711900000012974,
+                                                                          "AudioHandlers":  0,
+                                                                          "AudioWorkletProcessors":  0,
+                                                                          "Documents":  0,
+                                                                          "Frames":  0,
+                                                                          "JSEventListeners":  0,
+                                                                          "LayoutObjects":  0,
+                                                                          "MediaKeySessions":  0,
+                                                                          "MediaKeys":  0,
+                                                                          "Nodes":  0,
+                                                                          "Resources":  0,
+                                                                          "ContextLifecycleStateObservers":  0,
+                                                                          "V8PerContextDatas":  0,
+                                                                          "WorkerGlobalScopes":  0,
+                                                                          "UACSSResources":  0,
+                                                                          "RTCPeerConnections":  0,
+                                                                          "ResourceFetchers":  0,
+                                                                          "AdSubframes":  0,
+                                                                          "DetachedScriptStates":  0,
+                                                                          "ArrayBufferContents":  0,
+                                                                          "LayoutCount":  1,
+                                                                          "RecalcStyleCount":  3,
+                                                                          "LayoutDuration":  0.024897999999999865,
+                                                                          "RecalcStyleDuration":  0.0051109999999994216,
+                                                                          "DevToolsCommandDuration":  0.0034200000000000064,
+                                                                          "ScriptDuration":  0.012760000000000105,
+                                                                          "V8CompileDuration":  0,
+                                                                          "TaskDuration":  0.29832400000000092,
+                                                                          "TaskOtherDuration":  0.25213500000000089,
+                                                                          "ThreadTime":  0.069590999999999958,
+                                                                          "ProcessTime":  0.54023800000000222,
+                                                                          "JSHeapUsedSize":  10888,
+                                                                          "JSHeapTotalSize":  0,
+                                                                          "FirstMeaningfulPaint":  0,
+                                                                          "DomContentLoaded":  0,
+                                                                          "NavigationStart":  0
+                                                                      }
+                                                        }
+                                     },
+                     "structureFingerprint":  {
+                                                  "normalization":  "outerHTML.replace(/\u003e\\s+\u003c/g, \u0027\u003e\u003c\u0027)",
+                                                  "algorithm":  "SHA-256 over UTF-8 normalized outerHTML",
+                                                  "contentSha256":  "cdb09352a7a344e00f172b6470bc306a316395e984645dbf363eff3fe6e1777f",
+                                                  "navigationSha256":  "e3cb2c93be1b47e4253f2321ac3e48a691e8eb4f97c219e433a8eb5a9a8739c3",
+                                                  "contentBytes":  2593534,
+                                                  "navigationBytes":  31204,
+                                                  "anchors":  [
+                                                                  {
+                                                                      "id":  "topic-01",
+                                                                      "found":  true,
+                                                                      "top":  32,
+                                                                      "scrollMarginTop":  32,
+                                                                      "deviation":  0
+                                                                  },
+                                                                  {
+                                                                      "id":  "topic-12",
+                                                                      "found":  true,
+                                                                      "top":  32.4375,
+                                                                      "scrollMarginTop":  32,
+                                                                      "deviation":  0.4375
+                                                                  },
+                                                                  {
+                                                                      "id":  "topic-25",
+                                                                      "found":  true,
+                                                                      "top":  32.1875,
+                                                                      "scrollMarginTop":  32,
+                                                                      "deviation":  0.1875
+                                                                  },
+                                                                  {
+                                                                      "id":  "appendix-practical",
+                                                                      "found":  true,
+                                                                      "top":  31.5,
+                                                                      "scrollMarginTop":  32,
+                                                                      "deviation":  -0.5
+                                                                  }
+                                                              ],
+                                                  "anchorMethod":  "realGeometry uses scrollIntoView after temporarily forcing .chapter content-visibility:visible",
+                                                  "directScrollIntoView":  [
+                                                                               {
+                                                                                   "id":  "topic-01",
+                                                                                   "found":  true,
+                                                                                   "top":  32,
+                                                                                   "scrollMarginTop":  32,
+                                                                                   "deviation":  0
+                                                                               },
+                                                                               {
+                                                                                   "id":  "topic-12",
+                                                                                   "found":  true,
+                                                                                   "top":  32.4375,
+                                                                                   "scrollMarginTop":  32,
+                                                                                   "deviation":  0.4375
+                                                                               },
+                                                                               {
+                                                                                   "id":  "topic-25",
+                                                                                   "found":  true,
+                                                                                   "top":  32.1875,
+                                                                                   "scrollMarginTop":  32,
+                                                                                   "deviation":  0.1875
+                                                                               },
+                                                                               {
+                                                                                   "id":  "appendix-practical",
+                                                                                   "found":  true,
+                                                                                   "top":  31.5,
+                                                                                   "scrollMarginTop":  32,
+                                                                                   "deviation":  -0.5
+                                                                               }
+                                                                           ]
+                                              },
+                     "boundary":  {
+                                      "beforeReload":  {
+                                                           "protocol":  "file:",
+                                                           "startTheme":  "dark",
+                                                           "supportsViewTransition":  true,
+                                                           "reducedMotionMatches":  true,
+                                                           "normalToggle":  {
+                                                                                "before":  "dark",
+                                                                                "after":  "light",
+                                                                                "viewTransitionCalls":  0,
+                                                                                "themeTransitionClassPresent":  false,
+                                                                                "transitionSelectorElements":  0
+                                                                            },
+                                                           "skipTransition":  {
+                                                                                  "startTheme":  "light",
+                                                                                  "endTheme":  "light",
+                                                                                  "clicks":  2,
+                                                                                  "noTransitionClassPresent":  false,
+                                                                                  "printApiPresent":  true,
+                                                                                  "printButtons":  26,
+                                                                                  "renderComplete":  true,
+                                                                                  "beforePrintError":  null,
+                                                                                  "afterPrintError":  null
+                                                                              },
+                                                           "viewTransitionFallback":  {
+                                                                                          "apiVisibleBeforeToggle":  true,
+                                                                                          "apiPresentForToggle":  false,
+                                                                                          "before":  "light",
+                                                                                          "after":  "dark",
+                                                                                          "viewTransitionCalls":  0,
+                                                                                          "error":  null
+                                                                                      },
+                                                           "reducedMotionCss":  {
+                                                                                    "mediaMatches":  true,
+                                                                                    "ruleText":  null,
+                                                                                    "scanError":  "Failed to read the \u0027cssRules\u0027 property from \u0027CSSStyleSheet\u0027: Cannot access rules",
+                                                                                    "sheetsRead":  0
+                                                                                },
+                                                           "persistedTheme":  "light",
+                                                           "storedTheme":  "light"
+                                                       },
+                                      "afterReload":  {
+                                                          "protocol":  "file:",
+                                                          "dataTheme":  "light",
+                                                          "storedTheme":  "light",
+                                                          "ariaPressed":  "true",
+                                                          "buttonLabel":  "Dark",
+                                                          "bootComplete":  true,
+                                                          "noTransitionClassRemoved":  true,
+                                                          "chapters":  26,
+                                                          "katexErrors":  0
+                                                      },
+                                      "pageUrl":  "file:///C:/Users/ruiha/AppData/Local/Temp/pr-perf-theme-after-snapshot/index.html"
+                                  }
+                 }
+             ]
+}

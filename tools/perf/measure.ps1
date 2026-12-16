@@ -9,7 +9,11 @@ param(
   [int]$Height = 900,
   [int]$ScrollSteps = 60,
   [int]$Repeat = 3,
-  [string]$EdgePath = ""
+  [string]$EdgePath = "",
+  [switch]$BoundaryChecks,
+  [switch]$EmulateReducedMotion,
+  [switch]$DisableViewTransition,
+  [string[]]$TrackedSources = @()
 )
 
 $ErrorActionPreference = "Stop"
@@ -317,6 +321,333 @@ $settleScript = @'
 }());
 '@
 
+$themeFrameScript = @'
+(async function () {
+  "use strict";
+  var button = document.getElementById("theme-toggle");
+  if (!button) return { error: "theme-toggle button missing" };
+  var root = document.documentElement;
+  var before = root.getAttribute("data-theme");
+  var stamps = [];
+  var activeFrames = 0;
+  var windowMs = 600;
+  var maxFrames = 400;
+  var scopeAtClick = null;
+  var scopeFirstFrame = null;
+  // Track View Transition animations through the same window. A cross-fade is
+  // implemented as ::view-transition-* pseudo-element animations.
+  var viewTransitionApiAvailable = typeof document.startViewTransition === "function";
+  var viewTransitionNames = [];
+  function countViewTransitionAnimations() {
+    var count = 0;
+    try {
+      var list = document.getAnimations();
+      for (var i = 0; i < list.length; i += 1) {
+        var name = list[i].animationName || "";
+        var pseudo = (list[i].effect && list[i].effect.pseudoElement) || "";
+        if (name.indexOf("view-transition") === 0 || pseudo.indexOf("::view-transition") === 0) {
+          count += 1;
+          var label = name || pseudo;
+          if (label && viewTransitionNames.indexOf(label) < 0) viewTransitionNames.push(label);
+        }
+      }
+    } catch (error) {}
+    return count;
+  }
+  var viewTransitionMax = 0;
+  var viewTransitionFrames = 0;
+  var viewTransitionFirstSeenMs = null;
+  // Count every running animation/transition in the document, not only View
+  // Transition pseudo-elements, so a CSS cross-fade build is measurable too.
+  var themeAnimationMax = 0;
+  var themeAnimationFrames = 0;
+  var themeAnimationFirstSeenMs = null;
+  var themeAnimationLabels = [];
+  function sampleThemeAnimations(now) {
+    var count = 0;
+    try {
+      var list = document.getAnimations();
+      for (var i = 0; i < list.length; i += 1) {
+        count += 1;
+        var label = "";
+        if (list[i].transitionProperty) label = "transition:" + list[i].transitionProperty;
+        else if (list[i].animationName) label = "animation:" + list[i].animationName;
+        else if (list[i].effect && list[i].effect.pseudoElement) label = list[i].effect.pseudoElement;
+        if (label && themeAnimationLabels.indexOf(label) < 0) themeAnimationLabels.push(label);
+      }
+    } catch (error) {}
+    if (count > themeAnimationMax) themeAnimationMax = count;
+    if (count > 0) {
+      themeAnimationFrames += 1;
+      if (themeAnimationFirstSeenMs === null) themeAnimationFirstSeenMs = now - clickAt;
+    }
+    return count;
+  }
+  var start = performance.now();
+  button.click();
+  var clickAt = performance.now();
+  // The handler runs synchronously, so this sample sees the transition class
+  // exactly as the click left it (before any timer or frame has removed it).
+  // This is a LEGACY scope probe: the .theme-transition class no longer exists
+  // after the round-3 fix, so it is only meaningful on pre-fix trees.
+  scopeAtClick = {
+    sampledAtMs: performance.now() - clickAt,
+    transitionElements: document.querySelectorAll("html.theme-transition, html.theme-transition *").length,
+    transitionClassActive: root.classList.contains("theme-transition"),
+    domElements: document.getElementsByTagName("*").length
+  };
+  await new Promise(function (resolve) {
+    function tick(now) {
+      if (!stamps.length) {
+        scopeFirstFrame = {
+          sampledAtMs: now - clickAt,
+          transitionElements: document.querySelectorAll("html.theme-transition, html.theme-transition *").length,
+          transitionClassActive: root.classList.contains("theme-transition")
+        };
+      }
+      var viewTransitionCount = countViewTransitionAnimations();
+      if (viewTransitionCount > viewTransitionMax) viewTransitionMax = viewTransitionCount;
+      if (viewTransitionCount > 0) {
+        viewTransitionFrames += 1;
+        if (viewTransitionFirstSeenMs === null) viewTransitionFirstSeenMs = now - clickAt;
+      }
+      sampleThemeAnimations(now);
+      stamps.push(now);
+      if (root.classList.contains("theme-transition")) activeFrames += 1;
+      if (now - start < windowMs && stamps.length < maxFrames) requestAnimationFrame(tick);
+      else resolve();
+    }
+    requestAnimationFrame(tick);
+  });
+  // Let the PerformanceObserver deliver buffered long-task entries and let any
+  // queued transition timer fire before the post-window samples are taken.
+  await new Promise(function (resolve) { setTimeout(resolve, 250); });
+  var scopeAfterSettle = {
+    sampledAtMs: performance.now() - clickAt,
+    transitionElements: document.querySelectorAll("html.theme-transition, html.theme-transition *").length,
+    transitionClassActive: root.classList.contains("theme-transition")
+  };
+  var viewTransitionAfterSettle = countViewTransitionAnimations();
+  var themeAnimationsAfterSettle = sampleThemeAnimations(performance.now());
+  var gaps = [];
+  for (var i = 1; i < stamps.length; i += 1) gaps.push(stamps[i] - stamps[i - 1]);
+  var sorted = gaps.slice().sort(function (a, b) { return a - b; });
+  function pick(p) {
+    if (!sorted.length) return null;
+    var index = Math.min(sorted.length - 1, Math.max(0, Math.floor((sorted.length - 1) * p)));
+    return sorted[index];
+  }
+  function countOver(limit) {
+    var total = 0;
+    for (var j = 0; j < gaps.length; j += 1) if (gaps[j] > limit) total += 1;
+    return total;
+  }
+  var instrumentation = window.__PR_PERF__ || { longtasks: [] };
+  var themeLongtasks = [];
+  for (var k = 0; k < instrumentation.longtasks.length; k += 1) {
+    if (instrumentation.longtasks[k].startTime >= clickAt) themeLongtasks.push(instrumentation.longtasks[k]);
+  }
+  var measuredMs = stamps.length ? stamps[stamps.length - 1] - clickAt : 0;
+  return {
+    before: before,
+    after: root.getAttribute("data-theme"),
+    windowMs: windowMs,
+    frames: {
+      count: stamps.length,
+      measuredMs: measuredMs,
+      firstFrameDelayMs: stamps.length ? Math.max(0, stamps[0] - clickAt) : null,
+      meanGapMs: gaps.length ? measuredMs / gaps.length : null,
+      p50GapMs: pick(0.5),
+      p95GapMs: pick(0.95),
+      maxGapMs: sorted.length ? sorted[sorted.length - 1] : null,
+      over16Ms: countOver(16.7),
+      over33Ms: countOver(33),
+      over50Ms: countOver(50),
+      over100Ms: countOver(100),
+      classActiveFrames: activeFrames
+    },
+    longTasksDuringTheme: {
+      count: themeLongtasks.length,
+      totalMs: themeLongtasks.reduce(function (sum, item) { return sum + item.duration; }, 0),
+      maxMs: themeLongtasks.reduce(function (max, item) { return Math.max(max, item.duration); }, 0)
+    },
+    legacyThemeTransitionScope: { atClick: scopeAtClick, firstFrame: scopeFirstFrame, afterSettle: scopeAfterSettle },
+    viewTransitionApiAvailable: viewTransitionApiAvailable,
+    viewTransitionAnimations: viewTransitionMax,
+    viewTransitionFramesWithAnimations: viewTransitionFrames,
+    viewTransitionFirstSeenMs: viewTransitionFirstSeenMs,
+    viewTransitionAnimationNames: viewTransitionNames,
+    viewTransitionAfterSettle: viewTransitionAfterSettle,
+    themeAnimations: {
+      maxCount: themeAnimationMax,
+      framesWithAnimations: themeAnimationFrames,
+      firstSeenMs: themeAnimationFirstSeenMs,
+      labels: themeAnimationLabels,
+      afterSettle: themeAnimationsAfterSettle
+    }
+  };
+}());
+'@
+
+$boundaryScript = @'
+(async function () {
+  "use strict";
+  function twoFrames() {
+    return new Promise(function (resolve) {
+      requestAnimationFrame(function () { requestAnimationFrame(resolve); });
+    });
+  }
+  function delay(ms) {
+    return new Promise(function (resolve) { setTimeout(resolve, ms); });
+  }
+  var root = document.documentElement;
+  var button = document.getElementById("theme-toggle");
+  if (!button) return { error: "theme-toggle button missing" };
+  var report = {
+    protocol: location.protocol,
+    startTheme: root.getAttribute("data-theme"),
+    supportsViewTransition: typeof document.startViewTransition === "function",
+    reducedMotionMatches: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+    normalToggle: null,
+    skipTransition: null,
+    viewTransitionFallback: null,
+    reducedMotionCss: null
+  };
+  // Count View Transition calls without changing the normal path.
+  var original = document.startViewTransition;
+  var calls = 0;
+  var wrapped = null;
+  if (typeof original === "function") {
+    wrapped = function () { calls += 1; return original.apply(document, arguments); };
+    document.startViewTransition = wrapped;
+  }
+  var before = root.getAttribute("data-theme");
+  var callsBefore = calls;
+  button.click();
+  await delay(400);
+  await twoFrames();
+  report.normalToggle = {
+    before: before,
+    after: root.getAttribute("data-theme"),
+    viewTransitionCalls: calls - callsBefore,
+    themeTransitionClassPresent: root.classList.contains("theme-transition"),
+    transitionSelectorElements: document.querySelectorAll("html.theme-transition, html.theme-transition *").length
+  };
+  // Mid-flight double toggle: the second click lands inside the 150 ms cross-fade
+  // and must skip the previous transition without breaking boot/print state.
+  var skipStartTheme = root.getAttribute("data-theme");
+  button.click();
+  await delay(100);
+  button.click();
+  await delay(80);
+  await twoFrames();
+  report.skipTransition = {
+    startTheme: skipStartTheme,
+    endTheme: root.getAttribute("data-theme"),
+    clicks: 2,
+    noTransitionClassPresent: root.classList.contains("no-transition"),
+    printApiPresent: typeof window.PR_PRINT === "object",
+    printButtons: document.querySelectorAll(".chapter-print").length,
+    renderComplete: window.PR_RENDER && typeof window.PR_RENDER.isComplete === "function"
+      ? window.PR_RENDER.isComplete()
+      : null,
+    beforePrintError: null,
+    afterPrintError: null
+  };
+  try { window.dispatchEvent(new Event("beforeprint")); } catch (error) {
+    report.skipTransition.beforePrintError = String(error && error.message ? error.message : error);
+  }
+  try { window.dispatchEvent(new Event("afterprint")); } catch (error) {
+    report.skipTransition.afterPrintError = String(error && error.message ? error.message : error);
+  }
+  // The CSS rule check needs CSSOM; file:// stylesheets are treated as opaque
+  // origins, so the rule text is only readable over HTTP. Record both facts.
+  report.reducedMotionCss = {
+    mediaMatches: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+    ruleText: null,
+    scanError: null,
+    sheetsRead: 0
+  };
+  try {
+    var sheets = document.styleSheets;
+    for (var s = 0; s < sheets.length; s += 1) {
+      try {
+        var rules = sheets[s].cssRules;
+        report.reducedMotionCss.sheetsRead += 1;
+      } catch (sheetError) {
+        if (!report.reducedMotionCss.scanError) {
+          report.reducedMotionCss.scanError = String(sheetError && sheetError.message ? sheetError.message : sheetError);
+        }
+        continue;
+      }
+      for (var r = 0; r < rules.length; r += 1) {
+        if (!rules[r].media || rules[r].media.mediaText.indexOf("prefers-reduced-motion") < 0) continue;
+        var inner = rules[r].cssRules || [];
+        for (var q = 0; q < inner.length; q += 1) {
+          var text = inner[q].cssText || "";
+          if (text.indexOf("view-transition") >= 0 && text.indexOf("animation") >= 0 && text.indexOf("none") >= 0) {
+            report.reducedMotionCss.ruleText = text;
+          }
+        }
+      }
+    }
+  } catch (error) {
+    report.reducedMotionCss.scanError = String(error && error.message ? error.message : error);
+  }
+  // Fallback path: with the API removed the theme must still switch immediately.
+  var fbBefore = root.getAttribute("data-theme");
+  var fbCalls = calls;
+  var fbError = null;
+  var apiVisibleBeforeToggle = typeof document.startViewTransition === "function";
+  try { document.startViewTransition = undefined; } catch (error) {}
+  try { button.click(); } catch (error) { fbError = String(error && error.message ? error.message : error); }
+  await delay(120);
+  await twoFrames();
+  report.viewTransitionFallback = {
+    apiVisibleBeforeToggle: apiVisibleBeforeToggle,
+    apiPresentForToggle: typeof document.startViewTransition === "function",
+    before: fbBefore,
+    after: root.getAttribute("data-theme"),
+    viewTransitionCalls: calls - fbCalls,
+    error: fbError
+  };
+  if (wrapped) document.startViewTransition = wrapped;
+  // Persistence: a known value is written through the public API, then the
+  // harness reloads the page and checks the restored document.
+  window.PR_THEME.applyTheme("light");
+  report.persistedTheme = root.getAttribute("data-theme");
+  report.storedTheme = localStorage.getItem("pr:theme");
+  return report;
+}());
+'@
+
+$persistenceScript = @'
+(async function () {
+  "use strict";
+  if (window.PR_RENDER && typeof window.PR_RENDER.whenComplete === "function") {
+    await new Promise(function (resolve) { window.PR_RENDER.whenComplete(resolve); });
+  }
+  await new Promise(function (resolve) {
+    requestAnimationFrame(function () { requestAnimationFrame(resolve); });
+  });
+  var root = document.documentElement;
+  var button = document.getElementById("theme-toggle");
+  var stored = "unavailable";
+  try { stored = localStorage.getItem("pr:theme"); } catch (error) {}
+  return {
+    protocol: location.protocol,
+    dataTheme: root.getAttribute("data-theme"),
+    storedTheme: stored,
+    ariaPressed: button ? button.getAttribute("aria-pressed") : null,
+    buttonLabel: button ? button.textContent : null,
+    bootComplete: root.getAttribute("data-pr-boot") === "complete",
+    noTransitionClassRemoved: !root.classList.contains("no-transition"),
+    chapters: document.querySelectorAll(".chapter").length,
+    katexErrors: document.querySelectorAll(".katex-error").length
+  };
+}());
+'@
+
 $anchorSettleScript = @'
 (async function () {
   "use strict";
@@ -445,10 +776,20 @@ function Invoke-MeasurementRun {
     Invoke-Cdp "Log.enable" | Out-Null
     Invoke-Cdp "Runtime.enable" | Out-Null
     Invoke-Cdp "Page.addScriptToEvaluateOnNewDocument" @{ source = $instrumentation } | Out-Null
+    if ($DisableViewTransition) {
+      Invoke-Cdp "Page.addScriptToEvaluateOnNewDocument" @{
+        source = 'try { document.startViewTransition = undefined; } catch (error) {} if (window.Document && Document.prototype) { try { Object.defineProperty(Document.prototype, "startViewTransition", { value: undefined, writable: true, configurable: true }); } catch (error) {} }'
+      } | Out-Null
+    }
     Invoke-Cdp "Emulation.setDeviceMetricsOverride" @{
       width = $Width; height = $Height; deviceScaleFactor = 1; mobile = $false
     } | Out-Null
     Invoke-Cdp "Emulation.setCPUThrottlingRate" @{ rate = $CpuThrottle } | Out-Null
+    if ($EmulateReducedMotion) {
+      Invoke-Cdp "Emulation.setEmulatedMedia" @{
+        features = @(@{ name = "prefers-reduced-motion"; value = "reduce" })
+      } | Out-Null
+    }
     Invoke-Cdp "Page.navigate" @{ url = $Url } | Out-Null
     Wait-CdpEvent "Page.loadEventFired" -TimeoutMs 60000 | Out-Null
 
@@ -461,16 +802,9 @@ function Invoke-MeasurementRun {
     $scrollAfter = Get-PerformanceMetrics
 
     $themeBefore = Get-PerformanceMetrics
-    $theme = Invoke-PageScript @'
-(function () {
-  var button = document.getElementById("theme-toggle");
-  var before = document.documentElement.getAttribute("data-theme");
-  button.click();
-  return { before: before, after: document.documentElement.getAttribute("data-theme") };
-}());
-'@
-    [void](Invoke-PageScript $anchorSettleScript)
+    $theme = Invoke-PageScript $themeFrameScript
     $themeAfter = Get-PerformanceMetrics
+    [void](Invoke-PageScript $anchorSettleScript)
     [void](Invoke-PageScript "document.getElementById('theme-toggle').click(); true;")
     [void](Invoke-PageScript $settleScript)
 
@@ -494,6 +828,18 @@ function Invoke-MeasurementRun {
 '@
 
     $fingerprint = Invoke-PageScript $fingerprintScript
+    $boundary = $null
+    if ($BoundaryChecks) {
+      $boundaryBeforeReload = Invoke-PageScript $boundaryScript
+      Invoke-Cdp "Page.reload" @{} | Out-Null
+      Wait-CdpEvent "Page.loadEventFired" -TimeoutMs 60000 | Out-Null
+      $boundaryAfterReload = Invoke-PageScript $persistenceScript
+      $boundary = [ordered]@{
+        beforeReload = $boundaryBeforeReload
+        afterReload = $boundaryAfterReload
+        pageUrl = $Url
+      }
+    }
     $structure = [ordered]@{
       normalization = $fingerprint.normalization
       algorithm = "SHA-256 over UTF-8 normalized outerHTML"
@@ -531,7 +877,17 @@ function Invoke-MeasurementRun {
       }
       interaction = [ordered]@{
         themeToggle = [ordered]@{
-          state = $theme
+          state = [ordered]@{ before = $theme.before; after = $theme.after }
+          frames = $theme.frames
+          longTasksDuringTheme = $theme.longTasksDuringTheme
+          legacyThemeTransitionScope = $theme.legacyThemeTransitionScope
+          viewTransitionApiAvailable = $theme.viewTransitionApiAvailable
+          viewTransitionAnimations = $theme.viewTransitionAnimations
+          viewTransitionFramesWithAnimations = $theme.viewTransitionFramesWithAnimations
+          viewTransitionFirstSeenMs = $theme.viewTransitionFirstSeenMs
+          viewTransitionAnimationNames = $theme.viewTransitionAnimationNames
+          viewTransitionAfterSettle = $theme.viewTransitionAfterSettle
+          themeAnimations = $theme.themeAnimations
           before = $themeBefore
           after = $themeAfter
           delta = Get-MetricDelta $themeBefore $themeAfter
@@ -546,6 +902,7 @@ function Invoke-MeasurementRun {
         }
       }
       structureFingerprint = $structure
+      boundary = $boundary
     }
   } finally {
     if ($script:CdpSocket) {
@@ -600,6 +957,16 @@ function Get-AggregateResult {
   $interaction = [ordered]@{
     themeToggle = [ordered]@{
       state = $medianRun.interaction.themeToggle.state
+      frames = $null
+      longTasksDuringTheme = $null
+      legacyThemeTransitionScope = $medianRun.interaction.themeToggle.legacyThemeTransitionScope
+      viewTransitionApiAvailable = $medianRun.interaction.themeToggle.viewTransitionApiAvailable
+      viewTransitionAnimations = $null
+      viewTransitionFramesWithAnimations = $null
+      viewTransitionFirstSeenMs = $null
+      viewTransitionAnimationNames = $medianRun.interaction.themeToggle.viewTransitionAnimationNames
+      viewTransitionAfterSettle = $null
+      themeAnimations = $null
       delta = $null
       medianRun = $medianRun.run
     }
@@ -615,6 +982,35 @@ function Get-AggregateResult {
     $themeDeltas[$name] = Get-Median ($Runs | ForEach-Object { $_.interaction.themeToggle.delta[$name] })
   }
   $interaction.themeToggle.delta = $themeDeltas
+  $themeFrameFields = @(
+    "count", "measuredMs", "firstFrameDelayMs", "meanGapMs", "p50GapMs", "p95GapMs",
+    "maxGapMs", "over16Ms", "over33Ms", "over50Ms", "over100Ms", "classActiveFrames"
+  )
+  $themeFrames = [ordered]@{}
+  foreach ($field in $themeFrameFields) {
+    $themeFrames[$field] = Get-Median ($Runs | ForEach-Object { $_.interaction.themeToggle.frames.$field })
+  }
+  $interaction.themeToggle.frames = $themeFrames
+  $themeLongtaskFields = @("count", "totalMs", "maxMs")
+  $themeLongtasks = [ordered]@{}
+  foreach ($field in $themeLongtaskFields) {
+    $themeLongtasks[$field] = Get-Median ($Runs | ForEach-Object { $_.interaction.themeToggle.longTasksDuringTheme.$field })
+  }
+  $interaction.themeToggle.longTasksDuringTheme = $themeLongtasks
+  $viewTransitionFields = @(
+    "viewTransitionAnimations", "viewTransitionFramesWithAnimations",
+    "viewTransitionFirstSeenMs", "viewTransitionAfterSettle"
+  )
+  foreach ($field in $viewTransitionFields) {
+    $interaction.themeToggle[$field] = Get-Median ($Runs | ForEach-Object { $_.interaction.themeToggle.$field })
+  }
+  $themeAnimationFields = @("maxCount", "framesWithAnimations", "firstSeenMs", "afterSettle")
+  $themeAnimations = [ordered]@{}
+  foreach ($field in $themeAnimationFields) {
+    $themeAnimations[$field] = Get-Median ($Runs | ForEach-Object { $_.interaction.themeToggle.themeAnimations.$field })
+  }
+  $themeAnimations.labels = $medianRun.interaction.themeToggle.themeAnimations.labels
+  $interaction.themeToggle.themeAnimations = $themeAnimations
   $anchorDeltas = [ordered]@{}
   foreach ($name in $Runs[0].interaction.anchorJump.delta.Keys) {
     $anchorDeltas[$name] = Get-Median ($Runs | ForEach-Object { $_.interaction.anchorJump.delta[$name] })
@@ -652,6 +1048,7 @@ function Get-AggregateResult {
       anchorMethod = $medianRun.structureFingerprint.anchorMethod
       directScrollIntoView = $medianRun.structureFingerprint.directScrollIntoView
     }
+    boundary = $medianRun.boundary
     runs = $Runs
   }
 }
@@ -673,6 +1070,32 @@ $environment = [ordered]@{
   scrollStepDelayMs = 16
   repeat = $Repeat
   protocol = "Chrome DevTools Protocol over System.Net.WebSockets.ClientWebSocket"
+  boundaryChecks = [bool]$BoundaryChecks
+  emulatedReducedMotion = [bool]$EmulateReducedMotion
+  disableViewTransition = [bool]$DisableViewTransition
+  harness = [ordered]@{
+    path = $PSCommandPath
+    sha256 = (Get-FileHash -LiteralPath $PSCommandPath -Algorithm SHA256).Hash.ToLowerInvariant()
+    bytes = (Get-Item -LiteralPath $PSCommandPath).Length
+    lastWriteTimeUtc = (Get-Item -LiteralPath $PSCommandPath).LastWriteTimeUtc.ToString("o")
+  }
+  trackedSources = @(foreach ($trackedPath in $TrackedSources) {
+    $fullPath = [System.IO.Path]::GetFullPath($trackedPath)
+    $exists = Test-Path -LiteralPath $fullPath
+    [ordered]@{
+      path = $trackedPath
+      fullPath = $fullPath
+      exists = $exists
+      bytes = if ($exists) { (Get-Item -LiteralPath $fullPath).Length } else { $null }
+      sha256 = if ($exists) { (Get-FileHash -LiteralPath $fullPath -Algorithm SHA256).Hash.ToLowerInvariant() } else { $null }
+      lastWriteTimeUtc = if ($exists) { (Get-Item -LiteralPath $fullPath).LastWriteTimeUtc.ToString("o") } else { $null }
+    }
+  })
+  themeProbe = [ordered]@{
+    windowMs = 600
+    settleMs = 250
+    method = "requestAnimationFrame timestamps for at least 600 ms after the theme button click; inter-frame gap statistics; firstFrameDelayMs clamped to 0; long tasks filtered by startTime; View Transition animations and every running CSS transition/animation are polled with document.getAnimations() each frame (themeAnimations); legacyThemeTransitionScope is the retired .theme-transition selector count and is only meaningful on pre-fix trees"
+  }
 }
 try {
   if ($Repeat -lt 1) { throw "-Repeat must be at least 1." }

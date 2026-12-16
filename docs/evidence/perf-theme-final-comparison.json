@@ -1,0 +1,186 @@
+{
+    "schemaVersion":  1,
+    "kind":  "theme-final-comparison",
+    "generatedAt":  "2026-12-16T10:50:58.5420658+08:00",
+    "harness":  {
+                    "path":  "tools/perf/measure.ps1",
+                    "sha256":  "38beabe3ead7ee42fc86b73cc2830fed4ee01ae83a2fb2c52fe04b57b20449c1",
+                    "note":  "Same harness revision for the same-session baseline pair and the final runs."
+                },
+    "workload":  {
+                     "protocol":  "file://",
+                     "cpuThrottle":  4,
+                     "repeat":  3,
+                     "scrollSteps":  60,
+                     "edgeVersion":  "159.0.4402.55",
+                     "powerShell":  "5.1.26100.10248"
+                 },
+    "session":  {
+                    "finalRuns":  "2026-12-16 10:39-10:41 (Asia/Hong_Kong)",
+                    "baselineRerun":  "2026-12-16 10:43-10:50 (Asia/Hong_Kong)",
+                    "note":  "The before side was re-run minutes after the final runs in the same machine session so harness, probe and session load match. The T5 A/B baseline (27933 ms at 1440x900) came from an earlier, slower session and is not used for the final reduction percentages."
+                },
+    "viewports":  {
+                      "1440x900":  {
+                                       "before":  {
+                                                      "framesMaxGapMs":  17850.1,
+                                                      "framesCount":  2,
+                                                      "longTaskMaxMs":  19137,
+                                                      "longTaskTotalMs":  21025,
+                                                      "recalcStyleDurationSec":  20.261145,
+                                                      "recalcStyleCount":  4,
+                                                      "taskDurationSec":  29.989291,
+                                                      "viewTransitionApiAvailable":  true,
+                                                      "viewTransitionAnimations":  0,
+                                                      "viewTransitionFramesWithAnimations":  0,
+                                                      "legacyThemeTransitionScopeElements":  66931,
+                                                      "console":  0,
+                                                      "status":  "ok",
+                                                      "contentSha256":  "cdb09352a7a344e00f172b6470bc306a316395e984645dbf363eff3fe6e1777f",
+                                                      "contentBytes":  2593534,
+                                                      "stableAcrossRuns":  true,
+                                                      "counts":  {
+                                                                     "chapters":  26,
+                                                                     "subtopics":  80,
+                                                                     "navGroups":  2,
+                                                                     "printButtons":  26,
+                                                                     "katex":  1721,
+                                                                     "katexErrors":  0
+                                                                 }
+                                                  },
+                                       "final":  {
+                                                     "framesMaxGapMs":  1075,
+                                                     "framesCount":  2,
+                                                     "longTaskMaxMs":  2084,
+                                                     "longTaskTotalMs":  2084,
+                                                     "recalcStyleDurationSec":  0.789963,
+                                                     "recalcStyleCount":  3,
+                                                     "taskDurationSec":  2.2714390000000009,
+                                                     "viewTransitionApiAvailable":  true,
+                                                     "viewTransitionAnimations":  0,
+                                                     "viewTransitionFramesWithAnimations":  0,
+                                                     "legacyThemeTransitionScopeElements":  0,
+                                                     "console":  0,
+                                                     "status":  "ok",
+                                                     "contentSha256":  "cdb09352a7a344e00f172b6470bc306a316395e984645dbf363eff3fe6e1777f",
+                                                     "contentBytes":  2593534,
+                                                     "stableAcrossRuns":  true,
+                                                     "counts":  {
+                                                                    "chapters":  26,
+                                                                    "subtopics":  80,
+                                                                    "navGroups":  2,
+                                                                    "printButtons":  26,
+                                                                    "katex":  1721,
+                                                                    "katexErrors":  0
+                                                                }
+                                                 },
+                                       "reductionPct":  {
+                                                            "framesMaxGapMs":  94.0,
+                                                            "longTaskMaxMs":  89.1,
+                                                            "longTaskTotalMs":  90.1,
+                                                            "recalcStyleDuration":  96.1,
+                                                            "taskDuration":  92.4
+                                                        }
+                                   },
+                      "390x844":  {
+                                      "before":  {
+                                                     "framesMaxGapMs":  20283.5,
+                                                     "framesCount":  2,
+                                                     "longTaskMaxMs":  21420,
+                                                     "longTaskTotalMs":  22910,
+                                                     "recalcStyleDurationSec":  21.786448,
+                                                     "recalcStyleCount":  2,
+                                                     "taskDurationSec":  30.960339,
+                                                     "viewTransitionApiAvailable":  true,
+                                                     "viewTransitionAnimations":  0,
+                                                     "viewTransitionFramesWithAnimations":  0,
+                                                     "legacyThemeTransitionScopeElements":  66931,
+                                                     "console":  0,
+                                                     "status":  "ok",
+                                                     "contentSha256":  "cdb09352a7a344e00f172b6470bc306a316395e984645dbf363eff3fe6e1777f",
+                                                     "contentBytes":  2593534,
+                                                     "stableAcrossRuns":  true,
+                                                     "counts":  {
+                                                                    "chapters":  26,
+                                                                    "subtopics":  80,
+                                                                    "navGroups":  2,
+                                                                    "printButtons":  26,
+                                                                    "katex":  1721,
+                                                                    "katexErrors":  0
+                                                                }
+                                                 },
+                                      "final":  {
+                                                    "framesMaxGapMs":  1149.8999999999996,
+                                                    "framesCount":  2,
+                                                    "longTaskMaxMs":  2288,
+                                                    "longTaskTotalMs":  2288,
+                                                    "recalcStyleDurationSec":  0.87095499999999992,
+                                                    "recalcStyleCount":  2,
+                                                    "taskDurationSec":  2.4065839999999987,
+                                                    "viewTransitionApiAvailable":  true,
+                                                    "viewTransitionAnimations":  0,
+                                                    "viewTransitionFramesWithAnimations":  0,
+                                                    "legacyThemeTransitionScopeElements":  0,
+                                                    "console":  0,
+                                                    "status":  "ok",
+                                                    "contentSha256":  "cdb09352a7a344e00f172b6470bc306a316395e984645dbf363eff3fe6e1777f",
+                                                    "contentBytes":  2593534,
+                                                    "stableAcrossRuns":  true,
+                                                    "counts":  {
+                                                                   "chapters":  26,
+                                                                   "subtopics":  80,
+                                                                   "navGroups":  2,
+                                                                   "printButtons":  26,
+                                                                   "katex":  1721,
+                                                                   "katexErrors":  0
+                                                               }
+                                                },
+                                      "reductionPct":  {
+                                                           "framesMaxGapMs":  94.3,
+                                                           "longTaskMaxMs":  89.3,
+                                                           "longTaskTotalMs":  90,
+                                                           "recalcStyleDuration":  96.0,
+                                                           "taskDuration":  92.2
+                                                       }
+                                  }
+                  },
+    "integrity":  {
+                      "allStatusOk":  true,
+                      "allConsoleZero":  true,
+                      "contentSha256Before":  "cdb09352a7a344e00f172b6470bc306a316395e984645dbf363eff3fe6e1777f",
+                      "contentSha256After":  "cdb09352a7a344e00f172b6470bc306a316395e984645dbf363eff3fe6e1777f",
+                      "contentShaEqual":  true,
+                      "markerFreeEquivalence":  true,
+                      "markerFreeSha256":  "33471c50202ea24aef11e25fbe125da4b4454a81953e8e75c87603d80b86f5e4",
+                      "markerFreeBytes":  2590102,
+                      "markedElements":  132
+                  },
+    "residualFreeze":  {
+                           "accepted":  true,
+                           "explanation":  "The final theme switch starts no animation and no View Transition. What remains is the one-shot style recalculation of 66931 elements when data-theme flips on a 2.59 MB document. At 4x CPU it blocks a single frame (see framesMaxGapMs) and costs recalcStyleDurationSec of style recalculation; there is no per-frame cost while the switch settles. Reducing it further would require changing how theme tokens are scoped (for example moving data-theme to a subtree), which is a design change outside this optimization.",
+                           "viewportNotes":  {
+                                                 "1440x900":  {
+                                                                  "maxGapMs":  1075,
+                                                                  "recalcStyleDurationSec":  0.789963
+                                                              },
+                                                 "390x844":  {
+                                                                 "maxGapMs":  1149.8999999999996,
+                                                                 "recalcStyleDurationSec":  0.87095499999999992
+                                                             }
+                                             },
+                           "limits":  [
+                                          "All values are 4x-CPU, headless Edge 159, file://, three-run medians; GUI/1x latency is not measured.",
+                                          "The before path is session-sensitive (18933-27933 ms across earlier sessions); the final reduction uses the same-session baseline re-run.",
+                                          "The harness probe still reports viewTransitionApiAvailable: true because the browser exposes the API; viewTransitionAnimations: 0 means the site never starts one."
+                                      ]
+                       },
+    "evidence":  {
+                     "baseline1440":  "docs/evidence/perf-theme-baseline-final-1440x900.json",
+                     "baseline390":  "docs/evidence/perf-theme-baseline-final-390x844.json",
+                     "final1440":  "docs/evidence/perf-theme-final-1440x900.json",
+                     "final390":  "docs/evidence/perf-theme-final-390x844.json",
+                     "contentEquivalence":  "docs/evidence/perf-theme-final-content-equivalence.json",
+                     "manifest":  "docs/evidence/perf-theme-final-manifest.json",
+                     "historicalAb":  "docs/evidence/perf-theme-comparison.json"
+                 }
+}
