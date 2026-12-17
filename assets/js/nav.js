@@ -57,34 +57,77 @@
     return topic.level === "AP" ? "AP" : String(topic.number == null ? 0 : topic.number).padStart(2, "0");
   }
 
+  // The chapter and entry the sidebar should show as current on the very first
+  // paint. The hash names the section the reader is heading to; without one
+  // the page starts at the top, which belongs to the first topic with
+  // subtopics. The same chapter's subtopic list is the one pre-opened.
+  function initialNavState(navData) {
+    var data = navData || {};
+    var topics = Array.isArray(data.topics) ? data.topics : [];
+    var hash = readHash();
+    var firstWithSubtopics = "";
+    var firstSubtopicId = "";
+    for (var i = 0; i < topics.length; i += 1) {
+      var topic = topics[i];
+      if (!topic) continue;
+      var subtopics = Array.isArray(topic.subtopics) ? topic.subtopics : [];
+      if (!subtopics.length) continue;
+      if (!firstWithSubtopics) {
+        firstWithSubtopics = topic.id;
+        firstSubtopicId = subtopics[0] && subtopics[0].id ? subtopics[0].id : "";
+      }
+      if (hash && topic.id === hash) {
+        return {
+          topicId: topic.id,
+          subtopicId: subtopics[0] && subtopics[0].id ? subtopics[0].id : "",
+        };
+      }
+      for (var j = 0; j < subtopics.length; j += 1) {
+        if (hash && subtopics[j] && subtopics[j].id === hash) {
+          return { topicId: topic.id, subtopicId: subtopics[j].id };
+        }
+      }
+    }
+    return { topicId: firstWithSubtopics, subtopicId: firstSubtopicId };
+  }
+
   // The sidebar markup depends only on the manifest, not on the rendered
   // chapters, so it can be built before rendering starts. init() needs the
   // finished document to capture its sections and links, which is why the
   // markup is filled first and init() only wires up behaviour afterwards.
-  function navigationMarkup(navData) {
+  function navigationMarkup(navData, initial) {
     var data = navData || {};
     var navigation = Array.isArray(data.navigation) ? data.navigation : [];
     var topics = Array.isArray(data.topics) ? data.topics : [];
+    var openTopicId = initial ? initial.topicId : "";
+    var activeSubtopicId = initial ? initial.subtopicId : "";
     var topicById = new Map();
     topics.forEach(function (topic) {
       if (topic && topic.id) topicById.set(topic.id, topic);
     });
 
-    function buildSubtopicList(topic, listId) {
+    function buildSubtopicList(topic, listId, open, activeSubtopicId) {
       var subtopics = topic && Array.isArray(topic.subtopics) ? topic.subtopics : [];
       if (!subtopics.length) return "";
       return (
-        '<ol class="nav-subtopics" id="' +
+        '<ol class="nav-subtopics' +
+        (open ? " is-open" : "") +
+        '" id="' +
         escapeHtml(listId) +
         '">' +
         subtopics
           .map(function (subtopic) {
+            var active = Boolean(subtopic) && subtopic.id === activeSubtopicId;
             return (
-              '<li><a class="nav-subtopic-link" href="#' +
+              '<li><a class="nav-subtopic-link' +
+              (active ? " is-active" : "") +
+              '" href="#' +
               escapeHtml(subtopic.id) +
               '" data-anchor="' +
               escapeHtml(subtopic.id) +
-              '"><span class="nav-subtopic-link__number">' +
+              '"' +
+              (active ? ' aria-current="location"' : "") +
+              '><span class="nav-subtopic-link__number">' +
               escapeHtml(subtopic.number) +
               '</span><span class="nav-subtopic-link__title">' +
               escapeHtml(subtopic.title) +
@@ -100,30 +143,43 @@
       var topic = topicById.get(item.id);
       var subtopics = topic && Array.isArray(topic.subtopics) ? topic.subtopics : [];
       var listId = "nav-subtopics-" + item.id;
+      // Pre-open the chapter that is already being read, so the first paint
+      // shows its subtopics instead of waiting for init() after the whole
+      // document has rendered.
+      var open = subtopics.length > 0 && item.id === openTopicId;
+      var topicActive = item.id === openTopicId;
       var toggleButton = subtopics.length
         ? '<button class="nav-topic__toggle" type="button" data-toggle="' +
           escapeHtml(item.id) +
-          '" aria-expanded="false" aria-controls="' +
+          '" aria-expanded="' +
+          (open ? "true" : "false") +
+          '" aria-controls="' +
           escapeHtml(listId) +
           '" aria-label="' +
-          escapeHtml("Show subtopics for " + item.title) +
+          escapeHtml((open ? "Hide" : "Show") + " subtopics for " + item.title) +
           '"><span class="nav-topic__chevron" aria-hidden="true"></span></button>'
         : "";
       return (
-        '<li class="nav-topic" data-nav-topic="' +
+        '<li class="nav-topic' +
+        (open ? " is-open" : "") +
+        '" data-nav-topic="' +
         escapeHtml(item.id) +
-        '">\n    <div class="nav-topic__row">\n      <a class="nav-topic-link" href="' +
+        '">\n    <div class="nav-topic__row">\n      <a class="nav-topic-link' +
+        (topicActive ? " is-active" : "") +
+        '" href="' +
         escapeHtml(item.href) +
         '" data-anchor="' +
         escapeHtml(item.id) +
-        '">\n        <span class="nav-topic-link__number">' +
+        '"' +
+        (topicActive && !activeSubtopicId ? ' aria-current="location"' : "") +
+        '>\n        <span class="nav-topic-link__number">' +
         escapeHtml(topicNumberLabel(topic)) +
         '</span>\n        <span class="nav-topic-link__title">' +
         escapeHtml(item.title) +
         "</span>\n      </a>\n      " +
         toggleButton +
         "\n    </div>\n    " +
-        buildSubtopicList(topic, listId) +
+        buildSubtopicList(topic, listId, open, activeSubtopicId) +
         "\n  </li>"
       );
     }
@@ -152,14 +208,33 @@
   function fillNavigation(navData) {
     var nav = document.getElementById("navigation");
     if (!nav || nav.firstElementChild) return;
-    nav.innerHTML = navigationMarkup(navData);
+    nav.innerHTML = navigationMarkup(navData, initialNavState(navData));
     var collapsed = readCollapsed();
     document.body.classList.toggle("sidebar-collapsed", collapsed);
     var sidebar = document.getElementById("sidebar");
     var mobile = window.matchMedia(MOBILE_QUERY).matches;
-    if (sidebar && mobile) {
+    if (sidebar && (mobile || collapsed)) {
       sidebar.inert = true;
-      sidebar.setAttribute("aria-hidden", "true");
+      if (mobile) sidebar.setAttribute("aria-hidden", "true");
+    }
+    if (sidebar) sidebar.classList.toggle("is-collapsed", collapsed && !mobile);
+    var expandButton = document.getElementById("sidebar-expand");
+    if (expandButton) expandButton.classList.toggle("is-visible", collapsed && !mobile);
+    // While the document is still being rendered a stored collapsed state
+    // needs the reading column at its unshifted position from the first
+    // chapter on. This temporary rule does that until init() hands the same
+    // value over to inline transforms.
+    if (collapsed && !mobile && !document.getElementById("sidebar-initial-shift")) {
+      var initialShift = document.createElement("style");
+      initialShift.id = "sidebar-initial-shift";
+      initialShift.textContent =
+        "@media (min-width: 861px) {" +
+        "body.sidebar-collapsed .chapter," +
+        "body.sidebar-collapsed .render-error," +
+        "body.sidebar-collapsed .site-footer p" +
+        "{transform:translateX(0px);}" +
+        "}";
+      document.head.appendChild(initialShift);
     }
     // init() syncs these controls once rendering finishes; setting their initial
     // state here keeps the visible control consistent during the wait.
@@ -183,6 +258,7 @@
     var sidebar = document.getElementById("sidebar");
     var toggle = document.getElementById("sidebar-toggle");
     var collapse = document.getElementById("sidebar-collapse");
+    var expand = document.getElementById("sidebar-expand");
     var backdrop = document.getElementById("sidebar-backdrop");
     if (!nav || !sidebar || !toggle || !backdrop) return;
 
@@ -195,7 +271,7 @@
 
     // Normally fillNavigation() already built the markup before rendering
     // started; build it here only when that call was skipped or failed.
-    if (!nav.firstElementChild) nav.innerHTML = navigationMarkup(data);
+    if (!nav.firstElementChild) nav.innerHTML = navigationMarkup(data, initialNavState(data));
 
     // One-time index of the rendered links: scrolling then touches only the
     // links whose state actually changes instead of every link in the tree.
@@ -237,19 +313,32 @@
       return section.classList.contains("chapter");
     });
     var navScroller = sidebar.querySelector(".sidebar__nav");
+    var shiftTargets = [].slice.call(
+      document.querySelectorAll(".chapter, .render-error, .site-footer p")
+    );
+
+    // The markup may already contain one pre-opened chapter (see
+    // navigationMarkup). Adopt it as the initial open/current chapter so the
+    // later scroll-driven setActive() calls close it again correctly when the
+    // reader is actually in a different chapter.
+    var openTopicItem = nav.querySelector(".nav-topic.is-open");
+    var preOpenTopicId = openTopicItem ? openTopicItem.dataset.navTopic : "";
+    if (!preOpenTopicId || !topicIndex.has(preOpenTopicId)) preOpenTopicId = "";
 
     var collapsed = readCollapsed();
     var drawerOpen = false;
-    var currentTopicId = "";
+    var currentTopicId = preOpenTopicId;
     var activeTopicId = "";
     var activeSubtopicId = "";
     var activeTopicLink = null;
     var activeSubtopicLink = null;
     var openTopicIds = new Set();
+    if (preOpenTopicId) openTopicIds.add(preOpenTopicId);
     var documentHeight = 0;
     var lastScrollY = -1;
     var contentObserver = null;
     var programmaticJump = false;
+    var sidebarHideTimer = 0;
 
     function refreshDocumentHeight() {
       documentHeight = document.documentElement.scrollHeight;
@@ -359,11 +448,63 @@
       setTextIfChanged(collapse, collapsed ? "Show contents" : "Hide contents");
       setAttributeIfChanged(collapse, "aria-expanded", String(!collapsed));
       setAttributeIfChanged(collapse, "aria-label", collapsed ? "Expand contents" : "Collapse contents");
+      if (expand) setAttributeIfChanged(expand, "aria-expanded", String(!collapsed));
     }
 
     function focusControl() {
       if (media.matches) toggle.focus({ preventScroll: true });
       else if (collapse) collapse.focus({ preventScroll: true });
+    }
+
+    function isSidebarHidden() {
+      return media.matches ? !drawerOpen : collapsed;
+    }
+
+    // One source of truth for the hidden state: the desktop collapse and the
+    // closed mobile drawer both keep the sidebar out of the tab order and the
+    // accessibility tree.
+    function syncSidebarHidden() {
+      var hidden = isSidebarHidden();
+      if (media.matches) {
+        // The closed mobile drawer keeps its synchronous aria-hidden marker.
+        window.clearTimeout(sidebarHideTimer);
+        sidebarHideTimer = 0;
+        sidebar.inert = hidden;
+        if (hidden) sidebar.setAttribute("aria-hidden", "true");
+        else sidebar.removeAttribute("aria-hidden");
+        return;
+      }
+      if (sidebar.hasAttribute("aria-hidden")) {
+        sidebar.removeAttribute("aria-hidden");
+      }
+      if (!hidden) {
+        window.clearTimeout(sidebarHideTimer);
+        sidebarHideTimer = 0;
+        sidebar.inert = false;
+        return;
+      }
+      // Desktop: apply inert only after the slide-out has finished. Setting
+      // it inside the collapse click, while focus is moving to the expand
+      // button, stalls the animation on this large navigation subtree.
+      if (!sidebar.inert && !sidebarHideTimer) {
+        sidebarHideTimer = window.setTimeout(function () {
+          sidebarHideTimer = 0;
+          if (!media.matches && collapsed) sidebar.inert = true;
+        }, 320);
+      }
+    }
+
+    // The desktop collapse is expressed as inline transforms on the reading
+    // column plus element-level state classes. Keeping it off <body> means
+    // only these elements are restyled when the state changes, instead of
+    // the whole document.
+    function syncShellShift() {
+      var shifted = !media.matches && collapsed;
+      sidebar.classList.toggle("is-collapsed", shifted);
+      if (expand) expand.classList.toggle("is-visible", shifted);
+      for (var i = 0; i < shiftTargets.length; i += 1) {
+        shiftTargets[i].style.transform = shifted ? "translateX(0px)" : "";
+      }
     }
 
     function applyCollapsed(value) {
@@ -374,6 +515,14 @@
       // Only a real change needs the storage write; the initial call re-applies
       // the preference that was just read back.
       if (changed) saveCollapsed(collapsed);
+      // Move focus out before the sidebar subtree becomes inert/aria-hidden,
+      // otherwise the browser blocks aria-hidden on the focused descendant.
+      if (collapsed && !media.matches) {
+        var focused = document.activeElement;
+        if (sidebar.contains(focused) && typeof focused.blur === "function") focused.blur();
+      }
+      syncSidebarHidden();
+      syncShellShift();
       syncToggle();
     }
 
@@ -385,8 +534,7 @@
         backdrop.classList.toggle("is-visible", false);
         setAttributeIfChanged(backdrop, "aria-hidden", "true");
         sidebar.classList.toggle("sidebar--open", false);
-        sidebar.inert = false;
-        sidebar.removeAttribute("aria-hidden");
+        syncSidebarHidden();
         syncToggle();
         return;
       }
@@ -397,8 +545,7 @@
         backdrop.classList.toggle("is-visible", true);
         setAttributeIfChanged(backdrop, "aria-hidden", "false");
         sidebar.classList.toggle("sidebar--open", true);
-        sidebar.inert = false;
-        sidebar.removeAttribute("aria-hidden");
+        syncSidebarHidden();
         syncToggle();
         if (firstTopicLink) firstTopicLink.focus({ preventScroll: true });
         return;
@@ -407,8 +554,7 @@
       drawerOpen = false;
       var focused = document.activeElement;
       if (sidebar.contains(focused) && typeof focused.blur === "function") focused.blur();
-      sidebar.inert = true;
-      setAttributeIfChanged(sidebar, "aria-hidden", "true");
+      syncSidebarHidden();
       document.body.classList.toggle("drawer-open", false);
       backdrop.classList.toggle("is-visible", false);
       setAttributeIfChanged(backdrop, "aria-hidden", "true");
@@ -418,7 +564,7 @@
     }
 
     function ensureActiveVisible(link) {
-      if (!link || !navScroller) return;
+      if (!link || !navScroller || isSidebarHidden()) return;
       // The scroll port never changes identity, so resolving it per call was a
       // subtree query on the sidebar for every active-section change.
       var linkRect = link.getBoundingClientRect();
@@ -438,9 +584,16 @@
       var known = anchorStateById.get(anchorId);
       if (known) return known;
       var chapter = anchor.closest(".chapter");
+      var subtopicId = anchor.classList.contains("subtopic") ? anchor.id : "";
+      if (!subtopicId && chapter) {
+        // A chapter anchor (for example #topic-12) stands for the start of
+        // that chapter, so the first subtopic is the entry to highlight.
+        var firstSubtopic = chapter.querySelector(".subtopic");
+        if (firstSubtopic) subtopicId = firstSubtopic.id;
+      }
       var state = {
         topicId: chapter ? chapter.id : "",
-        subtopicId: anchor.classList.contains("subtopic") ? anchor.id : "",
+        subtopicId: subtopicId,
       };
       // Only resolved anchors are remembered; anything else keeps the original
       // per-call lookup.
@@ -678,9 +831,26 @@
     toggle.addEventListener("click", function () {
       if (media.matches) setDrawer(!drawerOpen);
     });
+    if (expand) {
+      expand.addEventListener("click", function () {
+        if (media.matches) return;
+        applyCollapsed(false);
+        // Let the slide finish, then bring the current entry into the
+        // sidebar's own scroll view.
+        window.setTimeout(function () {
+          ensureActiveVisible(activeSubtopicLink || activeTopicLink);
+        }, 300);
+        if (collapse) collapse.focus({ preventScroll: true });
+      });
+    }
     if (collapse) {
       collapse.addEventListener("click", function () {
-        if (!media.matches) applyCollapsed(!collapsed);
+        if (media.matches) return;
+        var next = !collapsed;
+        applyCollapsed(next);
+        // The collapse control slides off-screen; hand focus to the button
+        // that replaced it without letting the browser scroll the page.
+        if (next && expand) expand.focus({ preventScroll: true });
       });
     }
     backdrop.addEventListener("click", function () {
@@ -745,6 +915,7 @@
 
     media.addEventListener("change", function () {
       setDrawer(false);
+      syncShellShift();
       updateFromScroll(true);
     });
 
@@ -766,6 +937,8 @@
 
     applyCollapsed(readCollapsed());
     setDrawer(false);
+    var initialShiftStyle = document.getElementById("sidebar-initial-shift");
+    if (initialShiftStyle) initialShiftStyle.remove();
 
     function jumpToElement(target) {
       if (!target) return;
@@ -782,6 +955,15 @@
         });
       });
     }
+
+    // The pre-rendered markup may already highlight the current entry (see
+    // navigationMarkup). The hash/scroll handling below applies the active
+    // state synchronously, so let it own the classes from here on and avoid
+    // leaving a pre-highlighted link behind when the reader's position differs.
+    [].slice.call(nav.querySelectorAll(".nav-topic-link.is-active, .nav-subtopic-link.is-active")).forEach(function (link) {
+      link.classList.remove("is-active");
+      link.removeAttribute("aria-current");
+    });
 
     var initialAnchor = readHash();
     var initialTarget = initialAnchor ? document.getElementById(initialAnchor) : null;

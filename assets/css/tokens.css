@@ -24,7 +24,8 @@
 
   --gutter: var(--s6);
   --read-max: 68ch;
-  --sidebar-width: clamp(240px, 20vw, 300px);
+  --sidebar-min: 240px;
+  --sidebar-width: clamp(var(--sidebar-min), 20vw, 300px);
   --anchor-offset: var(--s6);
 
   --font-sans: 'Inter', 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;

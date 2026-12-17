@@ -397,14 +397,12 @@
     if (!container) return;
     var list = Array.isArray(topics) ? topics : [];
     var anchorTopic = chapterForAnchor(list);
-    var firstTopic = null;
-    var remaining = [];
-    list.forEach(function (topic) {
-      if (!firstTopic && topic !== anchorTopic) firstTopic = topic;
-      else if (topic !== anchorTopic) remaining.push(topic);
+    var firstTopic = list.length ? list[0] : null;
+    var remaining = list.filter(function (topic) {
+      return topic !== firstTopic && topic !== anchorTopic;
     });
     queue = firstTopic ? [firstTopic] : [];
-    if (anchorTopic) queue.push(anchorTopic);
+    if (anchorTopic && anchorTopic !== firstTopic) queue.push(anchorTopic);
     queue = queue.concat(remaining);
     container.textContent = "";
     if (!queue.length) {

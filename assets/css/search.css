@@ -32,15 +32,6 @@
   flex: 1 1 auto;
 }
 
-body.sidebar-collapsed .pr-search-trigger {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transition:
-    opacity 200ms cubic-bezier(0.2, 0.7, 0.2, 1),
-    visibility 0s linear 200ms;
-}
-
 .pr-search-overlay {
   position: fixed;
   inset: 0;
@@ -293,13 +284,6 @@ mark.pr-search-hit {
 }
 
 @media (max-width: 860px) {
-  body.sidebar-collapsed .pr-search-trigger {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-    transition: none;
-  }
-
   .pr-search-overlay {
     padding-top: var(--s5);
   }
@@ -310,8 +294,7 @@ mark.pr-search-hit {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pr-search-trigger,
-  body.sidebar-collapsed .pr-search-trigger {
+  .pr-search-trigger {
     transition: none;
   }
 

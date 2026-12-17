@@ -33,6 +33,7 @@
 
   /* Everything that only exists on screen. */
   .sidebar,
+  .sidebar-expand,
   .sidebar-toggle,
   .sidebar-backdrop,
   .site-footer,
@@ -57,6 +58,13 @@
     max-width: none;
     margin: 0;
     padding: 0;
+  }
+
+  .chapter,
+  .render-error,
+  .site-footer p {
+    transform: none;
+    transition: none;
   }
 
   /* One chapter per print job: keep only the requested chapter and its summary. */
