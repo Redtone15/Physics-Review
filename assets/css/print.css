@@ -38,8 +38,17 @@
   .site-footer,
   .chapter-print,
   .noscript-message,
-  .render-error {
+  .render-error,
+  .pr-search-trigger,
+  .pr-search-overlay {
     display: none;
+  }
+
+  /* A transient search destination mark never tints a printed page. */
+  mark.pr-search-hit {
+    background: transparent !important;
+    box-shadow: none !important;
+    color: inherit !important;
   }
 
   .content,

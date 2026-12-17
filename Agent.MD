@@ -21,6 +21,7 @@ Newest entry first. Update your row at the start and again when the task ends.
 
 | ID | Date (Asia/Hong_Kong) | Status | Task | Files touched | Verification | Follow-ups |
 | --- | --- | --- | --- | --- | --- | --- |
+| T042 | 2026-12-17 | Done | Add quick search to Physics Review: sidebar search entry, `/` floating blurred palette, ranked subtopic results with one leading number and chapter > subtopic breadcrumb, original-case snippets, and a Jump to radio (matched word with temporary highlight vs. section start); arrows select, Esc/backdrop closes, Enter does not jump. | `index.html`, `assets/js/search.js`, `assets/css/search.css`, `assets/css/print.css`, `README.md`, `Agent.MD` | `node --check assets/js/search.js`; `git diff --check`; headless Edge CDP file:// at 1440x900 and 390x844: 19 logged groups passed (boot counts 26/80/1721, click + slash open, literal slash, breadcrumb, KaTeX-visible indexing, arrow wrap, Enter no-op, word/math/section jumps, pulse removal, sidebar collapse, mobile drawer/Esc, print, zero console warnings/errors/exceptions); PR_SEARCH counts and geometry in T042 EOT. | None. Lazy index builds on first open; section and word jumps do not call PR_NAV internals. |
 | T041 | 2026-12-17 | Done | Instant theme switch (owner task): remove the scoped theme fade and every theme-reactive colour transition so light/dark is a direct hard switch. | `assets/js/theme.js`, `assets/css/base.css`, `assets/css/content.css`, `assets/css/layout.css`, `assets/css/sidebar.css`, `docs/performance-optimization.md`, `Agent.MD` | Headless Edge file:// at 1440x900 and 390x844: theme attribute, backgrounds, text colours and button state switch synchronously; 30 rAF frames show no `.theme-fade` nodes or class mutations; computed element/pseudo colour transitions are all `0s`; rapid toggle returns to original theme; persistence reload passes; counts 26/80/2/26/1721, zero KaTeX errors, no overflow, no console errors or warnings (mobile info-level font-fallback notices only); `node --check` and `git diff --check` pass. No pixel capture or full measure.ps1/T15 budget. | None. |
 | T040 | 2026-12-17 | Done | Documentation closeout (T40, doc-writer): correct the performance-guide drift and record T036/T037/T038/T039 plus reconstructed T029/T030/T032/T033/T034/T035. | `Agent.MD`, `docs/performance-optimization.md` | content-visibility/anchor-jump claims removed, line numbers re-derived from the final files, T033 pending fixed, old budgets labelled historical, sidebar wording fixed, section 8 and section 12 updated, HEAD corrected to 9e030f9. | T15 budget for the final tree still open; the T036 coverage follow-up finished and its final evidence is recorded here. |
 | T038 | 2026-12-17 | Done | Simplification item 2 (T38, simplifier): merge `.sidebar__inner` into the single `visibleScopes()` selector. | `assets/js/theme.js` | Scope sets before/after equal at 1440x900 and 390x844 (top/mid/bottom, reduced motion); quick double-click returns cleanly; console 0; counts unchanged; no pixel recapture. | None. |
@@ -81,13 +82,14 @@ for every topic, with mathematics typeset by a vendored KaTeX.
 
 | Path | Role |
 | --- | --- |
-| `index.html` | The only page: head theme guard, shell markup (sidebar toggle, backdrop, sidebar, `#content`, footer, noscript), 7 stylesheets and 37 deferred classic scripts in fixed order. |
+| `index.html` | The only page: head theme guard, shell markup (sidebar toggle, backdrop, sidebar with search trigger, `#content`, footer, noscript, search dialog), 8 stylesheets and 38 deferred classic scripts in fixed order. |
 | `assets/css/tokens.css` | Design tokens: dark defaults on `:root`, light overrides on `html[data-theme="light"]`, spacing scale, fonts, sizes, `--sidebar-width`, `--anchor-offset`, `--read-max`. |
 | `assets/css/base.css` | Reset, base typography, link/button rules, focus ring, selection, reduced-motion overrides, first-paint `no-transition`. Theme changes switch colours directly with no CSS transitions. |
 | `assets/css/layout.css` | Shell layout: fixed sidebar width variable, content/footer margins, chapter column, cards, error/noscript messages, responsive breakpoint at 860px, collapsed sidebar (`body.sidebar-collapsed`), drawer-open body lock; since T036 the chapter separators, content-card frames and footer rule are pseudo-element lines (`::before`) painted with `background-color`. |
 | `assets/css/sidebar.css` | Sidebar internals: brand, scrollable nav, footer controls, nav groups, topic rows, subtopic lists (collapsible via `max-height`), layout-only sidebar width/transform transitions; since T036 the right edge is `.sidebar::after` (the 1 px border became 1 px of `padding-right`), the brand rule and nav-topic chevron are pseudo-element lines, active states, backdrop, desktop collapse, mobile drawer, reduced-motion resets. Theme colours switch without transitions. |
 | `assets/css/content.css` | Chapter/subtopic/card typography: print button, definitions, formulas (horizontal scroll + paint containment), facts/summary lists, tables, KaTeX sizing, accent class, 520px tweaks; since T036 the table grid lines, formula-unit rules, table-wrap frame and `content-pending` rules are pseudo-element lines painted with `background-color`. Theme colours switch without transitions. |
 | `assets/css/print.css` | Print-only rules (loaded with `media="print"`): white theme, hides screen-only UI, one chapter per job via `body.print-mode`, page breaks, overflow unwrapping, avoid-break rules; since T036 it also hides the pseudo-element lines and restores real table borders. |
+| `assets/css/search.css` | T042 quick search: sidebar trigger, floating blurred palette, radio options, result rows, footer and transient `mark.pr-search-hit` pulse; hiding the trigger when the desktop sidebar is collapsed and print overrides live here/print.css. Theme colours use existing tokens and no colour transitions. |
 | `assets/js/data/topics/topic-01.js` 鈥?`topic-25.js` | 25 syllabus topic data files. Each is pure data registering itself on `window.PR_TOPICS["topic-XX"]`. |
 | `assets/js/data/topics/appendix-practical.js` | Practical-skills appendix data (`appendix-practical`, level `AP`, number `0`, subtopic ids `pa-1`鈥pa-4`). |
 | `assets/js/data/manifest.js` | Fixed order `topic-01`鈥topic-25` + `appendix-practical`; builds `window.PR_MANIFEST` with `order`, `topics`, `navigation` (AS group and A-Level group). Warns for missing registry entries. |
@@ -98,6 +100,7 @@ for every topic, with mathematics typeset by a vendored KaTeX.
 | `assets/js/nav.js` | `window.PR_NAV.fill(manifest)` builds the sidebar markup from the manifest before content rendering; `window.PR_NAV.init(manifest)` wires collapse/drawer controls, deep links, hash routing, scrollspy with rAF coalescing, active-state persistence, a11y attributes and focus handling. |
 | `assets/js/print.js` | `window.PR_PRINT.init()`: delegated chapter Print button handler (`[data-print-chapter]`), `body.print-mode` + `.is-printable`, forces complete rendering before printing, cleanup on `afterprint` and `beforeprint`. |
 | `assets/js/theme.js` | `window.PR_THEME`: theme toggle persistence (`pr:theme`), direct `data-theme` attribute swap, `aria-pressed`/label sync. No fade class, scope collection, timers, listeners or View Transition. |
+| `assets/js/search.js` | T042 `window.PR_SEARCH` (`open`, `close`, `rebuild`): lazy index over the 80 rendered `.subtopic` elements (visible prose and `katex-html`, hidden `katex-mathml` and the separate number excluded), ranked breadcrumb results with original-case snippets, `Jump to` word/section landing, per-character highlight map and `mark.pr-search-hit` lifetime. Initialises from `PR_RENDER.whenComplete`. |
 | `assets/js/main.js` | Boot: theme init -> sidebar markup fill (`PR_NAV.fill`) -> manifest + schema normalization -> `renderAll` -> after completion `nav.init` + `print.init`; error paragraph fallback; removes `no-transition` after two rAFs. |
 | `vendor/katex/` | Vendored KaTeX 0.16.22 (minified JS, auto-render, CSS, fonts, LICENSE). Do not replace with a CDN; offline and `file://` operation depend on it. |
 | `docs/content-schema.md` | Authoritative content contract (fields, block types, math delimiters, ids/anchors, writing rules, prohibited content). |
@@ -116,9 +119,10 @@ Ships with **no `package.json`, no bundler, no build step and no automated test 
 1. The inline `<head>` script reads `localStorage["pr:theme"]` and sets
    `data-theme` on `<html>` before any stylesheet paints (default `dark`).
 2. Stylesheets load; `vendor/katex/katex.min.css` sits between `base.css` and the layout CSS.
+   T042 adds `search.css` after `content.css` and before the print stylesheet.
 3. All body scripts carry `defer`: KaTeX scripts, then `topic-01`鈥topic-25` +
    `appendix-practical`, then `manifest.js`, `schema.js`, `html.js`, `render.js`, `math.js`,
-   `nav.js`, `print.js`, `theme.js`, `main.js`. Deferred scripts download in parallel and
+   `nav.js`, `print.js`, `theme.js`, `search.js`, `main.js`. Deferred scripts download in parallel and
    execute **strictly in that document order** after parsing.
 4. Each topic file registers itself on `window.PR_TOPICS`. Anyone reading a topic file
    must assume the topic files never call the DOM.
@@ -142,7 +146,7 @@ Ships with **no `package.json`, no bundler, no build step and no automated test 
 
 Global registries are frozen objects: `window.PR_TOPICS`, `window.PR_MANIFEST`,
 `window.PR_SCHEMA`, `window.PR_HTML`, `window.PR_MATH`, `window.PR_RENDER`,
-`window.PR_NAV`, `window.PR_PRINT`, `window.PR_THEME`. Do not add new globals unless
+`window.PR_NAV`, `window.PR_PRINT`, `window.PR_THEME`, `window.PR_SEARCH`. Do not add new globals unless
 strictly necessary; keep the `PR_` prefix if you must.
 
 ## 4. Content model and editing rules
@@ -294,6 +298,28 @@ deliberate.
 - Accessibility must be preserved: focus-visible outline, `aria-expanded`/`aria-controls`,
   focus return from the mobile drawer, inert/`aria-hidden` sidebar when the drawer is
   closed, `prefers-reduced-motion` overrides.
+- T042 quick search: `#openSearch` (`.pr-search-trigger`) sits in `.sidebar__inner`
+  after the brand and before `#navigation`, so it folds with the desktop sidebar and
+  travels inside the mobile drawer. The CSS hides it with `body.sidebar-collapsed`
+  on desktop; `/` still opens the palette from that state and from a closed mobile
+  drawer. `search.js` uses a capture-phase document keydown listener: `/` outside
+  INPUT/TEXTAREA/SELECT/contenteditable and Ctrl/Cmd+K open; Escape closes the palette
+  and stops propagation so an open mobile drawer remains open until the next Escape.
+  `ARIA`: trigger `aria-haspopup="dialog"`/`aria-controls="searchOverlay"`/`aria-expanded`;
+  dialog `role="dialog" aria-modal="true" aria-label="Search notes"`; radio group
+  `name="searchJumpMode"` defaults to `word` (Matched word) with `section` (Section start).
+  Input `#searchInput`, results `#searchResults`, empty `#searchEmpty`, live count
+  `#searchTotal`; the footer lists arrows/Esc only (no Enter hint). Enter does nothing.
+  `close()` restores the stored inline body overflow and focuses `lastFocused`.
+- T042 jump behaviour does not call `PR_NAV` internals. Word mode wraps the first
+  normalised hit in a real `<mark class="pr-search-hit">` (Range.extractContents keeps
+  inline/KaTeX structure), scrolls it to about 20% of the viewport height (above the
+  scrollspy reading line, `min(innerHeight * 0.3, 220)`), updates the hash with
+  `history.replaceState`, then removes the mark after 3000 ms. Section mode calls
+  `scrollIntoView({ block: "start" })` on the subtopic and relies on its CSS
+  `scroll-margin-top: var(--anchor-offset)`. Both reduce to `auto` behaviour under
+  `prefers-reduced-motion`. Existing scroll/resize listeners update the active sidebar
+  link after the landing.
 
 ## 8. Theme, print, and storage
 
@@ -316,14 +342,18 @@ deliberate.
   `window.print()`, cleans up on `afterprint`. The browser's own print keeps all chapters
   with page breaks per chapter; the sidebar is hidden. `print.css` overrides tokens to
   white/near-black and unwraps overflow (tables/formulas). `beforeprint` cancels the drawer
-  and forces completion.
+  and forces completion. T042 also hides `.pr-search-trigger`/`.pr-search-overlay` and
+  neutralises a live `mark.pr-search-hit` in print.
 - **localStorage keys:** `pr:theme`, `pr:sidebar-collapsed`, `pr:sidebar-open-chapter`.
   Storage access is always wrapped in try/catch.
 - **DOM flags/classes to know:** `html.no-transition`,
   `html.anchor-jump`, `html[data-pr-boot="complete"]`, `body.sidebar-collapsed`,
   `body.drawer-open`, `body.print-mode`, `.is-printable`, `.is-open`,
   `.is-instant`, `.is-active`, `[data-math-rendered="true"]`, `[data-anchor]`,
-  `[data-toggle]`, `[data-nav-topic]`, `[data-print-chapter]`. The retired
+  `[data-toggle]`, `[data-nav-topic]`, `[data-print-chapter]`. T042 adds
+  `.pr-search-trigger`, `.pr-search-overlay`, `.pr-search-result`, `.is-selected`
+  and `mark.pr-search-hit`; `.katex-mathml` and `.subtopic__number` are excluded
+  from search text, while visible `.katex-html` is included. The retired
   `theme-transition`, `.theme-fade` and `::view-transition-*` no longer exist. A theme
   switch only swaps `data-theme`; no transition, animation or View Transition is created.
 
@@ -338,6 +368,7 @@ deliberate.
 - **Scripts:** new scripts must be classic scripts added to `index.html` **after** the
   code they depend on and before their consumers, with `defer`; keep load order
   self-consistent (KaTeX 鈫?topics 鈫?manifest 鈫?schema/html/render/math 鈫?nav/print/theme 鈫?main).
+  T042 places `search.js` between `theme.js` and `main.js`; it registers its completion callback on `PR_RENDER` before `main.js` starts rendering.
 - **Globals:** only `window.PR_*`; sandbox libraries are not used. Prefer passing data via
   the manifest and closures over querying the DOM repeatedly.
 - **Escaping/safety:** never interpolate raw content into HTML. Use
@@ -398,6 +429,22 @@ server, e.g. `python -m http.server 8000`):
 10. Content checks: every topic passes `PR_SCHEMA.assertTopic` when evaluated in a clean
     context; `summary` has 3鈥? items in completed topics; IDs unique/stable; ASCII only;
     no prohibited content.
+11. Quick search (T042): the sidebar shows `Search notes`; clicking it or pressing `/`
+    outside a text field (also Ctrl/Cmd+K) opens `#searchOverlay` with focus in
+    `#searchInput`, a blur of 8px, `z-index:1000` and body scroll locked. The empty
+    query footer reads `80 entries indexed`. Typing `/` in the input inserts a literal
+    slash and does not retrigger. Results for `physical quantities` lead with unit `1.1`
+    and crumbs `Physical quantities and units` > `Physical quantities`; crumbs carry no
+    numeric prefixes. Query `kg` highlights visible KaTeX output and does not leak
+    `\\mathrm`, annotation text or duplicate MathML. Arrow Up/Down wrap selection;
+    Enter leaves the palette open and scroll unchanged; Esc/backdrop close and focus
+    returns to the trigger. Matched word lands the hit around 180px from the top in a
+    `mark.pr-search-hit` for 3 seconds with the containing sidebar subtopic active;
+    after removal `.katex` stays 1721 and `.katex-error` stays 0. Section start lands
+    the subtopic at its scroll-margin-top (32px at 1440x900). With the desktop sidebar
+    collapsed the trigger hides while `/` still opens; a mobile drawer stays open after
+    the first Esc that closes only the palette. Print emulation hides the trigger and
+    overlay. No console errors, warnings or exceptions.
 
 **Headless Edge CDP tooling** (Windows PowerShell + Microsoft Edge; may require
 `-ExecutionPolicy Bypass`):
@@ -1077,3 +1124,14 @@ row in the Task Log at the top must be updated in the same task.
 - `assets/css/base.css`: removed html/body root background transitions, the `.theme-fade` subtree colour/border transitions and the reduced-motion fade reset. `assets/css/content.css`, `assets/css/layout.css`, `assets/css/sidebar.css`: removed every theme-reactive `color`, `background-color` and `border-color` transition in selectors including sidebar background, chevrons, footer buttons, navigation links, print button, rules and pseudo-lines; removed related reduced-motion resets. Existing pseudo-element lines and transparent borders stay (print fallback geometry), but no longer fade. Layout-only motion and print CSS are untouched.
 - Verification: `node --check assets/js/theme.js`, `node --check assets/js/nav.js`, `node --check assets/js/main.js` and `git diff --check` pass. A one-off headless Edge CDP script (file://, 1440x900 and 390x844, fresh temporary profile) confirmed theme attribute, body/sidebar background, text colour, button state and localStorage update in the same synchronous click; no `.theme-fade` node or class mutation over 30 rAF samples; computed theme transitions `0s`; rapid second click returns; reload restores the stored theme. Counts 26/80/2/26/1721, 0 KaTeX errors, no overflow; desktop console clean; mobile only browser info-level slow-network/font-fallback notices; no errors/warnings/exceptions. A one-off transient `transform` transition in an immediate sample was rechecked separately and absent on click and following frames.
 - Documentation: `docs/performance-optimization.md` gained a T041 current-implementation subsection and marks earlier fade/T036 budgets historical; `Agent.MD` sections 2, 7, 8, 10, 12 updated. No pixel screencast or full measure.ps1 budget was run, and no performance improvement is claimed. Temporary verification scripts were removed.
+
+### T042 - 2026-12-17 - Physics Review quick search
+
+- Added `assets/js/search.js` and `assets/css/search.css`; extended `index.html` with the sidebar `Search notes` trigger, the fixed blurred search dialog (input, Jump to radios, results, empty state, live count) and the new stylesheet/script links. `search.js` sits after `theme.js` and before `main.js`; the page now loads 8 stylesheets and 38 deferred external scripts. No existing JS/CSS architecture, content data, IDs, storage keys or global was changed.
+- Index: lazy build on first open over the 80 rendered `.subtopic` elements. `plainText()` inserts spaces at block boundaries, skips `.katex-mathml`, `.subtopic__number`, script/style/noscript/template/svg/[hidden], and keeps inline elements glued. Each entry holds `id`, `number`, `crumbs: [chapterTitle, subtopicTitle]`, `titleNorm`, original-case `raw` and lowercase `norm`. Results rank title/body matches (top 14), render `.pr-search-unit` (one leading number), `.pr-search-crumb` titles without numbers, and a two-line escaped snippet that highlights every term in original casing.
+- Input and keyboard: trigger click, `/` outside typing targets and Ctrl/Cmd+K open; `/` inside the input inserts normally. The document keydown listener is capture-phase so Escape closes only the overlay and stops before the mobile drawer handler. Arrow Up/Down wrap selection (first Down picks first, Up from none picks last); Enter has no listener and does not jump. Backdrop closes; clicking the panel does not. Open stores `lastFocused` and the inline body overflow, locks body overflow, clears the query and focuses `#searchInput`; close restores overflow, `aria-expanded` and focus. The trigger and overlay are hidden/neutralised in print.
+- Jump: `name="searchJumpMode"` defaults to `word` (Matched word), alternative `section` (Section start). Word mode builds a lowercased text stream with a per-character map to original text nodes, wraps the first hit with `Range.extractContents()` in `<mark class="pr-search-hit">`, scrolls it to about `max(72, min(innerHeight * 0.2, 180))` px from the top, replaces the hash, and clears the mark after 3000 ms. Section mode updates the hash and calls `scrollIntoView({ block: "start" })`; existing CSS scroll margins give the 32 px desktop anchor. Both use auto behaviour under reduced motion. The existing scrollspy then marks the containing `.nav-subtopic-link.is-active`. `window.PR_SEARCH = Object.freeze({ open, close, rebuild })`; `rebuild()` reindexes and rerenders when open. A render-completion callback flips the ready flag before main's nav/print callbacks run. No PR_NAV internals were touched.
+- Styling: trigger is a plain token-driven sidebar control placed after the brand; it hides with the collapsed desktop sidebar and stays in the mobile drawer. Overlay is `position:fixed; z-index:1000` with `backdrop-filter: blur(8px)` and token surface/border/text colours for dark and light; panel is 720 px desktop, fits 390 px mobile. No new theme-colour transitions; only the trigger's opacity/visibility fold transition and the transient mark pulse. `@media (prefers-reduced-motion: reduce)` disables both animations/transitions. Print CSS hides the trigger/overlay and strips mark tint.
+- Documentation: README gained search overview/table rows/section; Agent.MD sections 2, 3, 7, 8, 9 and 10 updated. Task row T042 and this appended entry are the required task log.
+- Verification: `node --check assets/js/search.js` passes; existing `main.js`/`render.js` syntax checks pass; `git diff --check` passes; new JS/CSS are ASCII. Headless Edge (fresh temp profile, CDP, file://, 1440x900 and 390x844) passed 19 logged groups: counts 26 chapters / 80 subtopics / 2 nav groups / 26 topic links / 26 print buttons / 1721 `.katex` / 0 `.katex-error`; click opens with focus in input, `80 entries indexed`, z-index 1000, blur 8px, locked body; literal slash and Esc focus return; `/` and Ctrl+K open; `physical quantities` top result unit `1.1`, crumbs `Physical quantities and units` > `Physical quantities`, snippet marks original case, no numeric crumb prefixes; `kg` found and highlighted inside visible `.katex-html` with no raw TeX/annotation leak; arrows wrap and Enter leaves overlay open with unchanged scroll/hash; dark and light screenshots inspected; `photoelectric` word jump to `t22-2` lands at 180 px with active nav link and pulse, mark fully removed after 3 s, counts unchanged; `kg` math jump to `t01-2` at 180 px and after removal `.katex` 1721 / `.katex-html` 1721 / errors 0; Section start lands `t22-2` at 32 px equal to its scroll margin with active link; desktop collapse hides trigger while `/` still opens; mobile drawer shows the trigger and palette fits 390x844 with no horizontal overflow, first Esc closes only palette (drawer stays open), second closes drawer and returns focus; backdrop vs panel click and Ctrl+K pass; print hides trigger/overlay/sidebar; final zero console warnings/errors/exceptions and zero raw-dollar nodes. Screenshots (dark results, light results, word highlight, mobile, collapsed) were inspected. Not run: full measure.ps1 performance budgets, an HTTP server pass, or any GUI/1x performance claim. Verification harness lives in the OS temp folder, not the repository.
+- Still open: none required for T042. Index is intentionally lazy and assumes rendered content is static after `whenComplete`; future dynamic content changes should call `PR_SEARCH.rebuild()`. No new storage key was introduced.

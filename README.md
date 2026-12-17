@@ -4,17 +4,21 @@ A static, single-page reference for the Cambridge International AS & A Level Phy
 
 The site is deliberately a *reference only*. It contains no exercises, practice questions, worked examples, quizzes, flashcards, self-assessment material or progress tracking, and it never records user data. All interface and content text is English.
 
+Quick search is available from the **Search notes** entry in the sidebar or by pressing `/` (also `Ctrl`/`Cmd` + `K`). It searches the rendered content of every subtopic, shows the syllabus number followed by the chapter and subtopic titles, and can jump either to the section start or to the exact matched word, which is briefly highlighted.
+
 ## What is in the repository
 
 | Path | Purpose |
 | --- | --- |
 | `index.html` | The only page. It loads the stylesheets, KaTeX, the topic data scripts and the view scripts in a fixed order; every body script is deferred, so those files download in parallel and still execute in that order once parsing finishes. |
 | `assets/css/` | Design tokens, base rules, two-column layout, sidebar, content cards and print styles. |
+| `assets/css/search.css` | Sidebar search trigger, floating search palette, result rows and the transient destination highlight. |
 | `assets/js/main.js` | Boot sequence: normalise → render → KaTeX pass → navigation → print. |
 | `assets/js/render.js` | Turns topic data into chapters, subtopics and content cards, and adds the per-chapter Print button. |
 | `assets/js/nav.js` | Builds the sidebar outline, desktop collapse, mobile drawer and scroll tracking. |
 | `assets/js/math.js` | Wraps the KaTeX globals to render display and inline mathematics. |
 | `assets/js/print.js` | Per-chapter printing (the Print button opens the print dialog) and print cleanup. |
+| `assets/js/search.js` | Lazy index over the rendered subtopics and the quick-search palette (`PR_SEARCH`). |
 | `assets/js/html.js` | Shared HTML escaping helper used by the renderer and the sidebar. |
 | `assets/js/data/manifest.js` | Fixed syllabus order (topic 01–25, then the practical appendix), topic lookup and the two navigation groups. |
 | `assets/js/data/schema.js` | Normalisation and validation of the topic data contract. |
@@ -24,6 +28,13 @@ The site is deliberately a *reference only*. It contains no exercises, practice 
 | `.nojekyll` | Keeps GitHub Pages from running Jekyll over the static files. |
 
 There is no build step and no package manager. Every file in the repository is served exactly as it is stored.
+
+## Search
+
+- Click **Search notes** in the sidebar, or press `/` while not typing in a field. `Ctrl`/`Cmd` + `K` works too. The entry folds with the sidebar and the `/` shortcut still works while the sidebar is collapsed; on a phone the entry lives in the Contents drawer.
+- Results are ranked by title and body matches across the rendered text of all 80 subtopics (including visible KaTeX formula text, without indexing the hidden MathML duplicate). Each row starts with the subtopic number once, then the chapter and subtopic titles, then a two-line snippet with original casing and every query term highlighted.
+- **Jump to** offers **Matched word** (the default: scroll the exact hit into the reading area and pulse it for three seconds) and **Section start** (land on the subtopic heading at its normal anchor offset). The jump updates the URL hash and the ordinary scrollspy then marks the active sidebar entry.
+- The Up and Down arrow keys move the selection and wrap at the ends. Clicking a result jumps. `Esc` or clicking the backdrop closes the palette; Enter is intentionally not a jump key. A `/` typed inside the search box is just a slash.
 
 ## Open the site
 

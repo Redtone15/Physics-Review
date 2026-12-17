@@ -25,6 +25,7 @@
     <link rel="stylesheet" href="./assets/css/layout.css">
     <link rel="stylesheet" href="./assets/css/sidebar.css">
     <link rel="stylesheet" href="./assets/css/content.css">
+    <link rel="stylesheet" href="./assets/css/search.css">
     <link rel="stylesheet" href="./assets/css/print.css" media="print">
   </head>
   <body>
@@ -37,6 +38,10 @@
           <span class="sidebar__brand-title">Physics 9702</span>
           <span class="sidebar__brand-meta">2026–2027 syllabus</span>
         </a>
+        <button id="openSearch" class="pr-search-trigger" type="button" aria-haspopup="dialog" aria-controls="searchOverlay" aria-expanded="false">
+          <span class="pr-search-trigger-label">Search notes</span>
+          <kbd class="pr-search-kbd">/</kbd>
+        </button>
         <nav id="navigation" class="sidebar__nav" aria-label="Topics"></nav>
         <div class="sidebar__footer">
           <button id="sidebar-collapse" class="sidebar-collapse" type="button" aria-controls="sidebar" aria-expanded="true">Hide contents</button>
@@ -54,6 +59,28 @@
     <noscript>
       <p class="noscript-message">JavaScript is required to display this syllabus reference.</p>
     </noscript>
+
+    <div class="pr-search-overlay" id="searchOverlay" hidden>
+      <div class="pr-search-panel" role="dialog" aria-modal="true" aria-label="Search notes">
+        <div class="pr-search-bar">
+          <span class="pr-search-caret" aria-hidden="true">/</span>
+          <input class="pr-search-input" id="searchInput" type="search" placeholder="Search topics, definitions, formulas and tables..." autocomplete="off" spellcheck="false" aria-label="Search the notes">
+          <kbd class="pr-search-kbd">esc</kbd>
+        </div>
+        <div class="pr-search-options" role="radiogroup" aria-label="Jump destination">
+          <span class="pr-search-options-label" aria-hidden="true">Jump to</span>
+          <label class="pr-search-option"><input type="radio" name="searchJumpMode" value="word" checked><span>Matched word</span></label>
+          <label class="pr-search-option"><input type="radio" name="searchJumpMode" value="section"><span>Section start</span></label>
+        </div>
+        <div class="pr-search-results" id="searchResults"></div>
+        <div class="pr-search-empty" id="searchEmpty" hidden>No matches. Try a shorter term or a different spelling.</div>
+        <div class="pr-search-foot">
+          <span><kbd class="pr-search-kbd">&uarr;</kbd><kbd class="pr-search-kbd">&darr;</kbd> select</span>
+          <span><kbd class="pr-search-kbd">esc</kbd> close</span>
+          <span id="searchTotal" aria-live="polite"></span>
+        </div>
+      </div>
+    </div>
 
     <!--
       Every script in the body is deferred. Deferred scripts download in parallel
@@ -102,6 +129,7 @@
     <script defer src="./assets/js/nav.js"></script>
     <script defer src="./assets/js/print.js"></script>
     <script defer src="./assets/js/theme.js"></script>
+    <script defer src="./assets/js/search.js"></script>
     <script defer src="./assets/js/main.js"></script>
   </body>
 </html>
