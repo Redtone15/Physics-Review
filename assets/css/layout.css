@@ -33,11 +33,25 @@ body {
 .chapter + .chapter {
   margin-top: var(--s8);
   padding-top: var(--s8);
-  border-top: 1px solid var(--line);
+  /* The visible rule is drawn by the following chapter header's ::before;
+     the real border keeps its 1px width, transparent (T36). */
+  border-top: 1px solid transparent;
 }
 
 .chapter__header {
+  position: relative;
   margin-bottom: var(--s7);
+}
+
+.chapter + .chapter > .chapter__header::before {
+  position: absolute;
+  top: calc(-1 * var(--s8) - 1px);
+  right: 0;
+  left: 0;
+  height: 1px;
+  background-color: var(--line);
+  content: "";
+  pointer-events: none;
 }
 
 .chapter__body {
@@ -56,18 +70,48 @@ body {
 }
 
 .content-card {
+  position: relative;
   min-width: 0;
   padding: var(--s5);
-  border: 1px solid var(--line);
+  /* The visible frame is a masked pseudo-element painted with background-color
+     (T36). The real border keeps its width, transparent, so layout and print
+     geometry stay unchanged. */
+  border: 1px solid transparent;
   border-radius: var(--s2);
   background: var(--surface);
 }
 
+.content-card::before {
+  position: absolute;
+  inset: -1px;
+  padding: 1px;
+  border-radius: inherit;
+  background-color: var(--line);
+  content: "";
+  pointer-events: none;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
 .site-footer {
+  position: relative;
   padding: var(--s6) var(--shell-gutter) var(--s7);
-  border-top: 1px solid var(--line);
+  border-top: 1px solid transparent;
   color: var(--fg-dim);
   font-size: var(--fs-small);
+}
+
+.site-footer::before {
+  position: absolute;
+  top: -1px;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background-color: var(--line);
+  content: "";
+  pointer-events: none;
 }
 
 .site-footer p,

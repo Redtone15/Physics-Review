@@ -76,18 +76,9 @@
     },
   ];
 
-  function getTopic(id) {
-    var found = null;
-    topics.forEach(function (topic) {
-      if (!found && topic.id === id) found = topic;
-    });
-    return found;
-  }
-
   window.PR_MANIFEST = Object.freeze({
     order: Object.freeze(ORDER.slice()),
     topics: Object.freeze(topics),
     navigation: Object.freeze(navigation),
-    getTopic: getTopic,
   });
 })();

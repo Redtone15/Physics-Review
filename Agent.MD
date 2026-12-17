@@ -21,7 +21,19 @@ Newest entry first. Update your row at the start and again when the task ends.
 
 | ID | Date (Asia/Hong_Kong) | Status | Task | Files touched | Verification | Follow-ups |
 | --- | --- | --- | --- | --- | --- | --- |
-| T031 | 2026-12-16 | Done | Close T28 blockers: delete the misplaced root file, align docs and Agent.MD with the live27 tree and the strict pixel30 evidence, record post-edit docs hashes in the manifest, and fill the missing rows/EOT entries. | `docs/performance-optimization.md`, `Agent.MD`, `docs/evidence/perf-theme-live27-manifest.json`, `docs/evidence/perf-theme-pixel30.json` | Misplaced `System.Collections.Specialized.OrderedDictionary` deleted; `git status` now only evidence-class untracked files. Docs current table = live27 + pixel30 set; T27 border claim corrected to pixel30 fail (table grid nearZeroFrames 1/maxInvertedMs 301, sidebar edge 295); Agent.MD T026/T021c/T023b/T027 rows relabelled; section 12 uses live27 medians 1187/1150 vs instant 1050/1129; manifest records docs/Agent.MD captured-vs-current hashes; T024/T028 rows and five EOT entries added. | Pixel double-click mid-fade retarget still unverified; GUI/1x unmeasured; T033 interpolable border experiment pending. |
+| T041 | 2026-12-17 | Done | Instant theme switch (owner task): remove the scoped theme fade and every theme-reactive colour transition so light/dark is a direct hard switch. | `assets/js/theme.js`, `assets/css/base.css`, `assets/css/content.css`, `assets/css/layout.css`, `assets/css/sidebar.css`, `docs/performance-optimization.md`, `Agent.MD` | Headless Edge file:// at 1440x900 and 390x844: theme attribute, backgrounds, text colours and button state switch synchronously; 30 rAF frames show no `.theme-fade` nodes or class mutations; computed element/pseudo colour transitions are all `0s`; rapid toggle returns to original theme; persistence reload passes; counts 26/80/2/26/1721, zero KaTeX errors, no overflow, no console errors or warnings (mobile info-level font-fallback notices only); `node --check` and `git diff --check` pass. No pixel capture or full measure.ps1/T15 budget. | None. |
+| T040 | 2026-12-17 | Done | Documentation closeout (T40, doc-writer): correct the performance-guide drift and record T036/T037/T038/T039 plus reconstructed T029/T030/T032/T033/T034/T035. | `Agent.MD`, `docs/performance-optimization.md` | content-visibility/anchor-jump claims removed, line numbers re-derived from the final files, T033 pending fixed, old budgets labelled historical, sidebar wording fixed, section 8 and section 12 updated, HEAD corrected to 9e030f9. | T15 budget for the final tree still open; the T036 coverage follow-up finished and its final evidence is recorded here. |
+| T038 | 2026-12-17 | Done | Simplification item 2 (T38, simplifier): merge `.sidebar__inner` into the single `visibleScopes()` selector. | `assets/js/theme.js` | Scope sets before/after equal at 1440x900 and 390x844 (top/mid/bottom, reduced motion); quick double-click returns cleanly; console 0; counts unchanged; no pixel recapture. | None. |
+| T036 | 2026-12-17 | Done | Border fade fix (T36, theme-dev): paint sampled 1 px rules with pseudo-elements and `background-color` transitions. | `assets/css/content.css`, `assets/css/layout.css`, `assets/css/sidebar.css`, `assets/css/print.css`, `docs/evidence/perf-theme-border-fade-2026-12-17.json`, `docs/evidence/perf-theme-border-fade-final-2026-12-17.json` | 1440x900 and 390x844: 18 intermediate frames for table/sidebar/formula/brand/footer/mobile lines, 21 for the chevron arms, 19 for the chapter separator; geometry stable; console 0; no View Transition; reduced motion instant; print restores real borders. T15 budget not re-measured; content-pending 0 nodes; double-click path still untested. | Coverage follow-up (`task_mxr0f0di1a89on`) completed; final evidence `perf-theme-border-fade-final-2026-12-17.json` (1440x900 + 390x844); T15 budget still not re-measured. |
+| T039 | 2026-12-17 | Done | Initial-load sidebar fix (T39, simplifier): fill the sidebar markup before content rendering. | `assets/js/nav.js`, `assets/js/main.js` | `PR_NAV.fill` builds `navigationMarkup` before `renderAll`; `init()` fallback; collapsed/mobile state applied early; navFirst median 205 ms vs 12563 ms at 4x 1440x900, 196.8 vs 8550 ms at 390x844, 197 vs 1001 ms at 1x; final nav markup byte-identical; counts 26/80/2/26/1721, console 0. | Full measure.ps1 budget not run; GUI pixel not captured; 4x rendering long-task noise. |
+| T037 | 2026-12-17 | Done | Simplification items 4/5/6 (T37, simplifier): fix the stale nav comment; remove the unused `getTopic` export; keep `PR_SCHEMA.blockTypes` with a comment. | `assets/js/nav.js`, `assets/js/data/manifest.js`, `assets/js/data/schema.js` | `node --check` passes; `PR_MANIFEST` keys are `order`/`topics`/`navigation`; `blockTypes` values p/def/formula/facts/table; git diff only those three files. | Items 1/3/7 deferred and item 8 not adopted (see EOT). |
+| T032 | 2026-12-17 | Blocked | Previous-round documentation closeout (Agent.MD and performance guide) for the T033/T035 work. | none | Task created but never executed; no files changed. | Superseded by T040; reconstructed from sidecar. |
+| T035 | 2026-12-16 | Done | T35 revert: remove the unverified T033 box-shadow separator experiment and restore the live27 build. | `assets/css/content.css`, `assets/css/base.css` | Four files byte-identical to live27 (`theme.js` `61284e50...`, `sidebar.css` `870dcc06...`, `content.css` `2da404dd...`, `base.css` `cf4d0cc1...`), confirmed by the Lead's hashes. | Not delivered; reconstructed from the previous team's sidecar records. |
+| T034 | 2026-12-16 | Blocked | T34 pixel re-test of the T033 box-shadow experiment plus rAF-chain mid-fade double-click and sidebar-sync checks. | none | Aborted before capture; no evidence produced. | Superseded by the T035 decision; reconstructed from sidecar. |
+| T033 | 2026-12-16 | Done | T33 experiment A: table separators from `border-bottom` to `box-shadow: inset`, and add `box-shadow` to the fade transition. | `assets/css/content.css`, `assets/css/base.css` (reverted by T035) | Implemented, never pixel-verified (T034 aborted), so no pixel/geometry evidence. | Reverted by T035; reconstructed from sidecar. |
+| T030 | 2026-12-16 | Done | T30 pixel verification (fresh Edge process/profile per phase, PNG full-resolution screencast with per-frame ack, 1x CPU): sidebar sync / double-click / border contrast. | `docs/evidence/perf-theme-pixel30.json`, six `perf-theme-pixel30-*.png` | Sidebar sync PASS (24 frames, 13 intermediate, maxDelta 0.003); double-click PARTIAL (second click at 480 ms, flashReversalFrames 0); border FAIL (table grid nearZeroFrames 1, crossings 1, maxInvertedMs 301, borderIntermediateFrames 0; sidebar edge nearZeroFrames 0, maxInvertedMs 295); control page interpolated a synthetic 80 ms border. | Border finding led to T033/T035 and T036; mid-fade double-click still unverified. Reconstructed from sidecar. |
+| T029 | 2026-12-16 | Blocked | T29 first pixel capture attempt (1x screencast): sidebar sync, double-click, border contrast. | `docs/evidence/perf-theme-pixel29.json`, `perf-theme-pixel29c.json`, `perf-theme-pixel29-single.json` | Screencast aborted after 3 frames (CDP socket close); no pixel verdict; `status: partial_capture_fail`, `doubleClickPixelVerified: false`, `borderNew: null`. | Retried as T030; partial files kept as historical. Reconstructed from sidecar. |
+| T031 | 2026-12-16 | Done | Close T28 blockers: delete the misplaced root file, align docs and Agent.MD with the live27 tree and the strict pixel30 evidence, record post-edit docs hashes in the manifest, and fill the missing rows/EOT entries. | `docs/performance-optimization.md`, `Agent.MD`, `docs/evidence/perf-theme-live27-manifest.json`, `docs/evidence/perf-theme-pixel30.json` | Misplaced `System.Collections.Specialized.OrderedDictionary` deleted; `git status` now only evidence-class untracked files. Docs current table = live27 + pixel30 set; T27 border claim corrected to pixel30 fail (table grid nearZeroFrames 1/maxInvertedMs 301, sidebar edge 295); Agent.MD T026/T021c/T023b/T027 rows relabelled; section 12 uses live27 medians 1187/1150 vs instant 1050/1129; manifest records docs/Agent.MD captured-vs-current hashes; T024/T028 rows and five EOT entries added. | Pixel double-click mid-fade retarget still unverified; GUI/1x unmeasured; T033 box-shadow experiment tried and reverted by T035; T036 later replaced the sampled 1 px rules. |
 | T028 | 2026-12-16 | Done | Read-only final review (T28): flagged 12 documentation/provenance blockers after T27. | `Agent.MD`, `docs/performance-optimization.md`, evidence files | Blockers listed in the T31 mapping table and all closed; key ones: stale current table, row-mean border pass, sparse computed border pass, pre-T25 medians in section 12, missing post-edit docs hashes, misplaced root file, missing T024/T028 rows and five EOT entries. | Closed by T031. |
 | T024 | 2026-12-16 | Done | Read-only review that produced the blocker list later tracked as T28 (owner log reconstructed by perf-evidence). | `Agent.MD`, `docs/performance-optimization.md`, evidence files | Findings referenced by the T31 mapping table; all closed. | Row reconstructed from task context; owner log unavailable. |
 | T027 | 2026-12-16 | Done | Provenance correction after T25: recapture the live tree, re-run budget and special checks, update manifests/docs tracked hashes, and add the missing owner rows. | `docs/evidence/perf-theme-live27-manifest.json` (new), `docs/evidence/perf-theme-live27-1440x900.json` / `-390x844.json` (new), `docs/evidence/perf-theme-live27-instant-1440x900.json` / `-390x844.json` (new), `docs/evidence/perf-theme-live27-special.json` (new), `docs/evidence/perf-theme-live27-comparison.json` (new), `docs/performance-optimization.md`, `Agent.MD` | Guard asserts live==snapshot and records `theme.js` `61284e50...`, `sidebar.css` `870dcc06...`, `content.css` `2da404dd...`, `base.css` `cf4d0cc1...`; the snapshot grep confirms the three T25 markers. Budget pass on the new tree: extras 137/110/0.181 s (1440x900) and 21/-60/0.082 s (390x844); both viewports `status=ok`, console 0, counts 26/80/2/26/1721, `#content` sha `cdb09352...`, `trackedSources` equal to live. Special checks: T030 strict pixel evidence - sidebar/content sync pass (13 intermediate frames, maxDelta 0.003), double-click partial (flashReversalFrames 0, verified false, second click dispatched at 480 ms), border fail (primary table grid: nearZeroFrames 1, crossings 1, maxInvertedMs 301, borderIntermediateFrames 0; sidebar right edge maxInvertedMs 295); the computed nearZero 0/maxInverted 2 numbers are lower bounds only. | Older `perf-theme-shipped-*`, `shipped2-*` and `instant-check*` are now historical (their trackedSources are pre-T25); GUI/1x and pixel double-click/sync remain unmeasured. |
@@ -31,7 +43,7 @@ Newest entry first. Update your row at the start and again when the task ends.
 | T020 | 2026-12-16 | Done | Scope extension (owner task): `visibleScopes` now includes `.chapter-summary` and `.site-footer`, so their text and borders fade instead of switching instantly. | `assets/js/theme.js` | Markers confirmed in the T027 snapshot; evidence in T023b/T027. | None. |
 | T016 | 2026-12-16 | Done | Post-budget comment pass (owner task): after the T15 pass/L0 decision, only two comments were added explaining the 200 ms CSS duration versus the 220 ms clear margin. | `assets/js/theme.js` | T15 verdict pass/L0; comments only, behaviour measured by T015/T023b. | None. |
 | T026 | 2026-12-16 | Done | Final closeout (T26): budget transparency across both shipped rounds, double-click/sidebar-sync/border special tests, docs and Agent.MD fill-in, provenance cleanup and evidence index. | `docs/evidence/perf-theme-interaction-special.json` (new), `docs/evidence/perf-theme-border-special.json` (new), `docs/evidence/perf-theme-shipped-comparison.json` (updated `budgetTransparency`), `docs/performance-optimization.md`, `Agent.MD` | Both rounds recorded: round 1 fails two budget cells (1440 longest task +518 ms, 390 maxGap +479 ms); round 2 passes all six (279/157/0.287 and 67/19/0.158) and is quoted only as the complete paired window, not as a post-hoc pass. Bad controls recorded (`perf-theme-instant-check2-390x844.json` harness-unavailable; first round-2 instant 1440 attempt failed then retried). Border special (row-mean method): nearZeroFrames=2, crossings=1, maxInvertedMs=150; invalidated by T030 isolated 1 px evidence (table grid 1/1/301, sidebar edge maxInvertedMs 295; fail). Double-click: final state returns to the original theme with 0 fade scopes, `flashBackObserved:false` (state-level only). Sidebar/content share the same scope and transition list. | Visual flash/sidebar pixel sync are state-level only; GUI/1x unmeasured. `%TEMP%` cleaned after hashing. |
-| T023b | 2026-12-16 | Done | Final shipped verification (T23b): border pixel recheck after T21b, shipped-tree measurement at both viewports, docs/Agent.MD final pass, evidence provenance, unused-file cleanup and evidence index. | `docs/evidence/perf-theme-shipped-manifest.json` (new), `docs/evidence/perf-theme-shipped-1440x900.json` / `-390x844.json` (new, round 1), `docs/evidence/perf-theme-shipped2-1440x900.json` / `-390x844.json` (new, quoted round 2), `docs/evidence/perf-theme-instant-check2-1440x900.json` (new), `docs/evidence/perf-theme-instant-check-390x844.json` (new), `docs/evidence/perf-theme-shipped-comparison.json` (new), `docs/evidence/perf-theme-shipped-content-equivalence.json` (new), `docs/evidence/perf-theme-border-diagnosis-after.json` (new; intermediate PNG frames deleted after analysis), `docs/performance-optimization.md`, `Agent.MD` | Shipped evidence status `ok`, zero console entries, counts 26/80/2/26/1721, `#content` sha `cdb09352...`, `trackedSources` equal to the live `theme.js`/`base.css`; T15 budget extras 279 ms / 157 ms / 0.287 s (1440x900) and 67 ms / 19 ms / 0.158 s (390x844) - all inside 400/400/0.50. Border recheck (row-mean method): 24 frames, 18 intermediate; later invalidated by T030 strict 1 px column (the border snaps after the surface fade with 0 intermediate border frames). footer is in scope when visible; the sidebar panel uses its own `sidebar.css` transition list rather than `.theme-fade`. Marker-free equivalence `33471c50...` true. | %TEMP% snapshots/scripts removed after hashing; two shipped rounds documented; GUI/1x remains unmeasured. |
+| T023b | 2026-12-16 | Done | Final shipped verification (T23b): border pixel recheck after T21b, shipped-tree measurement at both viewports, docs/Agent.MD final pass, evidence provenance, unused-file cleanup and evidence index. | `docs/evidence/perf-theme-shipped-manifest.json` (new), `docs/evidence/perf-theme-shipped-1440x900.json` / `-390x844.json` (new, round 1), `docs/evidence/perf-theme-shipped2-1440x900.json` / `-390x844.json` (new, quoted round 2), `docs/evidence/perf-theme-instant-check2-1440x900.json` (new), `docs/evidence/perf-theme-instant-check-390x844.json` (new), `docs/evidence/perf-theme-shipped-comparison.json` (new), `docs/evidence/perf-theme-shipped-content-equivalence.json` (new), `docs/evidence/perf-theme-border-diagnosis-after.json` (new; intermediate PNG frames deleted after analysis), `docs/performance-optimization.md`, `Agent.MD` | Shipped evidence status `ok`, zero console entries, counts 26/80/2/26/1721, `#content` sha `cdb09352...`, `trackedSources` equal to the live `theme.js`/`base.css`; T15 budget extras 279 ms / 157 ms / 0.287 s (1440x900) and 67 ms / 19 ms / 0.158 s (390x844) - all inside 400/400/0.50. Border recheck (row-mean method): 24 frames, 18 intermediate; later invalidated by T030 strict 1 px column (the border snaps after the surface fade with 0 intermediate border frames). footer is in scope when visible; the sidebar panel has its own `sidebar.css` transition list and also receives `.theme-fade` on `.sidebar__inner`. Marker-free equivalence `33471c50...` true. | %TEMP% snapshots/scripts removed after hashing; two shipped rounds documented; GUI/1x remains unmeasured. |
 | T021b | 2026-12-16 | Done | Table/border contrast fix (T21b, theme-dev): 200 ms surface fade with 80 ms ease-out borders, transitionend-driven class lifetime, footer/sidebar scopes. | `assets/js/theme.js`, `assets/css/base.css` | `theme.js` listens for `transitionend` only (transitioncancel deliberately not listened for), clears one frame later with a 400 ms safety timer; `base.css` uses per-property longhands (`transition-duration: 200ms, 200ms, 80ms`) and a double class to outrank element-level transitions. Guard recorded in `perf-theme-live27-manifest.json`; measured by T027. | None; the shipped fade is re-measured in T023b. |
 | T019c | 2026-12-16 | Done | Table/border jump diagnosis (T19c): per-element transition properties, border colour time series and pixel frames, no product change. | `docs/evidence/perf-theme-border-diagnosis.json` (new; intermediate PNG frames deleted after analysis) | Found the border/background contrast crossing zero (+10.5 to -32.0) while ~2.5k concurrent transitions rendered the 200 ms fade in about two visible frames; ranked fixes (drop border-color, animate colour via inheritance, lifecycle-driven class clear). Applied by T021b. | Superseded by the T021b fix and the T023b recheck. |
 | T015 | 2026-12-16 | Done | Fade budget measurement (T15): same-session fade versus instant comparison at both viewports against a pre-registered 400 ms budget, with an animation-count probe added to the harness. | `tools/perf/measure.ps1`, `docs/evidence/perf-theme-fade-decision.json` (new), `docs/evidence/perf-theme-fade-manifest.json` (new), `docs/evidence/perf-theme-fade-1440x900.json` (new), `docs/evidence/perf-theme-fade-390x844.json` (new), `docs/evidence/perf-theme-instantbuild-1440x900.json` (new), `docs/evidence/perf-theme-instantbuild-390x844.json` (new), `docs/performance-optimization.md`, `Agent.MD` | Rule sha256 `8ad1713d...` written before measurement and re-verified at decision time. Verdict `pass`, level `L0`: the fade adds +212/+150 ms `frames.maxGapMs`, +204/+230 ms `longTasksDuringTheme.maxMs` and +0.21/+0.20 s `delta.RecalcStyleDuration`, inside the 400 ms / 400 ms / 0.50 s budget. Both arms `status=ok`, zero console entries, counts 26/80/2/26/1721, `#content` sha `cdb09352...` in every run; `themeAnimations.maxCount` is 1026/878 (fade) versus 163/160 (instant). One diagnostic gate was amended and disclosed. | Measured build is `theme.js` `b4531eaa...`; the live tree moved to `theme.js` `3cf6a595...` after the capture, so the border fix and a final re-measure must re-run this rule on the live build. Keeping the fade is a visual decision for the Lead; GUI/1x is unmeasured. |
@@ -71,27 +83,27 @@ for every topic, with mathematics typeset by a vendored KaTeX.
 | --- | --- |
 | `index.html` | The only page: head theme guard, shell markup (sidebar toggle, backdrop, sidebar, `#content`, footer, noscript), 7 stylesheets and 37 deferred classic scripts in fixed order. |
 | `assets/css/tokens.css` | Design tokens: dark defaults on `:root`, light overrides on `html[data-theme="light"]`, spacing scale, fonts, sizes, `--sidebar-width`, `--anchor-offset`, `--read-max`. |
-| `assets/css/base.css` | Reset, base typography, link/button rules, focus ring, selection, reduced-motion overrides, scoped theme fade (200 ms surfaces, 80 ms ease-out borders; `html`/`body` plus the `.theme-fade` subtree) with reduced-motion `transition: none`, first-paint `no-transition`. |
-| `assets/css/layout.css` | Shell layout: fixed sidebar width variable, content/footer margins, chapter column, cards, error/noscript messages, responsive breakpoint at 860px, collapsed sidebar (`body.sidebar-collapsed`), drawer-open body lock. |
-| `assets/css/sidebar.css` | Sidebar internals: brand, scrollable nav, footer controls, nav groups, topic rows, subtopic lists (collapsible via `max-height`), sidebar background 200 ms and `border-right` 80 ms theme fade, active states, backdrop, desktop collapse, mobile drawer, reduced-motion resets. |
-| `assets/css/content.css` | Chapter/subtopic/card typography: print button (with reduced-motion transition suppression), definitions, formulas (horizontal scroll + paint containment), facts/summary lists, tables, KaTeX sizing, accent class, 520px tweaks. |
-| `assets/css/print.css` | Print-only rules (loaded with `media="print"`): white theme, hides screen-only UI, one chapter per job via `body.print-mode`, page breaks, overflow unwrapping, avoid-break rules. |
+| `assets/css/base.css` | Reset, base typography, link/button rules, focus ring, selection, reduced-motion overrides, first-paint `no-transition`. Theme changes switch colours directly with no CSS transitions. |
+| `assets/css/layout.css` | Shell layout: fixed sidebar width variable, content/footer margins, chapter column, cards, error/noscript messages, responsive breakpoint at 860px, collapsed sidebar (`body.sidebar-collapsed`), drawer-open body lock; since T036 the chapter separators, content-card frames and footer rule are pseudo-element lines (`::before`) painted with `background-color`. |
+| `assets/css/sidebar.css` | Sidebar internals: brand, scrollable nav, footer controls, nav groups, topic rows, subtopic lists (collapsible via `max-height`), layout-only sidebar width/transform transitions; since T036 the right edge is `.sidebar::after` (the 1 px border became 1 px of `padding-right`), the brand rule and nav-topic chevron are pseudo-element lines, active states, backdrop, desktop collapse, mobile drawer, reduced-motion resets. Theme colours switch without transitions. |
+| `assets/css/content.css` | Chapter/subtopic/card typography: print button, definitions, formulas (horizontal scroll + paint containment), facts/summary lists, tables, KaTeX sizing, accent class, 520px tweaks; since T036 the table grid lines, formula-unit rules, table-wrap frame and `content-pending` rules are pseudo-element lines painted with `background-color`. Theme colours switch without transitions. |
+| `assets/css/print.css` | Print-only rules (loaded with `media="print"`): white theme, hides screen-only UI, one chapter per job via `body.print-mode`, page breaks, overflow unwrapping, avoid-break rules; since T036 it also hides the pseudo-element lines and restores real table borders. |
 | `assets/js/data/topics/topic-01.js` 鈥?`topic-25.js` | 25 syllabus topic data files. Each is pure data registering itself on `window.PR_TOPICS["topic-XX"]`. |
 | `assets/js/data/topics/appendix-practical.js` | Practical-skills appendix data (`appendix-practical`, level `AP`, number `0`, subtopic ids `pa-1`鈥pa-4`). |
-| `assets/js/data/manifest.js` | Fixed order `topic-01`鈥topic-25` + `appendix-practical`; builds `window.PR_MANIFEST` with `order`, `topics`, `navigation` (AS group and A-Level group), `getTopic`. Warns for missing registry entries. |
-| `assets/js/data/schema.js` | `window.PR_SCHEMA`: `normalizeTopic` (render-safe copy, never mutates source), `assertTopic` (dev validator, no DOM), `blockTypes`. |
+| `assets/js/data/manifest.js` | Fixed order `topic-01`鈥topic-25` + `appendix-practical`; builds `window.PR_MANIFEST` with `order`, `topics`, `navigation` (AS group and A-Level group). Warns for missing registry entries. |
+| `assets/js/data/schema.js` | `window.PR_SCHEMA`: `normalizeTopic` (render-safe copy, never mutates source), `assertTopic` (dev validator, no DOM), `blockTypes` (documented registry member; no page script reads it). |
 | `assets/js/html.js` | `window.PR_HTML.escapeHtml(value)` 鈥?the one escaping helper (`& < > " '`). Mandatory before interpolating text into markup. |
 | `assets/js/render.js` | `window.PR_RENDER`: topic 鈫?chapter/subtopic/card DOM, per-chapter Print button, chunked async rendering, deep-link chapter ordering, readiness API (`renderAll`, `whenComplete`, `isComplete`, `forceComplete`). |
 | `assets/js/math.js` | `window.PR_MATH`: `renderTex(tex, displayMode)` (KaTeX string generation with a bounded 512-entry memo cache) and `renderMathIn(element)` (KaTeX auto-render pass with `data-math-rendered` guard). |
-| `assets/js/nav.js` | `window.PR_NAV.init(manifest)`: builds the sidebar, collapse/drawer controls, deep links, hash routing, scrollspy with rAF coalescing, active-state persistence, a11y attributes, focus handling. |
+| `assets/js/nav.js` | `window.PR_NAV.fill(manifest)` builds the sidebar markup from the manifest before content rendering; `window.PR_NAV.init(manifest)` wires collapse/drawer controls, deep links, hash routing, scrollspy with rAF coalescing, active-state persistence, a11y attributes and focus handling. |
 | `assets/js/print.js` | `window.PR_PRINT.init()`: delegated chapter Print button handler (`[data-print-chapter]`), `body.print-mode` + `.is-printable`, forces complete rendering before printing, cleanup on `afterprint` and `beforeprint`. |
-| `assets/js/theme.js` | `window.PR_THEME`: theme toggle persistence (`pr:theme`), `data-theme` attribute, `aria-pressed`/label sync, a `.theme-fade` class on visible subtopic/header/summary/footer/sidebar scopes, cleared on the first scope-level `transitionend` plus one frame with a 400 ms safety timeout; offscreen and reduced-motion switches are instant; no View Transition. |
-| `assets/js/main.js` | Boot: theme init 鈫?manifest + schema normalization 鈫?`renderAll` 鈫?after completion `nav.init` + `print.init`; error paragraph fallback; removes `no-transition` after two rAFs. |
+| `assets/js/theme.js` | `window.PR_THEME`: theme toggle persistence (`pr:theme`), direct `data-theme` attribute swap, `aria-pressed`/label sync. No fade class, scope collection, timers, listeners or View Transition. |
+| `assets/js/main.js` | Boot: theme init -> sidebar markup fill (`PR_NAV.fill`) -> manifest + schema normalization -> `renderAll` -> after completion `nav.init` + `print.init`; error paragraph fallback; removes `no-transition` after two rAFs. |
 | `vendor/katex/` | Vendored KaTeX 0.16.22 (minified JS, auto-render, CSS, fonts, LICENSE). Do not replace with a CDN; offline and `file://` operation depend on it. |
 | `docs/content-schema.md` | Authoritative content contract (fields, block types, math delimiters, ids/anchors, writing rules, prohibited content). |
 | `docs/review-report.md` | Historical review: ES-module 鈫?classic-script conversion, numbering normalisation, owner rewrite of topics 16鈥?9, verification counts, remaining issues from that time. |
 | `docs/performance-optimization.md` | Performance guide: where time goes, how to measure, what was applied (rounds 1 and 2), what is unresolved, allowed constraints, reproduction commands. |
-| `docs/evidence/` | Browser evidence JSON and PNG screenshots (verification log, perf before/after, anchors, theme, sidebar, scroll, chapter order). Round 3 added the `perf-theme-*` set tied to the before/after theme snapshots. These are snapshots tied to a specific tree; they are not a live test suite. |
+| `docs/evidence/` | Browser evidence JSON and PNG screenshots (verification log, perf before/after, anchors, theme, sidebar, scroll, chapter order). Round 3 added the `perf-theme-*` set tied to the before/after theme snapshots; T036 (2026-12-17) added `perf-theme-border-fade-2026-12-17.json`, and its coverage follow-up added `perf-theme-border-fade-final-2026-12-17.json`. These are snapshots tied to a specific tree; they are not a live test suite. |
 | `tools/perf/measure.ps1` | Headless-Edge CDP harness: boots the page, waits for `PR_RENDER.whenComplete()`, captures boot/scroll/interaction CDP metric deltas and normalized HTML fingerprints. Windows PowerShell + Microsoft Edge. |
 | `tools/perf/verify-content-equivalence.ps1` | Two-URL CDP comparison of `#content` after removing `data-math-rendered` attributes. |
 | `.nojekyll` | Must stay at the repository root for GitHub Pages. |
@@ -116,15 +128,17 @@ Ships with **no `package.json`, no bundler, no build step and no automated test 
 6. `main.js` starts (immediately if `document.readyState !== "loading"`, else on
    `DOMContentLoaded`):
    - `PR_THEME.init()`;
+   - `PR_NAV.fill(PR_MANIFEST)` builds the sidebar markup from the manifest (T039);
    - `PR_SCHEMA.normalizeTopic()` for every manifest topic;
    - `PR_RENDER.renderAll(normalized)`;
-   - `PR_RENDER.whenComplete(...)` 鈫?`PR_NAV.init(PR_MANIFEST)` and `PR_PRINT.init()`;
+   - `PR_RENDER.whenComplete(...)` -> `PR_NAV.init(PR_MANIFEST)` and `PR_PRINT.init()`;
    - removes `no-transition` from `<html>` after two animation frames.
 7. `renderAll` builds chapters **in chunks** (see below), typesetting math as each piece is
    inserted, and finally sets `document.documentElement.dataset.prBoot = "complete"` and
    drains `whenComplete` callbacks.
-8. Navigation builds its markup from `PR_MANIFEST` data (not from the rendered content),
-   then connects scroll/hash/click handling. Print uses event delegation inside `#content`.
+8. Navigation markup is already built from `PR_MANIFEST` data before rendering starts
+   (not from the rendered content); `PR_NAV.init` then connects scroll/hash/click handling.
+   Print uses event delegation inside `#content`.
 
 Global registries are frozen objects: `window.PR_TOPICS`, `window.PR_MANIFEST`,
 `window.PR_SCHEMA`, `window.PR_HTML`, `window.PR_MATH`, `window.PR_RENDER`,
@@ -246,7 +260,7 @@ deliberate.
 
 - Sidebar markup is built by `nav.js` from `PR_MANIFEST.navigation` and topic subtopics:
   `section.nav-group` 鈫?`h2.nav-group__label` 鈫?`ol` 鈫?`li.nav-topic` rows with a chapter
-  link and a toggle button (only when subtopics exist) plus `ol.nav-subtopics`.
+  link and a toggle button (only when subtopics exist) plus `ol.nav-subtopics`. The markup is filled before rendering by `PR_NAV.fill` (called from `main.js`); `PR_NAV.init` wires the behaviour after rendering completes.
 - Breakpoints: desktop **> 860px** shows the sidebar with a desktop collapse control
   (`body.sidebar-collapsed`, width shrinks to `--s8`, brand/nav hidden, vertical
   "Show contents" label). **鈮?60px**: top strip `#sidebar-toggle` ("Contents"),
@@ -264,17 +278,17 @@ deliberate.
   no subtopic is current). The sidebar auto-scrolls its own scroll port to keep the active
   link visible. Scroll-driven chapter switches use the `is-instant` hook class on the
   subtopic list (no animation, dropped two frames later) instead of forcing a reflow.
-  Anchor ancestry is memoized per id; do not cache geometry while `content-visibility`
-  estimates may change.
+  Anchor ancestry is memoized per id; the current CSS has no `content-visibility`, so chapter
+  heights are always real. If offscreen containment is restored, re-check geometry caching.
 - Anchor jumps: `scrollToAnchor` uses smooth scroll unless reduced motion, updates the URL
   with `history.replaceState`, adds `anchor-jump` on `<html>` while realigning
   (`realignToAnchor` compares the rect to `scroll-margin-top`), and waits for `scrollend`
   or scroll stability. The initial deep link uses `jumpToElement` (immediate) and
   re-aligns once fonts settle. `beginAnchorJump()` deliberately reads
   `document.documentElement.offsetHeight` once as a correctness barrier before
-  `scrollIntoView`.
-- Controls: `#theme-toggle` (text "Light"/"Dark", `aria-pressed`, swaps `data-theme` with a
-  200 ms scoped fade on surfaces in view and instantly offscreen),
+  `scrollIntoView`. The current CSS has no `html.anchor-jump` rule, so the class has no stylesheet consumer.
+- Controls: `#theme-toggle` (text "Light"/"Dark", `aria-pressed`, swaps `data-theme`
+  directly with a hard switch; no transition or View Transition is started),
   `#sidebar-collapse`/`#sidebar-toggle`
   with the ARIA labels set in `syncToggle()`. Buttons are plain text controls by design.
 - Accessibility must be preserved: focus-visible outline, `aria-expanded`/`aria-controls`,
@@ -285,16 +299,18 @@ deliberate.
 
 - **Theme:** attribute `data-theme="light"|"dark"` on `<html>`, default dark. An inline
   head script applies the stored value before paint. `theme.js` rebinds the button and
-  persists on toggle. A toggle adds `.theme-fade` to the `.subtopic`, `.chapter__header`,
-  `.chapter-summary` and `.site-footer` scopes (plus `.sidebar__inner`) that intersect the
-  viewport plus a 200 px margin, swaps the attribute, and clears the class on the first
-  scope-level `transitionend` plus one frame, with a 400 ms safety timeout; the sidebar
-  panel itself uses `sidebar.css`'s own transition list, not `.theme-fade`. Offscreen
-  content and reduced-motion users switch instantly. `base.css` fades `html`/`body` and the
-  `.theme-fade` subtree for 200 ms (`transition: none` under reduced motion); T030 pixel
-  evidence shows the 1 px border switches once after that surface fade. Live27 budget
-  extras are +137/+110/+0.181 s and +21/-60/+0.082 s
-  (`docs/evidence/perf-theme-live27-comparison.json`). CSS variables live in `tokens.css`.
+  persists on toggle. A toggle writes `data-theme` directly; the two palettes swap through
+  CSS variables in `tokens.css`. No `.theme-fade` class is added and no fade timers or
+  listeners are used.
+  Theme colours (root/body backgrounds, text, surfaces, lines, accents, borders and the
+  sidebar panel and its controls) have no CSS transitions, so foreground and background
+  switch together in one direct repaint. The sampled 1 px rules remain pseudo-element lines
+  painted with `background-color` (table grid, formula units, table-wrap/definition/card
+  frames, chapter separators, footer, content-pending, sidebar right edge, brand rule,
+  nav-topic chevron, mobile toggle rule); the real borders keep their widths but are
+  transparent, and `print.css` restores real table borders and hides the pseudo lines. The
+  earlier scoped-fade mechanism, budgets and T036 evidence are historical (T041). CSS
+  variables live in `tokens.css`.
 - **Print:** any chapter can be printed via its Print button; it forces rendering complete,
   adds `body.print-mode` and `.is-printable` on that chapter, waits one rAF, calls
   `window.print()`, cleans up on `afterprint`. The browser's own print keeps all chapters
@@ -305,11 +321,11 @@ deliberate.
   Storage access is always wrapped in try/catch.
 - **DOM flags/classes to know:** `html.no-transition`,
   `html.anchor-jump`, `html[data-pr-boot="complete"]`, `body.sidebar-collapsed`,
-  `body.drawer-open`, `body.print-mode`, `.is-printable`, `.is-open`, `.is-instant`,
-  `.is-active`, `[data-math-rendered="true"]`, `[data-anchor]`, `[data-toggle]`,
-  `[data-nav-topic]`, `[data-print-chapter]`. The retired theme transition class no
-  longer exists, and the round-3 `::view-transition-*` rules were removed in T006; a theme
-  switch adds no class and starts no animation.
+  `body.drawer-open`, `body.print-mode`, `.is-printable`, `.is-open`,
+  `.is-instant`, `.is-active`, `[data-math-rendered="true"]`, `[data-anchor]`,
+  `[data-toggle]`, `[data-nav-topic]`, `[data-print-chapter]`. The retired
+  `theme-transition`, `.theme-fade` and `::view-transition-*` no longer exist. A theme
+  switch only swaps `data-theme`; no transition, animation or View Transition is created.
 
 ## 9. Coding conventions for agents
 
@@ -337,15 +353,16 @@ deliberate.
   Remember the `data-theme` light overrides and the print overrides when adding colors.
 - **Performance invariants:** keep rendering chunked with the 8 ms budget and
   per-subtopic math passes; keep the TeX memo cache bounded; keep scroll handling
-  rAF-coalesced and passive; keep `PR_RENDER.forceComplete()` before printing; do not
-  cache layout offsets across `content-visibility` estimates. Any optimization must be
-  measured before claiming an improvement (see `docs/performance-optimization.md`).
+  rAF-coalesced and passive; keep `PR_RENDER.forceComplete()` before printing; the current
+  CSS has no `content-visibility`, so do not cache layout offsets across render or layout
+  changes. Any optimization must be measured before claiming an improvement (see
+  `docs/performance-optimization.md`).
 - **Hidden pitfalls:** `renderAll` returns early once a container is set (single-page,
   no remount); `anchorStateById` and `topicIndex` assume the rendered tree is static after
-  completion; `print.js` binds once via `initialized`; `nav.js` must not run before
-  rendering completes (main handles ordering). If you introduce any dynamic
-  re-render/remount, you must explicitly clear/rebuild these caches/indexes and re-run
-  initialisation.
+  completion; `print.js` binds once via `initialized`; `PR_NAV.fill` builds markup before
+  rendering, while `PR_NAV.init` must run after rendering completes (main handles
+  ordering). If you introduce any dynamic re-render/remount, you must explicitly
+  clear/rebuild these caches/indexes and re-run initialisation.
 - **No network:** never load KaTeX or fonts from a CDN; keep `vendor/katex/` in place.
   The `.nojekyll` file must remain at the root.
 - **Documentation:** user-facing docs (`README.md`, `docs/content-schema.md`,
@@ -369,14 +386,15 @@ server, e.g. `python -m http.server 8000`):
    land with the anchor's computed `scroll-margin-top` (desktop 32px, mobile 60px from
    `--anchor-offset`), after fonts settle; the deep-linked chapter becomes the second
    chapter when it is not topic 1, and topic 1 stays first.
-5. Navigation: click a chapter link/toggle; mobile drawer open/close (Escape, backdrop,
+5. Navigation: the sidebar markup is filled before content rendering (T039); click a
+   chapter link/toggle; mobile drawer open/close (Escape, backdrop,
    anchor click), focus return to the toggle, `aria-expanded`/`aria-hidden`/inert correct.
-6. Theme toggle: switches `data-theme` with a scoped 200 ms fade on visible surfaces and instantly offscreen, persists across reload, no flash on reload (see section 8).
+6. Theme toggle: switches `data-theme` directly with no fade or colour transition (T041), persists across reload, no flash on reload (see section 8).
 7. Scroll: active topic/subtopic updates, sidebar keeps the active entry visible, no
-   console errors during scroll; `content-visibility` is not in the current CSS (see drift).
+   console errors during scroll; the current CSS has no `content-visibility` rule (the guide was corrected in T040).
 8. Print one chapter: white page, near-black text, sidebar hidden, only that chapter
    visible; whole-document print keeps chapters with page breaks.
-9. Reduced motion: `prefers-reduced-motion: reduce` removes smooth scroll and transitions; the theme fade is skipped and the switch is instant.
+9. Reduced motion: `prefers-reduced-motion: reduce` removes smooth scroll and layout transitions; theme switching is already instant without the preference.
 10. Content checks: every topic passes `PR_SCHEMA.assertTopic` when evaluated in a clean
     context; `summary` has 3鈥? items in completed topics; IDs unique/stable; ASCII only;
     no prohibited content.
@@ -452,35 +470,72 @@ related area:
   cite their numbers as current. Round 3 measured only the theme-switch path, in
   `docs/evidence/perf-theme-*` (see T004), and T005 re-recorded before/VT/instant under
   one harness revision (`docs/evidence/perf-theme-ab-decision.json`); T014/T015 added the
-  current scoped-fade measurement under harness `c4b7f942...`
-  (`docs/evidence/perf-theme-fade-decision.json`); the round-2 render, navigation and
-  deferred loading changes still have no measurement.
-- **Theme-switch evidence is headless, 4x-throttled and session-sensitive.** The current
-  live27 build measures theme click medians of 1187 ms (1440x900) / 1150 ms (390x844)
+  scoped-fade measurement on the historical T014 build; T027 recaptured the live27 set;
+  T036 added `docs/evidence/perf-theme-border-fade-2026-12-17.json` and its coverage follow-up `perf-theme-border-fade-final-2026-12-17.json` (1440x900 + 390x844).
+  T15 was not re-measured after T036. The round-2 render, navigation and deferred-loading
+  changes still have no full measurement; T039's nav-first timings are in the T039 report,
+  not a `measure.ps1` evidence file.
+- **Theme-switch evidence is headless, 4x-throttled and session-sensitive.** The live27
+  build measures theme click medians of 1187 ms (1440x900) / 1150 ms (390x844)
   `maxGapMs` and `RecalcStyleDuration` 0.937 / 0.899 s, versus 1050 / 1129 ms and 0.756 /
   0.817 s for the same-tree reduced-motion instant arm; T15 extras 137/110/0.181 and
-  21/-60/0.082, pass (`perf-theme-live27-comparison.json`). Strict pixel evidence
-  (`perf-theme-pixel30.json`): sidebar/content sync pass (13 intermediate frames,
-  maxDelta 0.003); double-click partial (`flashReversalFrames` 0, the second click was
-  dispatched at 480 ms so a mid-fade retarget is not pixel-verified); border **fail** -
-  the 1 px table grid and sidebar edge keep the source colour through the 200 ms surface
-  fade and switch once afterwards (table grid `nearZeroFrames` 1, `maxInvertedMs` 301,
-  `borderIntermediateFrames` 0; sidebar edge 295). The T26 row-mean `nearZeroFrames=2` /
-  `maxInvertedMs=150` is historical only because it mixes the line with the cell
-  background. The one-shot recalculation remains the frozen residual; no View Transition
-  exists. GUI/1x is unmeasured and 4x values must not be scaled linearly.
-  Final delivery form (live27, T35 reverted the T033 box-shadow experiment): `theme.js` 61284e50...,
-  `base.css` cf4d0cc1..., `content.css` 2da404dd..., `sidebar.css` 870dcc06...; borders are declared
-  at 80 ms but pixel-measured as a one-step switch after the surface fade (`nearZeroFrames` 1,
-  `maxInvertedMs` 301 ms, 0 intermediate border frames), a known unresolved engine behaviour.
-  The T033 box-shadow separator experiment is not delivered (no pixel/geometry evidence).
-- **content-visibility documentation drift.** `docs/performance-optimization.md` still
-  refers to `content-visibility: auto` on chapters and `html.anchor-jump .chapter` rules in
-  `assets/css/content.css`, and to `contain-intrinsic-size` placeholders, but those CSS
-  rules are **not present** in the current `assets/css/content.css`. The JS still adds the
-  `anchor-jump` class and performs the intentional `offsetHeight` read. Treat CSS as
-  authoritative over that historical guide; if you restore or remove the visibility
-  behavior, update the guide and re-measure.
+  21/-60/0.082, pass (`perf-theme-live27-comparison.json`). These figures predate T036.
+  T036 evidence (`perf-theme-border-fade-2026-12-17.json`, 1440x900, 1x, live tree, fresh
+  Edge process/profile per session; extended by `perf-theme-border-fade-final-2026-12-17.json`
+  for 1440x900 + 390x844, 5 runs, 43 source hashes, `status: pass-with-caveats`):
+  18 intermediate frames for table/sidebar/formula/brand/footer/mobile lines, 21 for the
+  chevron arms, 19 for the chapter separator; geometry stable; console 0; no View
+  Transition; reduced motion switches lines immediately; print hides pseudo lines and
+  restores real borders. Gaps: T15 budget not re-measured; content-pending has 0 rendered
+  nodes (CSS only); the definition 2px rule not separately pixel-sampled; the table-wrap
+  frame is inset 1px by `contain: paint`; double-click mid-fade retarget was not tested;
+  `onFadeEnd` does not filter `pseudoElement`. T030 pixel evidence (historical): sidebar/content sync pass (13
+  intermediate frames, maxDelta 0.003); double-click partial (`flashReversalFrames` 0,
+  the second click was dispatched at 480 ms so a mid-fade retarget is not pixel-verified);
+  border fail (table grid `nearZeroFrames` 1, `maxInvertedMs` 301,
+  `borderIntermediateFrames` 0; sidebar edge 295). pixel30's double-click reverse series
+  shows border intermediates (201.4/160.4/133.7) and a content/sidebar desync, so the
+  pre-T036 "borders never interpolate" finding applies only to the forward
+  single-switch measurement. The T26 row-mean `nearZeroFrames=2`/`maxInvertedMs=150` is
+  historical only because it mixes the line with the cell background. The one-shot
+  recalculation remains the frozen residual; no View Transition exists. GUI/1x is
+  unmeasured and 4x values must not be scaled linearly.
+  Final source hashes: content `8999fb6b...`, layout `87296d4c...`, sidebar `126fffd5...`,
+  print `6f785707...`, base `cf4d0cc1...`, theme.js `e8be2a0a...`, nav.js `5b78aa76...`,
+  main.js `1440ffc3...`, manifest.js `80481097...`, schema.js `a1b14e36...`. The first
+  T036 evidence recorded theme.js `61284e50...` before T038; the final evidence includes
+  the merged selector. The evidence URL is the live tree, not an isolated snapshot.
+- **Current theme switch: T041 hard switch (2026-12-17).** T041 removed the scoped fade:
+  `theme.js` now swaps `data-theme` directly (no `.theme-fade`, timers, scope collection or
+  `transitionend` listener), `base.css` has no root/body or theme-transition rules, and
+  every theme-reactive colour/background/border transition was removed from
+  `content.css`, `layout.css` and `sidebar.css`. Layout-only motion (sidebar width/transform,
+  subtopic collapse, backdrop, collapse fade, chevron rotation, card/footer margin
+  transitions) remains. Pseudo-element rules are kept as the visual lines but no longer
+  animate on theme change; print still restores real borders. The T014-T040 fade
+  evidence, hashes and budgets above are historical, not measurements of this tree.
+  Direct verification in headless Edge (file://, both viewports): before click all
+  elements report `transition-property: all` with duration `0s`, the click switches
+  attribute, colours and labels together, no `.theme-fade` node or class mutation appears
+  in 30 frames, and reduced-motion is not involved. T033's reverted experiment remains
+  removed; the T038 `visibleScopes()` selector is gone.
+- **content-visibility drift was corrected in T040.** The current CSS has no
+  `content-visibility`/`contain-intrinsic-size` rules and no `html.anchor-jump` rule;
+  `docs/performance-optimization.md` now says so. `nav.js` still adds `anchor-jump` and
+  reads `offsetHeight` (`nav.js:603-610`). `tools/perf/measure.ps1:696-708` still injects
+  `.chapter{content-visibility:visible!important}` and its `anchorMethod` string still
+  names content-visibility; the injection is a no-op and is left unchanged to keep the
+  harness hash stable (Lead/user decision pending).
+- **Simplification review (2026-12-17):** T037 applied items 4/5/6 (stale nav comment,
+  unused `getTopic` export removed, `PR_SCHEMA.blockTypes` kept with a comment) and T038
+  merged `.sidebar__inner` into the single `visibleScopes()` selector. Items 1
+  (transitionend listener lifecycle), 3 (sidebar theme-colour duplicate source) and 7
+  (harness content-visibility injection) were deferred; item 8 (double-class specificity)
+  was not adopted because it is intentional.
+- **T036 coverage follow-up (completed 2026-12-17):** `task_mxr0f0di1a89on` added the
+  formula-unit, brand, chevron, mobile-toggle and content-pending pseudo lines and the
+  final evidence `perf-theme-border-fade-final-2026-12-17.json` (1440x900 + 390x844);
+  T15 budget remains unmeasured.
 - **`docs/review-report.md` "remaining issues" is partly stale.** Title wording issues it
   lists (15.1, 18.1鈥?8.3, 19.1, 19.3, 22.4) have since been corrected in the topic files
   (current titles: "The mole", "Electric fields and field lines", "Uniform electric
@@ -491,12 +546,13 @@ related area:
 - **Syllabus year labels:** README/site say 2026鈥?027 while the review report cites the
   2025鈥?027 syllabus version; treat this as a pending content/editorial decision, not a
   bug to silently change in code.
-- **No automated tests; Git history is a single baseline commit.** Verification is by the
-  browser checklist, the PS1 CDP harness, and the data checks above; the evidence files
-  under `docs/evidence/` are snapshots tied to a specific tree, not a live suite.
-  `git status` shows HEAD `d1e89fa` (the T001 baseline) with this round's changes
-  uncommitted; rollbacks must use the snapshot/backup manifests, never `git` write
-  commands.
+- **No automated tests; HEAD is not the T001 baseline.** Verification is by the browser
+  checklist, the PS1 CDP harness, and the data checks above; the evidence files under
+  `docs/evidence/` are snapshots tied to a specific tree, not a live suite. HEAD is
+  `9e030f9` ("Performance Enhance"); the current task's changes are uncommitted in the
+  working tree (CSS, `theme.js`, `nav.js`, `main.js`, `manifest.js`, `schema.js` and
+  `docs/evidence/perf-theme-border-fade-2026-12-17.json`). Rollbacks must use the
+  snapshot/backup manifests, never `git` write commands.
 - **Evidence counts are baseline-specific:** 26/80/2/26/1721 (chapters/subtopics/groups/
   print buttons/KaTeX nodes) reflect the current content. Recompute after any content
   addition rather than asserting the old numbers.
@@ -895,3 +951,129 @@ row in the Task Log at the top must be updated in the same task.
   known unresolved engine behaviour rather than a fixed item. The sidebar panel uses its
   own `sidebar.css` transitions, and the double-click mid-fade retarget remains
   non-pixel-verified.
+
+### T029 - 2026-12-16 - First pixel capture attempt (failed; reconstructed)
+
+- Reconstructed from the previous team's sidecar records; the owner log was not in Agent.MD.
+  The 1x-CPU screencast aborted after 3 frames with a CDP socket close; no double-click
+  frames and no border metric. Partial files: `docs/evidence/perf-theme-pixel29.json`
+  (`status: partial_capture_fail`), `perf-theme-pixel29c.json` (page-level error) and
+  `perf-theme-pixel29-single.json` (0 frames). No product or doc file changed. Retried as T030.
+
+### T030 - 2026-12-16 - Pixel verification with fresh Edge process/profile (reconstructed)
+
+- Reconstructed from the previous team's sidecar records. Three phases, each a fresh Edge
+  process and temporary profile, PNG 1440x900 screencast with per-frame ack, 1x CPU.
+  Evidence: `docs/evidence/perf-theme-pixel30.json` plus six PNGs.
+  Sidebar/content sync PASS (24 frames, 13 intermediate, maxDelta 0.003); double-click
+  PARTIAL (100 ms timer dispatched at 480 ms, `flashReversalFrames` 0, mid-fade retarget not
+  exercised); border FAIL (table grid `nearZeroFrames` 1, `crossings` 1, `maxInvertedMs` 301,
+  `borderIntermediateFrames` 0; sidebar edge `nearZeroFrames` 0, `maxInvertedMs` 295).
+  Controls: a synthetic 80 ms border interpolated over about 90 ms; with surface transitions
+  disabled the border still kept the source colour. Later superseded for border lines by
+  T036. No product or doc file changed in T030.
+
+### T032 - 2026-12-17 - Previous-round documentation closeout (not executed; reconstructed)
+
+- Reconstructed from sidecar: the task was created for the T033/T035 documentation closeout
+  but never executed; no files changed. Superseded by T040.
+
+### T033 - 2026-12-16 - Box-shadow separator experiment (reconstructed)
+
+- Reconstructed from sidecar: experiment A changed table th/td `border-bottom` to
+  `box-shadow: inset 0 -1px 0` with +1 px padding compensation and added `box-shadow` to the
+  fade transition in base.css. Implemented but never pixel-verified (T034 aborted); no
+  evidence file. Reverted by T035.
+
+### T034 - 2026-12-16 - Pixel re-test of T033 (aborted; reconstructed)
+
+- Reconstructed from sidecar: the re-test (box-shadow interpolation, rAF-chain mid-fade
+  double-click, sidebar sync) was aborted before capture; no evidence. The Lead decided to
+  revert the unverified experiment instead.
+
+### T035 - 2026-12-16 - Revert the T033 experiment (reconstructed)
+
+- Reconstructed from sidecar: reverted content.css and base.css to the live27 form; theme.js
+  and sidebar.css unchanged. Four files byte-identical to live27 (`theme.js` `61284e50...`,
+  `sidebar.css` `870dcc06...`, `content.css` `2da404dd...`, `base.css` `cf4d0cc1...`),
+  confirmed by the Lead's hashes. The earlier 'Final delivery correction' note under T031
+  records the same decision. T036 later replaced the sampled 1 px rules with pseudo-element
+  lines.
+
+### T036 - 2026-12-17 - Border fade fix (theme-dev)
+
+- Files: `assets/css/content.css`, `assets/css/layout.css`, `assets/css/sidebar.css`,
+  `assets/css/print.css`; new evidence `docs/evidence/perf-theme-border-fade-2026-12-17.json`.
+  `assets/css/base.css` and `assets/js/theme.js` were unchanged at the first capture; the final evidence records theme.js `e8be2a0a...`.
+- Mechanism: sampled 1 px rules painted with pseudo-element `background-color` lines (table
+  th/td `::after`, content-card masked `::before`, chapter-header `::before`, footer
+  `::before`, definition `::before`, sidebar `::after` replacing the 1 px border with 1 px
+  right padding), with 200 ms transitions scoped by `.theme-fade`; real borders stay
+  transparent; print restores real table borders and hides pseudo lines.
+- Verification: 1440x900, file://, 1x, 3 sessions each with a fresh Edge process/profile;
+  18 intermediate frames for the table line, sidebar line, card frame, chapter separator,
+  summary top/bottom and footer; `geometryStable: true`; console 0; no View Transition;
+  reduced motion adds 0 fade scopes and switches lines immediately; print computed styles
+  show pseudo content none and real border colours.
+- Coverage follow-up (`task_mxr0f0di1a89on`, completed 2026-12-17) added the formula-unit,
+  brand, chevron, mobile-toggle and content-pending pseudo lines and the final evidence
+  `docs/evidence/perf-theme-border-fade-final-2026-12-17.json` (`status: pass-with-caveats`;
+  1440x900 + 390x844, 5 runs, 43 source hashes).
+- Gaps carried: T15 budget not re-measured on either viewport; content-pending has 0
+  rendered nodes (CSS only); the definition 2 px rule not separately pixel-sampled;
+  table-wrap frame inset 1 px by `contain: paint`; double-click mid-fade retarget not
+  tested; `onFadeEnd` does not filter `pseudoElement`; the first evidence's theme.js hash
+  `61284e50...` predates T038. The evidence URL is the live tree, not an isolated snapshot.
+
+### T037 - 2026-12-17 - Simplification items 4/5/6 (simplifier)
+
+- `assets/js/nav.js`: the ResizeObserver comment now attributes document-height changes to
+  chunked rendering and font settling. `assets/js/data/manifest.js`: the unused `getTopic`
+  function and export were removed (`PR_MANIFEST` is `order`/`topics`/`navigation`).
+  `assets/js/data/schema.js`: `PR_SCHEMA.blockTypes` is kept with a comment.
+- Verification: `node --check`, Node vm load (manifest keys, block types), git diff limited
+  to those three files. No theme.js/CSS/docs/evidence touched; not committed.
+- Not adopted/deferred: item 1 (transitionend listener lifecycle/AbortController) deferred;
+  item 3 (sidebar theme-colour duplicate source) deferred because it overlaps the border
+  timing; item 7 (`measure.ps1` content-visibility no-op injection) deferred pending
+  Lead/user decision because changing the harness changes its hash; item 8 (double-class
+  specificity) not adopted because it is intentional.
+
+### T038 - 2026-12-17 - Simplification item 2: visibleScopes merge (simplifier)
+
+- `assets/js/theme.js`: `.sidebar__inner` joined the single `querySelectorAll` selector in
+  `visibleScopes()`; the duplicate sidebar rect test was removed. Behaviour verified equal
+  before/after at 1440x900 and 390x844 (top/mid/bottom, reduced motion 0 scopes), quick
+  double-click, console 0, counts unchanged; no pixel recapture. No CSS/docs/evidence touched.
+
+### T039 - 2026-12-17 - Initial-load sidebar fill (simplifier)
+
+- `assets/js/nav.js`: `navigationMarkup` and `fillNavigation` were split from `init`;
+  `fillNavigation` builds the same markup and applies the collapsed preference and the
+  closed mobile drawer state (inert/aria-hidden) plus control labels; `init` has an
+  empty-nav fallback. `assets/js/main.js` calls `PR_NAV.fill(manifest)` before
+  normalization/renderAll. `PR_NAV` exports `{ fill, init }`.
+- Verification: 4x CPU 1440x900 navFirst median 205 ms vs 12563 ms baseline; 390x844 196.8
+  vs 8550 ms; 1x 1440 197 ms vs 1001 ms; final nav.innerHTML byte-identical (32630 chars,
+  sha256 `9d8532b4...`); counts 26/80/2/26/1721; console 0; chapter toggle, theme toggle,
+  nav click, collapse, mobile drawer, deep links and print checks passed. No full
+  measure.ps1 budget; GUI pixel not captured; occasional 600-1000 ms long tasks at 4x from
+  rendering.
+
+### T040 - 2026-12-17 - Documentation closeout (doc-writer)
+
+- Files: `Agent.MD`, `docs/performance-optimization.md` only.
+- Corrected content-visibility/anchor-jump claims and line numbers to the final CSS/JS;
+  removed the T033 'pending' contradiction; labelled T015/T023b budgets historical and added
+  live27/T036 values; fixed the sidebar/.theme-fade wording, section 8 'adds no class',
+  section 12 and the Git/HEAD statement; recorded T036-T039 and reconstructed
+  T029/T030/T032/T033/T034/T035; added the task rows and this EOT entry.
+- Verification: line references re-derived from the final files; quoted hashes match the
+  files or the named evidence file; both files ASCII; no git commit. T15 budget for the current tree remains unmeasured; the T036 coverage follow-up's final evidence is included.
+
+### T041 - 2026-12-17 - Instant theme switch (hard switch)
+
+- Replaced the scoped theme fade with a direct `data-theme` swap on user request. `assets/js/theme.js`: removed `.theme-fade` scope collection, the fade timer/listener lifecycle, `fadeRaf`, visibility helper and reduced-motion theme branch; toggle now calls `applyTheme()` directly while keeping persistence, button label and aria state.
+- `assets/css/base.css`: removed html/body root background transitions, the `.theme-fade` subtree colour/border transitions and the reduced-motion fade reset. `assets/css/content.css`, `assets/css/layout.css`, `assets/css/sidebar.css`: removed every theme-reactive `color`, `background-color` and `border-color` transition in selectors including sidebar background, chevrons, footer buttons, navigation links, print button, rules and pseudo-lines; removed related reduced-motion resets. Existing pseudo-element lines and transparent borders stay (print fallback geometry), but no longer fade. Layout-only motion and print CSS are untouched.
+- Verification: `node --check assets/js/theme.js`, `node --check assets/js/nav.js`, `node --check assets/js/main.js` and `git diff --check` pass. A one-off headless Edge CDP script (file://, 1440x900 and 390x844, fresh temporary profile) confirmed theme attribute, body/sidebar background, text colour, button state and localStorage update in the same synchronous click; no `.theme-fade` node or class mutation over 30 rAF samples; computed theme transitions `0s`; rapid second click returns; reload restores the stored theme. Counts 26/80/2/26/1721, 0 KaTeX errors, no overflow; desktop console clean; mobile only browser info-level slow-network/font-fallback notices; no errors/warnings/exceptions. A one-off transient `transform` transition in an immediate sample was rechecked separately and absent on click and following frames.
+- Documentation: `docs/performance-optimization.md` gained a T041 current-implementation subsection and marks earlier fade/T036 budgets historical; `Agent.MD` sections 2, 7, 8, 10, 12 updated. No pixel screencast or full measure.ps1 budget was run, and no performance improvement is claimed. Temporary verification scripts were removed.

@@ -78,6 +78,10 @@
     border-top: 0;
   }
 
+  .chapter + .chapter > .chapter__header::before {
+    content: none;
+  }
+
   /* Tighter print rhythm than the screen layout. */
   .chapter__header {
     margin-bottom: var(--s4);
@@ -101,6 +105,14 @@
     border-color: var(--line);
     border-radius: 0;
     background: var(--surface);
+  }
+
+  .content-card::before {
+    content: none;
+  }
+
+  .site-footer::before {
+    content: none;
   }
 
   .chapter-summary {
@@ -146,6 +158,12 @@
   .content-table th,
   .content-table td {
     padding: var(--s2);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .content-table th::after,
+  .content-table tbody tr:not(:last-child) td::after {
+    content: none;
   }
 
   /* Wide equations print in full rather than inside a scroll port. */
@@ -153,6 +171,24 @@
     padding: 0;
     overflow: visible;
     contain: none;
+  }
+
+  .formula__units {
+    border-top: 1px solid var(--line);
+  }
+
+  .formula__units::before {
+    content: none;
+  }
+
+  .content-pending {
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .content-pending::before,
+  .content-pending::after {
+    content: none;
   }
 
   .formula__expression .katex-display,

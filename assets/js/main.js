@@ -24,6 +24,14 @@
     try {
       var manifest = window.PR_MANIFEST;
       var schema = window.PR_SCHEMA;
+      // The sidebar is built from the manifest alone, so fill it before the
+      // content renderer starts and the reader does not stare at an empty
+      // sidebar until every chapter and formula has rendered.
+      try {
+        if (window.PR_NAV) window.PR_NAV.fill(manifest);
+      } catch (error) {
+        console.warn("[main] Navigation markup failed to fill early.", error);
+      }
       var normalized = manifest.topics.map(function (topic) {
         return schema.normalizeTopic(topic);
       });

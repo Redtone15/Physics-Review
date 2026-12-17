@@ -38,7 +38,6 @@
   color: var(--fg-dim);
   font-size: var(--fs-small);
   letter-spacing: 0.02em;
-  transition: color 120ms ease;
 }
 
 .chapter-print:hover {
@@ -71,7 +70,14 @@
 }
 
 .definition {
-  border-left: 2px solid var(--line);
+  /* Keep the 2px geometry; the card frame pseudo-element draws the rule. */
+  border-left: 2px solid transparent;
+}
+
+.definition::before {
+  /* The definition card has a 2px left rule instead of the 1px card frame. */
+  inset: -1px -1px -1px -2px;
+  padding: 1px 1px 1px 2px;
 }
 
 .definition__term {
@@ -106,15 +112,29 @@
 }
 
 .formula__units {
+  position: relative;
   display: flex;
   align-items: baseline;
   gap: var(--s3);
   margin-top: var(--s3);
   padding-top: var(--s3);
-  border-top: 1px solid var(--line);
+  /* The visible rule is a ::before line; the transparent 1px border keeps the
+     layout height and the print fallback geometry. */
+  border-top: 1px solid transparent;
   color: var(--fg-muted);
   font-size: var(--fs-small);
   flex-wrap: wrap;
+}
+
+.formula__units::before {
+  position: absolute;
+  top: -1px;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background-color: var(--line);
+  content: "";
+  pointer-events: none;
 }
 
 .formula__units-label {
@@ -157,6 +177,12 @@
   contain: paint;
 }
 
+/* Paint containment clips descendants to the card's padding box, so this
+   card's frame is drawn just inside the transparent 1px border. */
+.table-wrap::before {
+  inset: 0;
+}
+
 .content-table {
   width: 100%;
   border-collapse: collapse;
@@ -165,9 +191,24 @@
 
 .content-table th,
 .content-table td {
+  position: relative;
   padding: var(--s3) var(--s4);
-  border-bottom: 1px solid var(--line);
+  /* The visible rule is drawn by ::after; the transparent 1px border keeps
+     the row geometry and the print fallback. */
+  border-bottom: 1px solid transparent;
   vertical-align: top;
+}
+
+.content-table th::after,
+.content-table tbody tr:not(:last-child) td::after {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 1px;
+  background-color: var(--line);
+  content: "";
+  pointer-events: none;
 }
 
 .content-table th:first-child,
@@ -204,14 +245,34 @@
 }
 
 .content-pending {
+  position: relative;
   margin: 0;
   padding: var(--s5) 0;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
+  border-top: 1px solid transparent;
+  border-bottom: 1px solid transparent;
   color: var(--fg-dim);
   font-size: var(--fs-small);
   letter-spacing: 0.06em;
   text-transform: uppercase;
+}
+
+.content-pending::before,
+.content-pending::after {
+  position: absolute;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background-color: var(--line);
+  content: "";
+  pointer-events: none;
+}
+
+.content-pending::before {
+  top: -1px;
+}
+
+.content-pending::after {
+  bottom: -1px;
 }
 
 /* Accent emphasis inside KaTeX output (\htmlClass{accent}{...}). */
@@ -255,11 +316,5 @@
   .content-table th:last-child,
   .content-table td:last-child {
     padding-right: var(--s4);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .chapter-print {
-    transition: none;
   }
 }

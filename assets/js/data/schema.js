@@ -248,6 +248,9 @@
   window.PR_SCHEMA = Object.freeze({
     normalizeTopic: normalizeTopic,
     assertTopic: assertTopic,
+    // Frozen snapshot of the accepted block type names. No page script reads
+    // it, but it is part of the documented PR_SCHEMA surface (Agent.MD), so
+    // the registry keeps exporting it.
     blockTypes: Object.freeze(Array.from(BLOCK_TYPES)),
   });
 })();

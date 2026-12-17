@@ -1,0 +1,1830 @@
+{
+  "schemaVersion": 1,
+  "kind": "theme-border-fade-final",
+  "task": "T36-followup",
+  "generatedAt": "2026-12-17T11:46:40+08:00",
+  "status": "pass-with-caveats",
+  "summary": "Coverage pass: 1px rules for table grid, chapter, chapter-summary/card, footer, sidebar edge, formula units, sidebar brand, chevron arms and mobile sidebar-toggle now use pseudo-element background-color transitions; all sampled lines show intermediate frames on the final tree at 1440x900 and 390x844. T15 budget was not re-measured; content-pending has no rendered instance and was only CSS-implemented.",
+  "url": "file:///D:/IdealProject/Physics%20Review/index.html",
+  "viewports": [
+    {
+      "width": 1440,
+      "height": 900,
+      "deviceScaleFactor": 1
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "deviceScaleFactor": 1
+    }
+  ],
+  "method": {
+    "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+    "isolation": "fresh headless Edge process and temporary profile per capture",
+    "frames": "Page.startScreencast format=png, everyNthFrame=1, per-frame Page.screencastFrameAck",
+    "clock": "frame time = screencast metadata.timestamp*1000 - (performance.timeOrigin + performance.now()) at the click",
+    "luminance": "0.299R + 0.587G + 0.114B; line rows detected from the dark pre-frame; medians over 3 x samples; chevron arm sampled at the brightest pixel of the dark pre-frame inside its bounding box",
+    "runs": {
+      "desktopTable": "final-table2 (1440x900)",
+      "desktopExtras": "final-extras3 (1440x900)",
+      "desktopBoundary": "final-boundary2 (1440x900)",
+      "desktopFooter": "final-footer2 (1440x900)",
+      "mobileTable": "final-mobile2 (390x844)"
+    },
+    "harness": "temporary Node/Python harness under %TEMP%/pr-border-dev, not committed"
+  },
+  "build": {
+    "gitHead": "9e030f9",
+    "changedFiles": {
+      "assets/css/content.css": "8999fb6ba8218dbfe986a677e8c9526ff93a8243a4e316397bcc7b0bfa499003",
+      "assets/css/layout.css": "87296d4c246a3b852bcdd8b7fc359b1deb6e415364e40c0108c98bc43ca3950e",
+      "assets/css/sidebar.css": "126fffd57c8b9ca3912466ccfaae42ebbb09b78053cc7f1cc05c3924c2c58434",
+      "assets/css/print.css": "6f7857076329b2e78ab93b77ea9e84b7e3c7105812d3090ffc884f99cd138cf8"
+    },
+    "sourceHashes": {
+      "assets/css/base.css": "cf4d0cc1ef473623b01c942840bac3f8b0329630990fd10c12fb9a6e5bb9e98d",
+      "assets/css/content.css": "8999fb6ba8218dbfe986a677e8c9526ff93a8243a4e316397bcc7b0bfa499003",
+      "assets/css/layout.css": "87296d4c246a3b852bcdd8b7fc359b1deb6e415364e40c0108c98bc43ca3950e",
+      "assets/css/print.css": "6f7857076329b2e78ab93b77ea9e84b7e3c7105812d3090ffc884f99cd138cf8",
+      "assets/css/sidebar.css": "126fffd57c8b9ca3912466ccfaae42ebbb09b78053cc7f1cc05c3924c2c58434",
+      "assets/css/tokens.css": "aa53104d9faaabdab06b9b04435e00e939ebb0aa05a133bdab194f8f4a375e4d",
+      "assets/js/data/manifest.js": "80481097da9952f1c71714af4d0b66e9e2e5ce79d81f33a88705073b376fd62a",
+      "assets/js/data/schema.js": "a1b14e369dc723a8cf213a4acd00a52d587d1786b9bc1732233447072e56041f",
+      "assets/js/data/topics/appendix-practical.js": "8f557a46aa975ecd9930f64ce1a237b89c0d184560cb9d6258e2ab4b5b5ff943",
+      "assets/js/data/topics/topic-01.js": "6c96506053a18169a302cc4f9d55e52657e445338eeb985101dbec7388c06879",
+      "assets/js/data/topics/topic-02.js": "7872b18451d4ece2df11ca1307400166998ac5fa8c11a5912063bfd4de3fe060",
+      "assets/js/data/topics/topic-03.js": "f9ab8779952077e7b750a388a3d7985e129847df20fd96bf8948fc633aa3ae23",
+      "assets/js/data/topics/topic-04.js": "b736acbd6851b6ecaa8741148970cde04b764f5151a02ed8f082bb517e2c00e3",
+      "assets/js/data/topics/topic-05.js": "d4f18e38c5970da10ac48afbaa9ae07b0d5226568b38ba1f73937f0a0579af9e",
+      "assets/js/data/topics/topic-06.js": "9a8a8f82278baa9384a61ba95c39c1330c04f1ac4d756601eb622175e898afbe",
+      "assets/js/data/topics/topic-07.js": "ea6705c0e95c1a51fa38c9f5922bd5bf32305d1ce7ec9167eccd4a3a601ac529",
+      "assets/js/data/topics/topic-08.js": "752d53e8f282fb25e67c201142363a595dfa2566458008d6c03fcd166f98e063",
+      "assets/js/data/topics/topic-09.js": "660232c1ac1fd0de546d337202fcdafb7eaf3cf13420a1bd5361b7d786973729",
+      "assets/js/data/topics/topic-10.js": "7b7cb871220fc6ec98815e129374035da9ebed6c6b11f5fc7622fd195b390bb0",
+      "assets/js/data/topics/topic-11.js": "ebb15999009dd76a81772edfffcaf184fd881c07db49a39146947c736752ea30",
+      "assets/js/data/topics/topic-12.js": "8a411bd35344f0f63ae2366129df8cbf5386e025545b6eee8aea0d8fb604bc03",
+      "assets/js/data/topics/topic-13.js": "a00637983414449d9de1b7402fbc4f55cedaa86f1e98cf6840084635cdbe450b",
+      "assets/js/data/topics/topic-14.js": "64c140b7b31a44634ec8062d2436bcefa24ac97824d80ce6a5425cd3edd605ef",
+      "assets/js/data/topics/topic-15.js": "bff39fcc2a05529c02cf7db6a37b5d2e0a3a9981615d4c0522edec0d30881082",
+      "assets/js/data/topics/topic-16.js": "d7b3d48ce82a26bbfd64f8e2ce0aa081e1f773ec31aab28bfc0ef038aea6f9a9",
+      "assets/js/data/topics/topic-17.js": "697360ab98ad40ea879ddd9af8505fe1576a3440922ada128597683b95930513",
+      "assets/js/data/topics/topic-18.js": "20e1e767ead0c35795f54d15f5e979403f1b681109e3fee9bb9ba2006e9262ff",
+      "assets/js/data/topics/topic-19.js": "9fe5b617e7b30cc2eeae71349322c3100b388c04d7992dc4760c43bffec1860c",
+      "assets/js/data/topics/topic-20.js": "dfb8cffc28bba82ac8e44bf6322926d9570c9f54e657faa4e67e23c4815d8048",
+      "assets/js/data/topics/topic-21.js": "9d90ad8b392a94a8aadbd1f6b1731ce329d3db415bde1328408fc41dc01c166e",
+      "assets/js/data/topics/topic-22.js": "03c22740df75cd6984bc197c8d5656ad69a80f60215c1ea12b05928cc43cde04",
+      "assets/js/data/topics/topic-23.js": "d3d4ed825651463a0aedd6baf8f08b1bc5aa734a1199a00fb1a1365d7ac815ca",
+      "assets/js/data/topics/topic-24.js": "c01c5a0a18958952f825c0011501a6294fb1ff2dd5f33336ae2811aafc75fb2c",
+      "assets/js/data/topics/topic-25.js": "97600b52160f164215bfcbb142a0a07337819ed992d9b3404e24d581798f8e58",
+      "assets/js/html.js": "4a2259b532178877748d7de9629414308ecae60666f1252a8cbfeb944d6db880",
+      "assets/js/main.js": "1440ffc3cb045126c455d0de608039aba3f40bd5f77b5358ea267df4ec50ff69",
+      "assets/js/math.js": "d8e35096d2c4849118b0c3c7f702c6093353213f2d9087f373c4e482f4ddba42",
+      "assets/js/nav.js": "5b78aa769d14ca65239de3d6f2651432f53d11a90c16fc12fdab14f688cae9a5",
+      "assets/js/print.js": "7b52efc3c108cb11840695b864b3c5c568f2dc3b98db57d92ba96b1a2ee97e14",
+      "assets/js/render.js": "8cd8294be52c71b05876770d5fb9347e389b243bd03ba0acce24f0c82faef259",
+      "assets/js/theme.js": "e8be2a0a4f81b2333fc17651767229b45d697fbeec18c14ac1b32ab92331dd2a",
+      "index.html": "556560fd551d61cf83121fa247b22106cbce6a6aa9649735c02411310d54f60c",
+      "tools/perf/measure.ps1": "c4b7f942d92ccc38142ba75ee591619b64831f73341237cc49270e03f0b07914"
+    }
+  },
+  "controls": {
+    "geometryStable": {
+      "desktopTable": true,
+      "desktopExtras": true,
+      "desktopBoundary": true,
+      "desktopFooter": true,
+      "mobileTable": true
+    },
+    "consoleEntries": 0,
+    "viewTransition": {
+      "apiAvailable": true,
+      "used": false,
+      "note": "theme.js was not modified by this border task; the current theme.js hash is recorded in build.sourceHashes (its visibleScopes merge came from the parallel simplification task and was present during these captures); no startViewTransition or view-transition CSS exists in assets; animation labels were CSS transitions only"
+    },
+    "reducedMotion": {
+      "desktop": {
+        "mediaMatches": true,
+        "fadeScopesAfterClick": 0,
+        "linePseudoImmediatelyAfterClick": {
+          "table": "rgb(38, 38, 46)",
+          "sidebar": "rgb(38, 38, 46)",
+          "card": "rgb(38, 38, 46)",
+          "chapterHeader": "rgb(38, 38, 46)",
+          "footer": "rgb(38, 38, 46)"
+        },
+        "animationsAfterSettle": 0,
+        "residualAnimationsRightAfterClick": 4,
+        "residualAnimationLabels": [
+          "background-color@::before",
+          "background-color@::before",
+          "color",
+          "color"
+        ]
+      },
+      "mobile": {
+        "mediaMatches": true,
+        "fadeScopesAfterClick": 0,
+        "linePseudoImmediatelyAfterClick": {
+          "table": "rgb(38, 38, 46)",
+          "sidebar": "rgb(38, 38, 46)",
+          "sidebarToggle": "rgb(38, 38, 46)"
+        },
+        "animationsAfterSettle": 0,
+        "residualAnimationsRightAfterClick": 2,
+        "residualAnimationLabels": [
+          "background-color@::before",
+          "background-color@::before"
+        ]
+      },
+      "note": "No theme-fade scope is added under reduced motion, so all new pseudo lines switch to target colours synchronously. The residual animations are pre-existing sidebar nav-rail ::before background-color and footer-button colour transitions."
+    },
+    "print": {
+      "desktop": {
+        "theme": "dark",
+        "tableThBorderBottom": "rgb(200, 200, 208)",
+        "tableTdBorderBottom": "rgb(200, 200, 208)",
+        "tableAfterContent": "none",
+        "tableTdAfterContent": "none",
+        "cardBeforeContent": "none",
+        "cardBorderTop": "rgb(200, 200, 208)",
+        "definitionBorderLeft": "rgb(200, 200, 208)",
+        "chapterHeaderBeforeContent": "none",
+        "formulaUnitsBorderTop": "rgb(200, 200, 208)",
+        "formulaUnitsBeforeContent": "none",
+        "contentPendingBorderTop": null,
+        "contentPendingBeforeContent": null,
+        "sidebarDisplay": "none",
+        "footerDisplay": "none"
+      },
+      "mobile": {
+        "theme": "dark",
+        "tableThBorderBottom": "rgb(200, 200, 208)",
+        "tableTdBorderBottom": "rgb(200, 200, 208)",
+        "tableAfterContent": "none",
+        "tableTdAfterContent": "none",
+        "cardBeforeContent": "none",
+        "cardBorderTop": "rgb(200, 200, 208)",
+        "definitionBorderLeft": "rgb(200, 200, 208)",
+        "chapterHeaderBeforeContent": "none",
+        "formulaUnitsBorderTop": "rgb(200, 200, 208)",
+        "formulaUnitsBeforeContent": "none",
+        "contentPendingBorderTop": null,
+        "contentPendingBeforeContent": null,
+        "sidebarDisplay": "none",
+        "footerDisplay": "none"
+      }
+    },
+    "t15Budget": {
+      "remeasured": false,
+      "note": "Not re-measured for this coverage/border task. This task's changes are CSS-only; the final captures used the current theme.js (visibleScopes merge from the parallel simplification task). No new JS, layout or containment was added by the border work. Run tools/perf/measure.ps1 for both viewports if a fresh T15 comparison is required."
+    }
+  },
+  "coverage": [
+    {
+      "surface": "table grid lines",
+      "selector": ".content-table th::after, .content-table tbody tr:not(:last-child) td::after",
+      "mechanism": "background-color 200ms under .theme-fade",
+      "verified": "pixel sequence",
+      "result": {
+        "y": 205,
+        "xSamples": [
+          595,
+          671,
+          748
+        ],
+        "sourceLum": 38.9,
+        "targetLum": 218.1,
+        "intermediateFrames": 18,
+        "series": [
+          {
+            "msFromClick": -362.7,
+            "lum": 38.9
+          },
+          {
+            "msFromClick": 193.9,
+            "lum": 38.9
+          },
+          {
+            "msFromClick": 210.6,
+            "lum": 40.9
+          },
+          {
+            "msFromClick": 219.0,
+            "lum": 43.9
+          },
+          {
+            "msFromClick": 227.3,
+            "lum": 70.6
+          },
+          {
+            "msFromClick": 239.8,
+            "lum": 95.6
+          },
+          {
+            "msFromClick": 248.1,
+            "lum": 112.3
+          },
+          {
+            "msFromClick": 256.4,
+            "lum": 127.7
+          },
+          {
+            "msFromClick": 268.9,
+            "lum": 148.4
+          },
+          {
+            "msFromClick": 277.3,
+            "lum": 160.3
+          },
+          {
+            "msFromClick": 289.8,
+            "lum": 174.4
+          },
+          {
+            "msFromClick": 298.1,
+            "lum": 182.4
+          },
+          {
+            "msFromClick": 306.4,
+            "lum": 189.4
+          },
+          {
+            "msFromClick": 318.9,
+            "lum": 198.1
+          },
+          {
+            "msFromClick": 327.3,
+            "lum": 202.4
+          },
+          {
+            "msFromClick": 339.8,
+            "lum": 208.1
+          },
+          {
+            "msFromClick": 348.1,
+            "lum": 211.1
+          },
+          {
+            "msFromClick": 356.4,
+            "lum": 213.1
+          },
+          {
+            "msFromClick": 368.9,
+            "lum": 216.1
+          },
+          {
+            "msFromClick": 377.3,
+            "lum": 217.1
+          },
+          {
+            "msFromClick": 390.1,
+            "lum": 218.1
+          },
+          {
+            "msFromClick": 398.1,
+            "lum": 218.1
+          },
+          {
+            "msFromClick": 477.3,
+            "lum": 218.1
+          }
+        ]
+      },
+      "run": "final-table2"
+    },
+    {
+      "surface": "sidebar right edge",
+      "selector": ".sidebar::after",
+      "mechanism": "always-on background-color 200ms",
+      "verified": "pixel sequence",
+      "result": {
+        "y": null,
+        "xSamples": [
+          287
+        ],
+        "sourceLum": 38.9,
+        "targetLum": 218.1,
+        "intermediateFrames": 18,
+        "series": [
+          {
+            "msFromClick": -362.7,
+            "lum": 38.9
+          },
+          {
+            "msFromClick": 193.9,
+            "lum": 38.9
+          },
+          {
+            "msFromClick": 210.6,
+            "lum": 40.9
+          },
+          {
+            "msFromClick": 219.0,
+            "lum": 43.9
+          },
+          {
+            "msFromClick": 227.3,
+            "lum": 70.6
+          },
+          {
+            "msFromClick": 239.8,
+            "lum": 95.6
+          },
+          {
+            "msFromClick": 248.1,
+            "lum": 112.3
+          },
+          {
+            "msFromClick": 256.4,
+            "lum": 127.7
+          },
+          {
+            "msFromClick": 268.9,
+            "lum": 148.4
+          },
+          {
+            "msFromClick": 277.3,
+            "lum": 160.3
+          },
+          {
+            "msFromClick": 289.8,
+            "lum": 174.4
+          },
+          {
+            "msFromClick": 298.1,
+            "lum": 182.4
+          },
+          {
+            "msFromClick": 306.4,
+            "lum": 189.4
+          },
+          {
+            "msFromClick": 318.9,
+            "lum": 198.1
+          },
+          {
+            "msFromClick": 327.3,
+            "lum": 202.4
+          },
+          {
+            "msFromClick": 339.8,
+            "lum": 208.1
+          },
+          {
+            "msFromClick": 348.1,
+            "lum": 211.1
+          },
+          {
+            "msFromClick": 356.4,
+            "lum": 213.1
+          },
+          {
+            "msFromClick": 368.9,
+            "lum": 216.1
+          },
+          {
+            "msFromClick": 377.3,
+            "lum": 217.1
+          },
+          {
+            "msFromClick": 390.1,
+            "lum": 218.1
+          },
+          {
+            "msFromClick": 398.1,
+            "lum": 218.1
+          },
+          {
+            "msFromClick": 477.3,
+            "lum": 218.1
+          }
+        ]
+      },
+      "run": "final-table2"
+    },
+    {
+      "surface": "formula units separator",
+      "selector": ".formula__units::before",
+      "mechanism": "background-color 200ms under .theme-fade",
+      "verified": "pixel sequence",
+      "result": {
+        "y": 260,
+        "xSamples": [
+          699,
+          856,
+          1013
+        ],
+        "sourceLum": 38.9,
+        "targetLum": 218.1,
+        "intermediateFrames": 18,
+        "series": [
+          {
+            "msFromClick": -360.7,
+            "lum": 38.9
+          },
+          {
+            "msFromClick": 207.0,
+            "lum": 38.9
+          },
+          {
+            "msFromClick": 219.5,
+            "lum": 40.9
+          },
+          {
+            "msFromClick": 227.8,
+            "lum": 51.9
+          },
+          {
+            "msFromClick": 248.6,
+            "lum": 78.6
+          },
+          {
+            "msFromClick": 257.0,
+            "lum": 95.6
+          },
+          {
+            "msFromClick": 265.4,
+            "lum": 112.3
+          },
+          {
+            "msFromClick": 277.8,
+            "lum": 135.3
+          },
+          {
+            "msFromClick": 286.2,
+            "lum": 148.4
+          },
+          {
+            "msFromClick": 294.5,
+            "lum": 160.3
+          },
+          {
+            "msFromClick": 307.0,
+            "lum": 174.4
+          },
+          {
+            "msFromClick": 315.3,
+            "lum": 182.4
+          },
+          {
+            "msFromClick": 327.8,
+            "lum": 192.4
+          },
+          {
+            "msFromClick": 336.1,
+            "lum": 198.1
+          },
+          {
+            "msFromClick": 344.5,
+            "lum": 202.4
+          },
+          {
+            "msFromClick": 357.0,
+            "lum": 208.1
+          },
+          {
+            "msFromClick": 365.4,
+            "lum": 211.1
+          },
+          {
+            "msFromClick": 377.8,
+            "lum": 214.1
+          },
+          {
+            "msFromClick": 386.1,
+            "lum": 216.1
+          },
+          {
+            "msFromClick": 398.7,
+            "lum": 217.1
+          },
+          {
+            "msFromClick": 407.0,
+            "lum": 218.1
+          },
+          {
+            "msFromClick": 415.3,
+            "lum": 218.1
+          },
+          {
+            "msFromClick": 523.7,
+            "lum": 218.1
+          }
+        ]
+      },
+      "run": "final-extras3"
+    },
+    {
+      "surface": "sidebar brand separator",
+      "selector": ".sidebar__brand::after",
+      "mechanism": "background-color 200ms under .theme-fade",
+      "verified": "pixel sequence",
+      "result": {
+        "y": 97,
+        "xSamples": [
+          71,
+          143,
+          215
+        ],
+        "sourceLum": 38.9,
+        "targetLum": 218.1,
+        "intermediateFrames": 18,
+        "series": [
+          {
+            "msFromClick": -360.7,
+            "lum": 38.9
+          },
+          {
+            "msFromClick": 207.0,
+            "lum": 38.9
+          },
+          {
+            "msFromClick": 219.5,
+            "lum": 40.9
+          },
+          {
+            "msFromClick": 227.8,
+            "lum": 51.9
+          },
+          {
+            "msFromClick": 248.6,
+            "lum": 78.6
+          },
+          {
+            "msFromClick": 257.0,
+            "lum": 95.6
+          },
+          {
+            "msFromClick": 265.4,
+            "lum": 112.3
+          },
+          {
+            "msFromClick": 277.8,
+            "lum": 135.3
+          },
+          {
+            "msFromClick": 286.2,
+            "lum": 148.4
+          },
+          {
+            "msFromClick": 294.5,
+            "lum": 160.3
+          },
+          {
+            "msFromClick": 307.0,
+            "lum": 174.4
+          },
+          {
+            "msFromClick": 315.3,
+            "lum": 182.4
+          },
+          {
+            "msFromClick": 327.8,
+            "lum": 192.4
+          },
+          {
+            "msFromClick": 336.1,
+            "lum": 198.1
+          },
+          {
+            "msFromClick": 344.5,
+            "lum": 202.4
+          },
+          {
+            "msFromClick": 357.0,
+            "lum": 208.1
+          },
+          {
+            "msFromClick": 365.4,
+            "lum": 211.1
+          },
+          {
+            "msFromClick": 377.8,
+            "lum": 214.1
+          },
+          {
+            "msFromClick": 386.1,
+            "lum": 216.1
+          },
+          {
+            "msFromClick": 398.7,
+            "lum": 217.1
+          },
+          {
+            "msFromClick": 407.0,
+            "lum": 218.1
+          },
+          {
+            "msFromClick": 415.3,
+            "lum": 218.1
+          },
+          {
+            "msFromClick": 523.7,
+            "lum": 218.1
+          }
+        ]
+      },
+      "run": "final-extras3"
+    },
+    {
+      "surface": "nav chevron arms",
+      "selector": ".nav-topic__chevron::before/::after",
+      "mechanism": "background-color, token --fg-dim (hover --fg), 200ms under .theme-fade",
+      "verified": "pixel sequence at fixed arm pixel",
+      "result": {
+        "armPixel": {
+          "x": 253,
+          "y": 186
+        },
+        "sourceLum": 109.4,
+        "targetLum": 144.0,
+        "intermediateFrames": 21,
+        "series": [
+          {
+            "msFromClick": -360.7,
+            "lum": 109.4
+          },
+          {
+            "msFromClick": 207.0,
+            "lum": 111.4
+          },
+          {
+            "msFromClick": 219.5,
+            "lum": 111.4
+          },
+          {
+            "msFromClick": 227.8,
+            "lum": 113.5
+          },
+          {
+            "msFromClick": 248.6,
+            "lum": 118.2
+          },
+          {
+            "msFromClick": 257.0,
+            "lum": 121.0
+          },
+          {
+            "msFromClick": 265.4,
+            "lum": 123.8
+          },
+          {
+            "msFromClick": 277.8,
+            "lum": 127.5
+          },
+          {
+            "msFromClick": 286.2,
+            "lum": 129.6
+          },
+          {
+            "msFromClick": 294.5,
+            "lum": 131.7
+          },
+          {
+            "msFromClick": 307.0,
+            "lum": 133.9
+          },
+          {
+            "msFromClick": 315.3,
+            "lum": 135.4
+          },
+          {
+            "msFromClick": 327.8,
+            "lum": 137.3
+          },
+          {
+            "msFromClick": 336.1,
+            "lum": 138.3
+          },
+          {
+            "msFromClick": 344.5,
+            "lum": 138.7
+          },
+          {
+            "msFromClick": 357.0,
+            "lum": 139.7
+          },
+          {
+            "msFromClick": 365.4,
+            "lum": 140.3
+          },
+          {
+            "msFromClick": 377.8,
+            "lum": 140.4
+          },
+          {
+            "msFromClick": 386.1,
+            "lum": 141.4
+          },
+          {
+            "msFromClick": 398.7,
+            "lum": 141.4
+          },
+          {
+            "msFromClick": 407.0,
+            "lum": 141.4
+          },
+          {
+            "msFromClick": 415.3,
+            "lum": 141.4
+          },
+          {
+            "msFromClick": 523.7,
+            "lum": 144.0
+          }
+        ]
+      },
+      "run": "final-extras3"
+    },
+    {
+      "surface": "mobile top strip",
+      "selector": ".sidebar-toggle::after",
+      "mechanism": "always-on background-color 200ms",
+      "verified": "pixel sequence",
+      "result": {
+        "y": 59,
+        "xSamples": [
+          93,
+          187,
+          281
+        ],
+        "sourceLum": 38.9,
+        "targetLum": 218.1,
+        "intermediateFrames": 18,
+        "series": [
+          {
+            "msFromClick": -362.5,
+            "lum": 38.9
+          },
+          {
+            "msFromClick": 180.2,
+            "lum": 38.9
+          },
+          {
+            "msFromClick": 188.6,
+            "lum": 40.9
+          },
+          {
+            "msFromClick": 196.7,
+            "lum": 46.9
+          },
+          {
+            "msFromClick": 209.3,
+            "lum": 70.6
+          },
+          {
+            "msFromClick": 217.6,
+            "lum": 86.6
+          },
+          {
+            "msFromClick": 225.9,
+            "lum": 103.6
+          },
+          {
+            "msFromClick": 238.4,
+            "lum": 127.7
+          },
+          {
+            "msFromClick": 246.7,
+            "lum": 141.7
+          },
+          {
+            "msFromClick": 259.2,
+            "lum": 160.3
+          },
+          {
+            "msFromClick": 267.6,
+            "lum": 170.0
+          },
+          {
+            "msFromClick": 275.9,
+            "lum": 178.4
+          },
+          {
+            "msFromClick": 288.4,
+            "lum": 189.4
+          },
+          {
+            "msFromClick": 296.8,
+            "lum": 195.4
+          },
+          {
+            "msFromClick": 309.3,
+            "lum": 202.4
+          },
+          {
+            "msFromClick": 317.6,
+            "lum": 206.1
+          },
+          {
+            "msFromClick": 325.9,
+            "lum": 209.4
+          },
+          {
+            "msFromClick": 338.4,
+            "lum": 213.1
+          },
+          {
+            "msFromClick": 346.7,
+            "lum": 215.1
+          },
+          {
+            "msFromClick": 359.2,
+            "lum": 217.1
+          },
+          {
+            "msFromClick": 367.6,
+            "lum": 218.1
+          },
+          {
+            "msFromClick": 375.9,
+            "lum": 218.1
+          },
+          {
+            "msFromClick": 396.8,
+            "lum": 218.1
+          },
+          {
+            "msFromClick": 425.9,
+            "lum": 218.1
+          }
+        ]
+      },
+      "run": "final-mobile2"
+    },
+    {
+      "surface": "chapter separator",
+      "selector": ".chapter + .chapter > .chapter__header::before",
+      "mechanism": "background-color 200ms under .theme-fade",
+      "verified": "pixel sequence",
+      "result": {
+        "sourceLum": 38.9,
+        "targetLum": 218.1,
+        "intermediateFrames": 19,
+        "series": [
+          {
+            "msFromClick": -360.2,
+            "chapterSepLum": 38.9
+          },
+          {
+            "msFromClick": 269.1,
+            "chapterSepLum": 38.9
+          },
+          {
+            "msFromClick": 277.4,
+            "chapterSepLum": 40.9
+          },
+          {
+            "msFromClick": 289.9,
+            "chapterSepLum": 56.9
+          },
+          {
+            "msFromClick": 298.2,
+            "chapterSepLum": 70.6
+          },
+          {
+            "msFromClick": 306.5,
+            "chapterSepLum": 86.6
+          },
+          {
+            "msFromClick": 319.1,
+            "chapterSepLum": 112.3
+          },
+          {
+            "msFromClick": 327.4,
+            "chapterSepLum": 127.7
+          },
+          {
+            "msFromClick": 335.7,
+            "chapterSepLum": 142.3
+          },
+          {
+            "msFromClick": 348.2,
+            "chapterSepLum": 160.3
+          },
+          {
+            "msFromClick": 356.6,
+            "chapterSepLum": 170.4
+          },
+          {
+            "msFromClick": 364.9,
+            "chapterSepLum": 179.0
+          },
+          {
+            "msFromClick": 377.4,
+            "chapterSepLum": 189.4
+          },
+          {
+            "msFromClick": 385.7,
+            "chapterSepLum": 195.4
+          },
+          {
+            "msFromClick": 398.2,
+            "chapterSepLum": 202.4
+          },
+          {
+            "msFromClick": 406.5,
+            "chapterSepLum": 206.4
+          },
+          {
+            "msFromClick": 419.1,
+            "chapterSepLum": 211.1
+          },
+          {
+            "msFromClick": 427.4,
+            "chapterSepLum": 213.1
+          },
+          {
+            "msFromClick": 435.7,
+            "chapterSepLum": 215.1
+          },
+          {
+            "msFromClick": 448.2,
+            "chapterSepLum": 216.1
+          },
+          {
+            "msFromClick": 456.5,
+            "chapterSepLum": 217.1
+          },
+          {
+            "msFromClick": 473.2,
+            "chapterSepLum": 218.1
+          },
+          {
+            "msFromClick": 494.1,
+            "chapterSepLum": 218.1
+          },
+          {
+            "msFromClick": 569.1,
+            "chapterSepLum": 218.1
+          }
+        ]
+      },
+      "run": "final-boundary2"
+    },
+    {
+      "surface": "chapter summary card frame",
+      "selector": ".content-card::before (chapter-summary)",
+      "mechanism": "masked background-color 200ms under .theme-fade",
+      "verified": "pixel sequence (top and bottom rules)",
+      "result": {
+        "top": {
+          "sourceLum": 38.9,
+          "targetLum": 218.1,
+          "intermediateFrames": 19,
+          "series": [
+            {
+              "msFromClick": -360.2,
+              "summaryTopLum": 38.9
+            },
+            {
+              "msFromClick": 269.1,
+              "summaryTopLum": 38.9
+            },
+            {
+              "msFromClick": 277.4,
+              "summaryTopLum": 40.9
+            },
+            {
+              "msFromClick": 289.9,
+              "summaryTopLum": 56.9
+            },
+            {
+              "msFromClick": 298.2,
+              "summaryTopLum": 70.6
+            },
+            {
+              "msFromClick": 306.5,
+              "summaryTopLum": 86.6
+            },
+            {
+              "msFromClick": 319.1,
+              "summaryTopLum": 112.3
+            },
+            {
+              "msFromClick": 327.4,
+              "summaryTopLum": 127.7
+            },
+            {
+              "msFromClick": 335.7,
+              "summaryTopLum": 142.3
+            },
+            {
+              "msFromClick": 348.2,
+              "summaryTopLum": 160.3
+            },
+            {
+              "msFromClick": 356.6,
+              "summaryTopLum": 170.4
+            },
+            {
+              "msFromClick": 364.9,
+              "summaryTopLum": 179.0
+            },
+            {
+              "msFromClick": 377.4,
+              "summaryTopLum": 189.4
+            },
+            {
+              "msFromClick": 385.7,
+              "summaryTopLum": 195.4
+            },
+            {
+              "msFromClick": 398.2,
+              "summaryTopLum": 202.4
+            },
+            {
+              "msFromClick": 406.5,
+              "summaryTopLum": 206.4
+            },
+            {
+              "msFromClick": 419.1,
+              "summaryTopLum": 211.1
+            },
+            {
+              "msFromClick": 427.4,
+              "summaryTopLum": 213.1
+            },
+            {
+              "msFromClick": 435.7,
+              "summaryTopLum": 215.1
+            },
+            {
+              "msFromClick": 448.2,
+              "summaryTopLum": 216.1
+            },
+            {
+              "msFromClick": 456.5,
+              "summaryTopLum": 217.1
+            },
+            {
+              "msFromClick": 473.2,
+              "summaryTopLum": 218.1
+            },
+            {
+              "msFromClick": 494.1,
+              "summaryTopLum": 218.1
+            },
+            {
+              "msFromClick": 569.1,
+              "summaryTopLum": 218.1
+            }
+          ]
+        },
+        "bottom": {
+          "sourceLum": 38.9,
+          "targetLum": 218.1,
+          "intermediateFrames": 19,
+          "series": [
+            {
+              "msFromClick": -360.2,
+              "summaryBottomLum": 38.9
+            },
+            {
+              "msFromClick": 269.1,
+              "summaryBottomLum": 38.9
+            },
+            {
+              "msFromClick": 277.4,
+              "summaryBottomLum": 40.9
+            },
+            {
+              "msFromClick": 289.9,
+              "summaryBottomLum": 56.9
+            },
+            {
+              "msFromClick": 298.2,
+              "summaryBottomLum": 70.6
+            },
+            {
+              "msFromClick": 306.5,
+              "summaryBottomLum": 86.6
+            },
+            {
+              "msFromClick": 319.1,
+              "summaryBottomLum": 112.3
+            },
+            {
+              "msFromClick": 327.4,
+              "summaryBottomLum": 127.7
+            },
+            {
+              "msFromClick": 335.7,
+              "summaryBottomLum": 142.3
+            },
+            {
+              "msFromClick": 348.2,
+              "summaryBottomLum": 160.3
+            },
+            {
+              "msFromClick": 356.6,
+              "summaryBottomLum": 170.4
+            },
+            {
+              "msFromClick": 364.9,
+              "summaryBottomLum": 179.0
+            },
+            {
+              "msFromClick": 377.4,
+              "summaryBottomLum": 189.4
+            },
+            {
+              "msFromClick": 385.7,
+              "summaryBottomLum": 195.4
+            },
+            {
+              "msFromClick": 398.2,
+              "summaryBottomLum": 202.4
+            },
+            {
+              "msFromClick": 406.5,
+              "summaryBottomLum": 206.4
+            },
+            {
+              "msFromClick": 419.1,
+              "summaryBottomLum": 211.1
+            },
+            {
+              "msFromClick": 427.4,
+              "summaryBottomLum": 213.1
+            },
+            {
+              "msFromClick": 435.7,
+              "summaryBottomLum": 215.1
+            },
+            {
+              "msFromClick": 448.2,
+              "summaryBottomLum": 216.1
+            },
+            {
+              "msFromClick": 456.5,
+              "summaryBottomLum": 217.1
+            },
+            {
+              "msFromClick": 473.2,
+              "summaryBottomLum": 218.1
+            },
+            {
+              "msFromClick": 494.1,
+              "summaryBottomLum": 218.1
+            },
+            {
+              "msFromClick": 569.1,
+              "summaryBottomLum": 218.1
+            }
+          ]
+        }
+      },
+      "run": "final-boundary2"
+    },
+    {
+      "surface": "footer separator",
+      "selector": ".site-footer::before",
+      "mechanism": "background-color 200ms under .theme-fade",
+      "verified": "pixel sequence",
+      "result": {
+        "sourceLum": 38.9,
+        "targetLum": 218.1,
+        "intermediateFrames": 18,
+        "series": [
+          {
+            "msFromClick": -362.8,
+            "lineLum": 38.9
+          },
+          {
+            "msFromClick": 183.9,
+            "lineLum": 38.9
+          },
+          {
+            "msFromClick": 192.3,
+            "lineLum": 40.9
+          },
+          {
+            "msFromClick": 204.8,
+            "lineLum": 56.9
+          },
+          {
+            "msFromClick": 213.1,
+            "lineLum": 70.6
+          },
+          {
+            "msFromClick": 221.4,
+            "lineLum": 86.6
+          },
+          {
+            "msFromClick": 229.8,
+            "lineLum": 103.7
+          },
+          {
+            "msFromClick": 242.3,
+            "lineLum": 127.7
+          },
+          {
+            "msFromClick": 250.6,
+            "lineLum": 142.3
+          },
+          {
+            "msFromClick": 263.1,
+            "lineLum": 160.3
+          },
+          {
+            "msFromClick": 271.4,
+            "lineLum": 170.4
+          },
+          {
+            "msFromClick": 279.8,
+            "lineLum": 179.0
+          },
+          {
+            "msFromClick": 292.3,
+            "lineLum": 189.4
+          },
+          {
+            "msFromClick": 300.6,
+            "lineLum": 195.4
+          },
+          {
+            "msFromClick": 313.1,
+            "lineLum": 202.4
+          },
+          {
+            "msFromClick": 321.4,
+            "lineLum": 206.4
+          },
+          {
+            "msFromClick": 329.8,
+            "lineLum": 210.0
+          },
+          {
+            "msFromClick": 342.3,
+            "lineLum": 213.1
+          },
+          {
+            "msFromClick": 350.6,
+            "lineLum": 215.1
+          },
+          {
+            "msFromClick": 363.1,
+            "lineLum": 217.1
+          },
+          {
+            "msFromClick": 371.4,
+            "lineLum": 218.1
+          },
+          {
+            "msFromClick": 379.8,
+            "lineLum": 218.1
+          },
+          {
+            "msFromClick": 400.6,
+            "lineLum": 218.1
+          },
+          {
+            "msFromClick": 413.1,
+            "lineLum": 218.1
+          }
+        ]
+      },
+      "run": "final-footer2"
+    },
+    {
+      "surface": "content-pending rules",
+      "selector": ".content-pending::before/::after",
+      "mechanism": "background-color 200ms under .theme-fade",
+      "verified": "not present in the fully rendered tree (count 0); CSS and print fallback only",
+      "result": {
+        "count": 0
+      },
+      "run": "final-table2"
+    }
+  ],
+  "phases": {
+    "mobileTable": {
+      "frames": 24,
+      "targets": {
+        "tableLine": {
+          "y": 227,
+          "xSamples": [
+            89,
+            129,
+            169
+          ],
+          "sourceLum": 38.9,
+          "targetLum": 218.1,
+          "intermediateFrames": 18,
+          "series": [
+            {
+              "msFromClick": -362.5,
+              "lum": 38.9
+            },
+            {
+              "msFromClick": 180.2,
+              "lum": 38.9
+            },
+            {
+              "msFromClick": 188.6,
+              "lum": 40.9
+            },
+            {
+              "msFromClick": 196.7,
+              "lum": 46.9
+            },
+            {
+              "msFromClick": 209.3,
+              "lum": 70.6
+            },
+            {
+              "msFromClick": 217.6,
+              "lum": 86.6
+            },
+            {
+              "msFromClick": 225.9,
+              "lum": 103.6
+            },
+            {
+              "msFromClick": 238.4,
+              "lum": 127.7
+            },
+            {
+              "msFromClick": 246.7,
+              "lum": 141.7
+            },
+            {
+              "msFromClick": 259.2,
+              "lum": 160.3
+            },
+            {
+              "msFromClick": 267.6,
+              "lum": 170.0
+            },
+            {
+              "msFromClick": 275.9,
+              "lum": 178.4
+            },
+            {
+              "msFromClick": 288.4,
+              "lum": 189.4
+            },
+            {
+              "msFromClick": 296.8,
+              "lum": 195.4
+            },
+            {
+              "msFromClick": 309.3,
+              "lum": 202.4
+            },
+            {
+              "msFromClick": 317.6,
+              "lum": 206.1
+            },
+            {
+              "msFromClick": 325.9,
+              "lum": 209.4
+            },
+            {
+              "msFromClick": 338.4,
+              "lum": 213.1
+            },
+            {
+              "msFromClick": 346.7,
+              "lum": 215.1
+            },
+            {
+              "msFromClick": 359.2,
+              "lum": 217.1
+            },
+            {
+              "msFromClick": 367.6,
+              "lum": 218.1
+            },
+            {
+              "msFromClick": 375.9,
+              "lum": 218.1
+            },
+            {
+              "msFromClick": 396.8,
+              "lum": 218.1
+            },
+            {
+              "msFromClick": 425.9,
+              "lum": 218.1
+            }
+          ]
+        },
+        "sidebarToggleLine": {
+          "y": 59,
+          "xSamples": [
+            93,
+            187,
+            281
+          ],
+          "sourceLum": 38.9,
+          "targetLum": 218.1,
+          "intermediateFrames": 18,
+          "series": [
+            {
+              "msFromClick": -362.5,
+              "lum": 38.9
+            },
+            {
+              "msFromClick": 180.2,
+              "lum": 38.9
+            },
+            {
+              "msFromClick": 188.6,
+              "lum": 40.9
+            },
+            {
+              "msFromClick": 196.7,
+              "lum": 46.9
+            },
+            {
+              "msFromClick": 209.3,
+              "lum": 70.6
+            },
+            {
+              "msFromClick": 217.6,
+              "lum": 86.6
+            },
+            {
+              "msFromClick": 225.9,
+              "lum": 103.6
+            },
+            {
+              "msFromClick": 238.4,
+              "lum": 127.7
+            },
+            {
+              "msFromClick": 246.7,
+              "lum": 141.7
+            },
+            {
+              "msFromClick": 259.2,
+              "lum": 160.3
+            },
+            {
+              "msFromClick": 267.6,
+              "lum": 170.0
+            },
+            {
+              "msFromClick": 275.9,
+              "lum": 178.4
+            },
+            {
+              "msFromClick": 288.4,
+              "lum": 189.4
+            },
+            {
+              "msFromClick": 296.8,
+              "lum": 195.4
+            },
+            {
+              "msFromClick": 309.3,
+              "lum": 202.4
+            },
+            {
+              "msFromClick": 317.6,
+              "lum": 206.1
+            },
+            {
+              "msFromClick": 325.9,
+              "lum": 209.4
+            },
+            {
+              "msFromClick": 338.4,
+              "lum": 213.1
+            },
+            {
+              "msFromClick": 346.7,
+              "lum": 215.1
+            },
+            {
+              "msFromClick": 359.2,
+              "lum": 217.1
+            },
+            {
+              "msFromClick": 367.6,
+              "lum": 218.1
+            },
+            {
+              "msFromClick": 375.9,
+              "lum": 218.1
+            },
+            {
+              "msFromClick": 396.8,
+              "lum": 218.1
+            },
+            {
+              "msFromClick": 425.9,
+              "lum": 218.1
+            }
+          ]
+        }
+      },
+      "geometry": {
+        "scrollY": 678,
+        "table": {
+          "left": 49,
+          "top": 160.265625,
+          "right": 493.5,
+          "bottom": 682.609375,
+          "width": 444.5,
+          "height": 522.34375
+        },
+        "th": {
+          "left": 49,
+          "top": 160.265625,
+          "right": 209.375,
+          "bottom": 227.640625,
+          "width": 160.375,
+          "height": 67.375
+        },
+        "td": {
+          "left": 49,
+          "top": 227.640625,
+          "right": 209.375,
+          "bottom": 280.6875,
+          "width": 160.375,
+          "height": 53.046875
+        },
+        "card": {
+          "left": 32,
+          "top": 143.265625,
+          "right": 343,
+          "bottom": 714.609375
+        },
+        "innerScope": "subtopic",
+        "sidebarWidth": 320,
+        "sidebarHeight": 784,
+        "sidebarToggle": {
+          "left": 0,
+          "top": 0,
+          "right": 375,
+          "bottom": 60,
+          "width": 375,
+          "height": 60
+        }
+      }
+    },
+    "desktopTable": {
+      "frames": 23,
+      "targets": {
+        "tableLine": {
+          "y": 205,
+          "xSamples": [
+            595,
+            671,
+            748
+          ],
+          "sourceLum": 38.9,
+          "targetLum": 218.1,
+          "intermediateFrames": 18,
+          "series": [
+            {
+              "msFromClick": -362.7,
+              "lum": 38.9
+            },
+            {
+              "msFromClick": 193.9,
+              "lum": 38.9
+            },
+            {
+              "msFromClick": 210.6,
+              "lum": 40.9
+            },
+            {
+              "msFromClick": 219.0,
+              "lum": 43.9
+            },
+            {
+              "msFromClick": 227.3,
+              "lum": 70.6
+            },
+            {
+              "msFromClick": 239.8,
+              "lum": 95.6
+            },
+            {
+              "msFromClick": 248.1,
+              "lum": 112.3
+            },
+            {
+              "msFromClick": 256.4,
+              "lum": 127.7
+            },
+            {
+              "msFromClick": 268.9,
+              "lum": 148.4
+            },
+            {
+              "msFromClick": 277.3,
+              "lum": 160.3
+            },
+            {
+              "msFromClick": 289.8,
+              "lum": 174.4
+            },
+            {
+              "msFromClick": 298.1,
+              "lum": 182.4
+            },
+            {
+              "msFromClick": 306.4,
+              "lum": 189.4
+            },
+            {
+              "msFromClick": 318.9,
+              "lum": 198.1
+            },
+            {
+              "msFromClick": 327.3,
+              "lum": 202.4
+            },
+            {
+              "msFromClick": 339.8,
+              "lum": 208.1
+            },
+            {
+              "msFromClick": 348.1,
+              "lum": 211.1
+            },
+            {
+              "msFromClick": 356.4,
+              "lum": 213.1
+            },
+            {
+              "msFromClick": 368.9,
+              "lum": 216.1
+            },
+            {
+              "msFromClick": 377.3,
+              "lum": 217.1
+            },
+            {
+              "msFromClick": 390.1,
+              "lum": 218.1
+            },
+            {
+              "msFromClick": 398.1,
+              "lum": 218.1
+            },
+            {
+              "msFromClick": 477.3,
+              "lum": 218.1
+            }
+          ]
+        },
+        "sidebarLine": {
+          "y": null,
+          "xSamples": [
+            287
+          ],
+          "sourceLum": 38.9,
+          "targetLum": 218.1,
+          "intermediateFrames": 18,
+          "series": [
+            {
+              "msFromClick": -362.7,
+              "lum": 38.9
+            },
+            {
+              "msFromClick": 193.9,
+              "lum": 38.9
+            },
+            {
+              "msFromClick": 210.6,
+              "lum": 40.9
+            },
+            {
+              "msFromClick": 219.0,
+              "lum": 43.9
+            },
+            {
+              "msFromClick": 227.3,
+              "lum": 70.6
+            },
+            {
+              "msFromClick": 239.8,
+              "lum": 95.6
+            },
+            {
+              "msFromClick": 248.1,
+              "lum": 112.3
+            },
+            {
+              "msFromClick": 256.4,
+              "lum": 127.7
+            },
+            {
+              "msFromClick": 268.9,
+              "lum": 148.4
+            },
+            {
+              "msFromClick": 277.3,
+              "lum": 160.3
+            },
+            {
+              "msFromClick": 289.8,
+              "lum": 174.4
+            },
+            {
+              "msFromClick": 298.1,
+              "lum": 182.4
+            },
+            {
+              "msFromClick": 306.4,
+              "lum": 189.4
+            },
+            {
+              "msFromClick": 318.9,
+              "lum": 198.1
+            },
+            {
+              "msFromClick": 327.3,
+              "lum": 202.4
+            },
+            {
+              "msFromClick": 339.8,
+              "lum": 208.1
+            },
+            {
+              "msFromClick": 348.1,
+              "lum": 211.1
+            },
+            {
+              "msFromClick": 356.4,
+              "lum": 213.1
+            },
+            {
+              "msFromClick": 368.9,
+              "lum": 216.1
+            },
+            {
+              "msFromClick": 377.3,
+              "lum": 217.1
+            },
+            {
+              "msFromClick": 390.1,
+              "lum": 218.1
+            },
+            {
+              "msFromClick": 398.1,
+              "lum": 218.1
+            },
+            {
+              "msFromClick": 477.3,
+              "lum": 218.1
+            }
+          ]
+        }
+      },
+      "geometry": {
+        "scrollY": 475,
+        "table": {
+          "left": 518.546875,
+          "top": 160,
+          "right": 1194.453125,
+          "bottom": 576.765625,
+          "width": 675.90625,
+          "height": 416.765625
+        },
+        "th": {
+          "left": 518.546875,
+          "top": 160,
+          "right": 824.59375,
+          "bottom": 205.9375,
+          "width": 306.046875,
+          "height": 45.9375
+        },
+        "td": {
+          "left": 518.546875,
+          "top": 205.9375,
+          "right": 824.59375,
+          "bottom": 258.984375,
+          "width": 306.046875,
+          "height": 53.046875
+        },
+        "card": {
+          "left": 517.546875,
+          "top": 159,
+          "right": 1195.453125,
+          "bottom": 577.765625
+        },
+        "innerScope": "subtopic",
+        "sidebarWidth": 288,
+        "sidebarHeight": 900,
+        "sidebarToggle": null
+      }
+    }
+  },
+  "caveats": [
+    "T15 budget was not re-measured on either viewport; this evidence records that fact rather than claiming compliance.",
+    "content-pending has no rendered instance in the complete tree (0 nodes), so its rules were implemented in CSS but not pixel-sampled.",
+    "The chevron is an icon built from two 1px pseudo arms using --fg-dim (hover --fg); it was sampled at a fixed arm pixel and showed intermediate frames after switching away from currentColor.",
+    "The table-wrap card frame is drawn 1px inside the transparent border because contain: paint clips descendants to the padding box; geometry is unchanged.",
+    "The definition card's 2px left rule uses the same masked pseudo frame and was checked by print computed style, not separately pixel-sampled.",
+    "Only 1440x900 and 390x844 at deviceScaleFactor 1 were captured; the temporary harness and frames are not committed.",
+    "Residual animations under prefers-reduced-motion are pre-existing sidebar nav-rail ::before background-color (120ms) and footer-button colour (200ms) transitions, not the new fade scopes.",
+    "Concurrent workspace changes: assets/js/theme.js (visibleScopes merge) and docs/performance-optimization.md were modified by other tasks while this coverage task ran; this task did not edit them. The final captures used the current theme.js hash recorded in build.sourceHashes."
+  ]
+}

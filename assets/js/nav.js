@@ -57,14 +57,11 @@
     return topic.level === "AP" ? "AP" : String(topic.number == null ? 0 : topic.number).padStart(2, "0");
   }
 
-  function init(navData) {
-    var nav = document.getElementById("navigation");
-    var sidebar = document.getElementById("sidebar");
-    var toggle = document.getElementById("sidebar-toggle");
-    var collapse = document.getElementById("sidebar-collapse");
-    var backdrop = document.getElementById("sidebar-backdrop");
-    if (!nav || !sidebar || !toggle || !backdrop) return;
-
+  // The sidebar markup depends only on the manifest, not on the rendered
+  // chapters, so it can be built before rendering starts. init() needs the
+  // finished document to capture its sections and links, which is why the
+  // markup is filled first and init() only wires up behaviour afterwards.
+  function navigationMarkup(navData) {
     var data = navData || {};
     var navigation = Array.isArray(data.navigation) ? data.navigation : [];
     var topics = Array.isArray(data.topics) ? data.topics : [];
@@ -131,25 +128,74 @@
       );
     }
 
-    function buildNavigation() {
-      return navigation
-        .map(function (group) {
-          return (
-            '<section class="nav-group" aria-labelledby="nav-group-' +
-            escapeHtml(group.id) +
-            '">\n      <h2 class="nav-group__label" id="nav-group-' +
-            escapeHtml(group.id) +
-            '">' +
-            escapeHtml(group.label) +
-            '</h2>\n      <ol class="nav-group__list">' +
-            group.items.map(buildTopicItem).join("") +
-            "</ol>\n    </section>"
-          );
-        })
-        .join("");
-    }
+    return navigation
+      .map(function (group) {
+        return (
+          '<section class="nav-group" aria-labelledby="nav-group-' +
+          escapeHtml(group.id) +
+          '">\n      <h2 class="nav-group__label" id="nav-group-' +
+          escapeHtml(group.id) +
+          '">' +
+          escapeHtml(group.label) +
+          '</h2>\n      <ol class="nav-group__list">' +
+          group.items.map(buildTopicItem).join("") +
+          "</ol>\n    </section>"
+        );
+      })
+      .join("");
+  }
 
-    nav.innerHTML = buildNavigation();
+  // Fill the sidebar as soon as the manifest is available instead of waiting
+  // for rendering to finish. The collapsed preference and the closed mobile
+  // drawer are applied here too, so a reader who prefers the collapsed
+  // sidebar never sees it open and a closed drawer exposes no hidden links.
+  function fillNavigation(navData) {
+    var nav = document.getElementById("navigation");
+    if (!nav || nav.firstElementChild) return;
+    nav.innerHTML = navigationMarkup(navData);
+    var collapsed = readCollapsed();
+    document.body.classList.toggle("sidebar-collapsed", collapsed);
+    var sidebar = document.getElementById("sidebar");
+    var mobile = window.matchMedia(MOBILE_QUERY).matches;
+    if (sidebar && mobile) {
+      sidebar.inert = true;
+      sidebar.setAttribute("aria-hidden", "true");
+    }
+    // init() syncs these controls once rendering finishes; setting their initial
+    // state here keeps the visible control consistent during the wait.
+    var collapseButton = document.getElementById("sidebar-collapse");
+    var toggleButton = document.getElementById("sidebar-toggle");
+    if (mobile) {
+      if (toggleButton) {
+        toggleButton.textContent = "Contents";
+        toggleButton.setAttribute("aria-expanded", "false");
+        toggleButton.setAttribute("aria-label", "Open contents");
+      }
+    } else if (collapseButton) {
+      collapseButton.textContent = collapsed ? "Show contents" : "Hide contents";
+      collapseButton.setAttribute("aria-expanded", String(!collapsed));
+      collapseButton.setAttribute("aria-label", collapsed ? "Expand contents" : "Collapse contents");
+    }
+  }
+
+  function init(navData) {
+    var nav = document.getElementById("navigation");
+    var sidebar = document.getElementById("sidebar");
+    var toggle = document.getElementById("sidebar-toggle");
+    var collapse = document.getElementById("sidebar-collapse");
+    var backdrop = document.getElementById("sidebar-backdrop");
+    if (!nav || !sidebar || !toggle || !backdrop) return;
+
+    var data = navData || {};
+    var topics = Array.isArray(data.topics) ? data.topics : [];
+    var topicById = new Map();
+    topics.forEach(function (topic) {
+      if (topic && topic.id) topicById.set(topic.id, topic);
+    });
+
+    // Normally fillNavigation() already built the markup before rendering
+    // started; build it here only when that call was skipped or failed.
+    if (!nav.firstElementChild) nav.innerHTML = navigationMarkup(data);
 
     // One-time index of the rendered links: scrolling then touches only the
     // links whose state actually changes instead of every link in the tree.
@@ -710,9 +756,10 @@
 
     var content = document.getElementById("content");
     if (content && typeof ResizeObserver === "function") {
-      // Chapters swap their contain-intrinsic placeholders for real heights as
-      // they render, which changes the document height mid-scroll. Refresh the
-      // cached value after layout rather than reading it on every frame.
+      // Chunked rendering inserts chapters and subtopics over several frames,
+      // and KaTeX fonts settle afterwards, so the document height changes
+      // while the page is open. Refresh the cached value after layout rather
+      // than reading it on every frame.
       contentObserver = new ResizeObserver(scheduleHeightRefresh);
       contentObserver.observe(content);
     }
@@ -761,5 +808,5 @@
     }
   }
 
-  window.PR_NAV = Object.freeze({ init: init });
+  window.PR_NAV = Object.freeze({ fill: fillNavigation, init: init });
 })();

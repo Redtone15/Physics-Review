@@ -4,13 +4,25 @@
   z-index: 20;
   width: var(--sidebar-width);
   overflow: hidden;
-  border-right: 1px solid var(--line);
+  /* The right edge rule is a ::after line painted with background-color.
+     The 1px border becomes 1px of right padding, which keeps the inner panel
+     width and the outer edge identical. */
+  padding-right: 1px;
   background: var(--bg);
   transition:
     width 200ms cubic-bezier(0.2, 0.7, 0.2, 1),
-    transform 200ms cubic-bezier(0.2, 0.7, 0.2, 1),
-    background-color 200ms ease,
-    border-color 80ms ease-out;
+    transform 200ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.sidebar::after {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 1px;
+  background-color: var(--line);
+  content: "";
+  pointer-events: none;
 }
 
 .sidebar__inner {
@@ -21,6 +33,7 @@
 }
 
 .sidebar__brand {
+  position: relative;
   display: flex;
   flex: 0 0 auto;
   min-height: var(--s9);
@@ -28,11 +41,23 @@
   justify-content: center;
   gap: var(--s1);
   padding: var(--s5) var(--s5) var(--s4);
-  border-bottom: 1px solid var(--line);
+  /* The visible rule is a ::after line; the transparent 1px border keeps the
+     layout height unchanged. */
+  border-bottom: 1px solid transparent;
   color: var(--fg);
   text-decoration: none;
   white-space: nowrap;
-  transition: color 120ms ease;
+}
+
+.sidebar__brand::after {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 1px;
+  background-color: var(--line);
+  content: "";
+  pointer-events: none;
 }
 
 .sidebar__brand:hover {
@@ -93,7 +118,6 @@
   letter-spacing: 0.02em;
   opacity: 0.85;
   transition:
-    color 200ms ease,
     opacity 200ms ease,
     padding 200ms cubic-bezier(0.2, 0.7, 0.2, 1),
     letter-spacing 200ms cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -153,7 +177,6 @@
   color: var(--fg-muted);
   line-height: 1.45;
   text-decoration: none;
-  transition: color 120ms ease, background-color 120ms ease;
 }
 
 .nav-topic-link::before,
@@ -164,7 +187,6 @@
   border-radius: 2px;
   background: transparent;
   content: "";
-  transition: background-color 120ms ease;
 }
 
 .nav-topic-link:hover,
@@ -224,7 +246,6 @@
   border-radius: var(--s1);
   background: transparent;
   color: var(--fg-dim);
-  transition: color 120ms ease, background-color 120ms ease;
 }
 
 .nav-topic__toggle:hover {
@@ -233,12 +254,41 @@
 }
 
 .nav-topic__chevron {
+  position: relative;
   width: var(--s2);
   height: var(--s2);
-  border-right: 1px solid currentColor;
-  border-bottom: 1px solid currentColor;
+  /* Two 1px arms painted with background-color replace the border chevron;
+     the rotation still applies to the element and both arms. */
   transform: rotate(-45deg);
   transition: transform 160ms ease;
+}
+
+.nav-topic__chevron::before,
+.nav-topic__chevron::after {
+  position: absolute;
+  /* A static token (not currentColor) lets the arms follow the theme colour. */
+  background-color: var(--fg-dim);
+  content: "";
+  pointer-events: none;
+}
+
+.nav-topic__chevron::before {
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+}
+
+.nav-topic__chevron::after {
+  right: 0;
+  bottom: 0;
+  width: 1px;
+  height: 100%;
+}
+
+.nav-topic__toggle:hover .nav-topic__chevron::before,
+.nav-topic__toggle:hover .nav-topic__chevron::after {
+  background-color: var(--fg);
 }
 
 .nav-topic.is-open .nav-topic__chevron {
@@ -276,7 +326,6 @@
   font-size: var(--fs-small);
   line-height: 1.45;
   text-decoration: none;
-  transition: color 120ms ease, background-color 120ms ease;
 }
 
 .nav-subtopic-link__number {
@@ -391,7 +440,9 @@ body.sidebar-collapsed .sidebar-collapse {
     height: var(--anchor-offset);
     padding: 0 var(--s6);
     border: 0;
-    border-bottom: 1px solid var(--line);
+    /* The top-strip rule uses the same background-color line technique as the
+       sidebar edge. */
+    border-bottom: 1px solid transparent;
     border-radius: 0;
     background: var(--bg);
     color: var(--fg-muted);
@@ -401,6 +452,17 @@ body.sidebar-collapsed .sidebar-collapse {
     line-height: 1.2;
     letter-spacing: 0.02em;
     text-align: left;
+  }
+
+  .sidebar-toggle::after {
+    position: absolute;
+    right: 0;
+    bottom: -1px;
+    left: 0;
+    height: 1px;
+    background-color: var(--line);
+    content: "";
+    pointer-events: none;
   }
 
   .sidebar-toggle:hover {
@@ -424,8 +486,8 @@ body.sidebar-collapsed .sidebar-collapse {
   .sidebar-collapse,
   .theme-toggle,
   .sidebar-toggle,
-  .sidebar__brand,
-  .sidebar__nav {
+  .sidebar__nav,
+  .sidebar__brand {
     transition: none;
   }
 }

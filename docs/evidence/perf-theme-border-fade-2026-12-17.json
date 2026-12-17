@@ -1,0 +1,966 @@
+{
+  "schemaVersion": 1,
+  "kind": "theme-border-fade",
+  "task": "T36",
+  "generatedAt": "2026-12-17T11:25:38+08:00",
+  "status": "pass",
+  "summary": "1px rules (table grid, chapter separator, chapter-summary card frame, footer separator, sidebar right edge, white content cards) now paint with pseudo-element background-color and show intermediate frames at 1440x900 on file://; geometry, console, reduced-motion and print checks pass.",
+  "url": "file:///D:/IdealProject/Physics%20Review/index.html",
+  "viewport": {
+    "width": 1440,
+    "height": 900,
+    "deviceScaleFactor": 1
+  },
+  "cpuThrottle": 1,
+  "method": {
+    "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+    "isolation": "one fresh headless Edge process and one fresh temporary profile per capture; no socket or profile reuse",
+    "sessions": "3 sessions: table/sidebar/card, chapter/summary boundary, footer",
+    "frames": "Page.startScreencast format=png, maxWidth=1440, maxHeight=900, everyNthFrame=1, per-frame Page.screencastFrameAck",
+    "clock": "frame time = screencast metadata.timestamp*1000 - (performance.timeOrigin + performance.now()) at the click",
+    "luminance": "0.299R + 0.587G + 0.114B; line pixel row detected from the pre-click (dark) frame; values are medians over 3 x samples",
+    "scroll": "table session scrolled to a visible .content-table; boundary session scrolled so the summary card top is at y=120 and the following chapter separator at y~727; footer session scrolled to the page bottom",
+    "harness": "temporary Node/Python harness under %TEMP%/pr-border-dev (not committed); raw frames kept in the same temporary directory only"
+  },
+  "build": {
+    "gitHead": "9e030f9",
+    "changedFiles": {
+      "assets/css/content.css": "a916d5eb738b6ecbe5600bdad57c1a3f295ff3ebe26dcb4650499b1763f53a04",
+      "assets/css/layout.css": "87296d4c246a3b852bcdd8b7fc359b1deb6e415364e40c0108c98bc43ca3950e",
+      "assets/css/sidebar.css": "39e5c6b53e5d2e217b8610a925df21c3eb5054c0d84a408dfc90266e38307b3f",
+      "assets/css/print.css": "ad766cc169f0a415d7c4a5fd81ab44e7e1baf18aef03a709b5d2a6028fc76963"
+    },
+    "unchangedRelevantFiles": {
+      "assets/css/base.css": "cf4d0cc1ef473623b01c942840bac3f8b0329630990fd10c12fb9a6e5bb9e98d",
+      "assets/js/theme.js": "61284e5002500def8ffd3f796bb4b3513435ebe6e32d82c8723a56dc67c5ff9e"
+    }
+  },
+  "controls": {
+    "geometryStable": true,
+    "geometry": "content, sidebar, table, card and footer getBoundingClientRect values (and scrollY) are identical before and after the theme click in all three sessions",
+    "consoleEntries": 0,
+    "viewTransition": {
+      "apiAvailable": true,
+      "used": false,
+      "note": "theme.js is unchanged; no startViewTransition or view-transition CSS exists in assets; animation labels contained only CSS transitions"
+    },
+    "reducedMotion": {
+      "mediaMatches": true,
+      "fadeScopesAfterClick": 0,
+      "linePseudoBefore": {
+        "table": "rgb(215, 218, 227)",
+        "sidebar": "rgb(215, 218, 227)",
+        "card": "rgb(215, 218, 227)",
+        "chapterHeader": "rgb(215, 218, 227)",
+        "footer": "rgb(215, 218, 227)"
+      },
+      "linePseudoImmediatelyAfterClick": {
+        "table": "rgb(38, 38, 46)",
+        "sidebar": "rgb(38, 38, 46)",
+        "card": "rgb(38, 38, 46)",
+        "chapterHeader": "rgb(38, 38, 46)",
+        "footer": "rgb(38, 38, 46)"
+      },
+      "animationsAfterSettle": 0,
+      "residualAnimationsRightAfterClick": 4,
+      "residualAnimationLabels": [
+        "background-color@::before",
+        "background-color@::before",
+        "color",
+        "color"
+      ],
+      "note": "No theme-fade scope is added, so all new pseudo lines switch to the target colour synchronously. The few animations that still start are pre-existing sidebar nav-rail ::before background-color (120ms) and footer-button colour (200ms) transitions; they were not introduced by this change."
+    },
+    "print": {
+      "theme": "dark",
+      "tableThBorderBottom": "rgb(200, 200, 208)",
+      "tableTdBorderBottom": "rgb(200, 200, 208)",
+      "tableAfterContent": "none",
+      "tableTdAfterContent": "none",
+      "cardBeforeContent": "none",
+      "cardBorderTop": "rgb(200, 200, 208)",
+      "definitionBorderLeft": "rgb(200, 200, 208)",
+      "chapterHeaderBeforeContent": "none",
+      "sidebarDisplay": "none",
+      "footerDisplay": "none"
+    },
+    "t15Budget": {
+      "remeasured": false,
+      "note": "Not re-measured in this focused border task; the change is CSS-only, theme.js is unchanged, and no new JS, layout or containment was added. Run tools/perf/measure.ps1 as the follow-up gate."
+    }
+  },
+  "phases": {
+    "tableSidebarCard": {
+      "frames": 24,
+      "click": 1797477673941.8,
+      "tableLine": {
+        "y": 205,
+        "xSamples": [
+          595,
+          671,
+          748
+        ],
+        "sourceLum": 38.9,
+        "targetLum": 218.1,
+        "intermediateFrames": 18,
+        "series": [
+          {
+            "msFromClick": -357.3,
+            "lum": 38.9
+          },
+          {
+            "msFromClick": 215.9,
+            "lum": 38.9
+          },
+          {
+            "msFromClick": 224.2,
+            "lum": 43.9
+          },
+          {
+            "msFromClick": 232.6,
+            "lum": 51.9
+          },
+          {
+            "msFromClick": 245.1,
+            "lum": 70.6
+          },
+          {
+            "msFromClick": 253.4,
+            "lum": 86.6
+          },
+          {
+            "msFromClick": 261.8,
+            "lum": 103.7
+          },
+          {
+            "msFromClick": 274.2,
+            "lum": 127.7
+          },
+          {
+            "msFromClick": 282.6,
+            "lum": 142.3
+          },
+          {
+            "msFromClick": 290.9,
+            "lum": 154.4
+          },
+          {
+            "msFromClick": 303.5,
+            "lum": 170.4
+          },
+          {
+            "msFromClick": 311.8,
+            "lum": 179.0
+          },
+          {
+            "msFromClick": 324.3,
+            "lum": 189.4
+          },
+          {
+            "msFromClick": 332.6,
+            "lum": 195.4
+          },
+          {
+            "msFromClick": 340.9,
+            "lum": 200.4
+          },
+          {
+            "msFromClick": 353.4,
+            "lum": 206.4
+          },
+          {
+            "msFromClick": 361.8,
+            "lum": 210.0
+          },
+          {
+            "msFromClick": 374.3,
+            "lum": 213.1
+          },
+          {
+            "msFromClick": 382.6,
+            "lum": 215.1
+          },
+          {
+            "msFromClick": 390.9,
+            "lum": 216.1
+          },
+          {
+            "msFromClick": 403.4,
+            "lum": 218.1
+          },
+          {
+            "msFromClick": 411.8,
+            "lum": 218.1
+          },
+          {
+            "msFromClick": 436.8,
+            "lum": 218.1
+          },
+          {
+            "msFromClick": 511.8,
+            "lum": 218.1
+          }
+        ]
+      },
+      "sidebarLine": {
+        "x": 287,
+        "yRange": [
+          140,
+          439
+        ],
+        "sourceLum": 38.9,
+        "targetLum": 218.1,
+        "intermediateFrames": 18,
+        "series": [
+          {
+            "msFromClick": -357.3,
+            "lum": 38.9
+          },
+          {
+            "msFromClick": 215.9,
+            "lum": 38.9
+          },
+          {
+            "msFromClick": 224.2,
+            "lum": 43.9
+          },
+          {
+            "msFromClick": 232.6,
+            "lum": 51.9
+          },
+          {
+            "msFromClick": 245.1,
+            "lum": 70.6
+          },
+          {
+            "msFromClick": 253.4,
+            "lum": 86.6
+          },
+          {
+            "msFromClick": 261.8,
+            "lum": 103.7
+          },
+          {
+            "msFromClick": 274.2,
+            "lum": 127.7
+          },
+          {
+            "msFromClick": 282.6,
+            "lum": 142.3
+          },
+          {
+            "msFromClick": 290.9,
+            "lum": 154.4
+          },
+          {
+            "msFromClick": 303.5,
+            "lum": 170.4
+          },
+          {
+            "msFromClick": 311.8,
+            "lum": 179.0
+          },
+          {
+            "msFromClick": 324.3,
+            "lum": 189.4
+          },
+          {
+            "msFromClick": 332.6,
+            "lum": 195.4
+          },
+          {
+            "msFromClick": 340.9,
+            "lum": 200.4
+          },
+          {
+            "msFromClick": 353.4,
+            "lum": 206.4
+          },
+          {
+            "msFromClick": 361.8,
+            "lum": 210.0
+          },
+          {
+            "msFromClick": 374.3,
+            "lum": 213.1
+          },
+          {
+            "msFromClick": 382.6,
+            "lum": 215.1
+          },
+          {
+            "msFromClick": 390.9,
+            "lum": 216.1
+          },
+          {
+            "msFromClick": 403.4,
+            "lum": 218.1
+          },
+          {
+            "msFromClick": 411.8,
+            "lum": 218.1
+          },
+          {
+            "msFromClick": 436.8,
+            "lum": 218.1
+          },
+          {
+            "msFromClick": 511.8,
+            "lum": 218.1
+          }
+        ]
+      },
+      "cardFrame": {
+        "y": 160,
+        "xSamples": [
+          687,
+          856,
+          1025
+        ],
+        "sourceLum": 38.9,
+        "targetLum": 218.1,
+        "intermediateFrames": 18,
+        "series": [
+          {
+            "name": "frame-000.png",
+            "msFromClick": -357.3,
+            "cardFrameLum": 38.9
+          },
+          {
+            "name": "frame-001.png",
+            "msFromClick": 215.9,
+            "cardFrameLum": 38.9
+          },
+          {
+            "name": "frame-002.png",
+            "msFromClick": 224.2,
+            "cardFrameLum": 43.9
+          },
+          {
+            "name": "frame-003.png",
+            "msFromClick": 232.6,
+            "cardFrameLum": 51.9
+          },
+          {
+            "name": "frame-004.png",
+            "msFromClick": 245.1,
+            "cardFrameLum": 70.6
+          },
+          {
+            "name": "frame-005.png",
+            "msFromClick": 253.4,
+            "cardFrameLum": 86.6
+          },
+          {
+            "name": "frame-006.png",
+            "msFromClick": 261.8,
+            "cardFrameLum": 103.7
+          },
+          {
+            "name": "frame-007.png",
+            "msFromClick": 274.2,
+            "cardFrameLum": 127.7
+          },
+          {
+            "name": "frame-008.png",
+            "msFromClick": 282.6,
+            "cardFrameLum": 142.3
+          },
+          {
+            "name": "frame-009.png",
+            "msFromClick": 290.9,
+            "cardFrameLum": 154.4
+          },
+          {
+            "name": "frame-010.png",
+            "msFromClick": 303.5,
+            "cardFrameLum": 170.4
+          },
+          {
+            "name": "frame-011.png",
+            "msFromClick": 311.8,
+            "cardFrameLum": 179.0
+          },
+          {
+            "name": "frame-012.png",
+            "msFromClick": 324.3,
+            "cardFrameLum": 189.4
+          },
+          {
+            "name": "frame-013.png",
+            "msFromClick": 332.6,
+            "cardFrameLum": 195.4
+          },
+          {
+            "name": "frame-014.png",
+            "msFromClick": 340.9,
+            "cardFrameLum": 200.4
+          },
+          {
+            "name": "frame-015.png",
+            "msFromClick": 353.4,
+            "cardFrameLum": 206.4
+          },
+          {
+            "name": "frame-016.png",
+            "msFromClick": 361.8,
+            "cardFrameLum": 210.0
+          },
+          {
+            "name": "frame-017.png",
+            "msFromClick": 374.3,
+            "cardFrameLum": 213.1
+          },
+          {
+            "name": "frame-018.png",
+            "msFromClick": 382.6,
+            "cardFrameLum": 215.1
+          },
+          {
+            "name": "frame-019.png",
+            "msFromClick": 390.9,
+            "cardFrameLum": 216.1
+          },
+          {
+            "name": "frame-020.png",
+            "msFromClick": 403.4,
+            "cardFrameLum": 218.1
+          },
+          {
+            "name": "frame-021.png",
+            "msFromClick": 411.8,
+            "cardFrameLum": 218.1
+          },
+          {
+            "name": "frame-022.png",
+            "msFromClick": 436.8,
+            "cardFrameLum": 218.1
+          },
+          {
+            "name": "frame-023.png",
+            "msFromClick": 511.8,
+            "cardFrameLum": 218.1
+          }
+        ],
+        "note": "table-wrap card; the frame is 1px inside the transparent border because contain: paint clips descendants to the padding box"
+      },
+      "tableCardInterior": {
+        "sourceLum": 19.5,
+        "targetLum": 243.2,
+        "series": [
+          {
+            "msFromClick": -357.3,
+            "lum": 19.5
+          },
+          {
+            "msFromClick": 215.9,
+            "lum": 19.5
+          },
+          {
+            "msFromClick": 224.2,
+            "lum": 25.5
+          },
+          {
+            "msFromClick": 232.6,
+            "lum": 35.5
+          },
+          {
+            "msFromClick": 245.1,
+            "lum": 59.5
+          },
+          {
+            "msFromClick": 253.4,
+            "lum": 79.5
+          },
+          {
+            "msFromClick": 261.8,
+            "lum": 100.5
+          },
+          {
+            "msFromClick": 274.2,
+            "lum": 130.5
+          },
+          {
+            "msFromClick": 282.6,
+            "lum": 148.2
+          },
+          {
+            "msFromClick": 290.9,
+            "lum": 164.2
+          },
+          {
+            "msFromClick": 303.5,
+            "lum": 183.2
+          },
+          {
+            "msFromClick": 311.8,
+            "lum": 194.2
+          },
+          {
+            "msFromClick": 324.3,
+            "lum": 207.5
+          },
+          {
+            "msFromClick": 332.6,
+            "lum": 215.2
+          },
+          {
+            "msFromClick": 340.9,
+            "lum": 221.2
+          },
+          {
+            "msFromClick": 353.4,
+            "lum": 228.5
+          },
+          {
+            "msFromClick": 361.8,
+            "lum": 232.2
+          },
+          {
+            "msFromClick": 374.3,
+            "lum": 237.2
+          },
+          {
+            "msFromClick": 382.6,
+            "lum": 239.2
+          },
+          {
+            "msFromClick": 390.9,
+            "lum": 241.2
+          },
+          {
+            "msFromClick": 403.4,
+            "lum": 243.2
+          },
+          {
+            "msFromClick": 411.8,
+            "lum": 243.2
+          },
+          {
+            "msFromClick": 436.8,
+            "lum": 243.2
+          },
+          {
+            "msFromClick": 511.8,
+            "lum": 243.2
+          }
+        ]
+      }
+    },
+    "chapterSummary": {
+      "frames": 24,
+      "samples": {
+        "chapterSeparator": {
+          "xs": [
+            687,
+            856,
+            1025
+          ],
+          "y": 727,
+          "expectedY": 726.671875
+        },
+        "summaryTopLine": {
+          "xs": [
+            687,
+            856,
+            1025
+          ],
+          "y": 120,
+          "expectedY": 120.265625
+        },
+        "summaryBottomLine": {
+          "xs": [
+            687,
+            856,
+            1025
+          ],
+          "y": 662,
+          "expectedY": 661.671875
+        },
+        "summaryInterior": {
+          "x": 523,
+          "y": 126
+        }
+      },
+      "geometry": {
+        "scrollY": 8695,
+        "chapter": {
+          "left": 517.546875,
+          "top": 726.671875,
+          "right": 1195.453125,
+          "bottom": 7853.0625,
+          "width": 677.90625,
+          "height": 7126.390625
+        },
+        "header": {
+          "left": 517.546875,
+          "top": 791.671875,
+          "right": 1195.453125,
+          "bottom": 856.296875,
+          "width": 677.90625,
+          "height": 64.625
+        },
+        "summary": {
+          "left": 517.546875,
+          "top": 120.265625,
+          "right": 1195.453125,
+          "bottom": 662.671875,
+          "width": 677.90625,
+          "height": 542.40625
+        },
+        "summaryClasses": "content-card chapter-summary",
+        "chapterIndex": 1
+      },
+      "chapterSeparator": {
+        "sourceLum": 38.9,
+        "targetLum": 218.1,
+        "intermediateFrames": 18,
+        "series": [
+          {
+            "msFromClick": -360.0,
+            "lum": 38.9
+          },
+          {
+            "msFromClick": 203.7,
+            "lum": 38.9
+          },
+          {
+            "msFromClick": 212.0,
+            "lum": 43.9
+          },
+          {
+            "msFromClick": 228.6,
+            "lum": 63.6
+          },
+          {
+            "msFromClick": 237.0,
+            "lum": 70.6
+          },
+          {
+            "msFromClick": 245.3,
+            "lum": 86.6
+          },
+          {
+            "msFromClick": 253.6,
+            "lum": 103.6
+          },
+          {
+            "msFromClick": 266.2,
+            "lum": 127.7
+          },
+          {
+            "msFromClick": 274.5,
+            "lum": 142.3
+          },
+          {
+            "msFromClick": 287.0,
+            "lum": 160.3
+          },
+          {
+            "msFromClick": 295.3,
+            "lum": 170.4
+          },
+          {
+            "msFromClick": 303.7,
+            "lum": 179.0
+          },
+          {
+            "msFromClick": 316.1,
+            "lum": 189.4
+          },
+          {
+            "msFromClick": 324.5,
+            "lum": 195.4
+          },
+          {
+            "msFromClick": 337.0,
+            "lum": 202.4
+          },
+          {
+            "msFromClick": 345.3,
+            "lum": 206.4
+          },
+          {
+            "msFromClick": 353.7,
+            "lum": 210.0
+          },
+          {
+            "msFromClick": 366.2,
+            "lum": 213.1
+          },
+          {
+            "msFromClick": 374.5,
+            "lum": 215.1
+          },
+          {
+            "msFromClick": 387.0,
+            "lum": 217.1
+          },
+          {
+            "msFromClick": 395.3,
+            "lum": 218.1
+          },
+          {
+            "msFromClick": 403.6,
+            "lum": 218.1
+          },
+          {
+            "msFromClick": 424.9,
+            "lum": 218.1
+          },
+          {
+            "msFromClick": 499.5,
+            "lum": 218.1
+          }
+        ]
+      },
+      "summaryCardFrameTop": {
+        "sourceLum": 38.9,
+        "targetLum": 218.1,
+        "intermediateFrames": 18,
+        "series": [
+          {
+            "msFromClick": -360.0,
+            "lum": 38.9
+          },
+          {
+            "msFromClick": 203.7,
+            "lum": 38.9
+          },
+          {
+            "msFromClick": 212.0,
+            "lum": 43.9
+          },
+          {
+            "msFromClick": 228.6,
+            "lum": 63.6
+          },
+          {
+            "msFromClick": 237.0,
+            "lum": 70.6
+          },
+          {
+            "msFromClick": 245.3,
+            "lum": 86.6
+          },
+          {
+            "msFromClick": 253.6,
+            "lum": 103.6
+          },
+          {
+            "msFromClick": 266.2,
+            "lum": 127.7
+          },
+          {
+            "msFromClick": 274.5,
+            "lum": 142.3
+          },
+          {
+            "msFromClick": 287.0,
+            "lum": 160.3
+          },
+          {
+            "msFromClick": 295.3,
+            "lum": 170.4
+          },
+          {
+            "msFromClick": 303.7,
+            "lum": 179.0
+          },
+          {
+            "msFromClick": 316.1,
+            "lum": 189.4
+          },
+          {
+            "msFromClick": 324.5,
+            "lum": 195.4
+          },
+          {
+            "msFromClick": 337.0,
+            "lum": 202.4
+          },
+          {
+            "msFromClick": 345.3,
+            "lum": 206.4
+          },
+          {
+            "msFromClick": 353.7,
+            "lum": 210.0
+          },
+          {
+            "msFromClick": 366.2,
+            "lum": 213.1
+          },
+          {
+            "msFromClick": 374.5,
+            "lum": 215.1
+          },
+          {
+            "msFromClick": 387.0,
+            "lum": 217.1
+          },
+          {
+            "msFromClick": 395.3,
+            "lum": 218.1
+          },
+          {
+            "msFromClick": 403.6,
+            "lum": 218.1
+          },
+          {
+            "msFromClick": 424.9,
+            "lum": 218.1
+          },
+          {
+            "msFromClick": 499.5,
+            "lum": 218.1
+          }
+        ]
+      },
+      "summaryCardFrameBottom": {
+        "sourceLum": 38.9,
+        "targetLum": 218.1,
+        "intermediateFrames": 18
+      },
+      "summaryInterior": {
+        "sourceLum": 19.5,
+        "targetLum": 243.2
+      }
+    },
+    "footer": {
+      "frames": 23,
+      "samples": {
+        "footerTopLine": {
+          "xs": [
+            572,
+            856,
+            1140
+          ],
+          "y": 798,
+          "expectedY": 797.546875
+        }
+      },
+      "geometry": {
+        "scrollY": 204767,
+        "footer": {
+          "left": 288,
+          "top": 797.546875,
+          "right": 1425,
+          "bottom": 899.984375,
+          "width": 1137,
+          "height": 102.4375
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "footerSeparator": {
+        "sourceLum": 38.9,
+        "targetLum": 218.1,
+        "intermediateFrames": 18,
+        "series": [
+          {
+            "msFromClick": -360.2,
+            "lum": 38.9
+          },
+          {
+            "msFromClick": 156.2,
+            "lum": 38.9
+          },
+          {
+            "msFromClick": 164.5,
+            "lum": 43.9
+          },
+          {
+            "msFromClick": 181.2,
+            "lum": 63.6
+          },
+          {
+            "msFromClick": 189.5,
+            "lum": 78.6
+          },
+          {
+            "msFromClick": 197.9,
+            "lum": 95.6
+          },
+          {
+            "msFromClick": 210.3,
+            "lum": 120.3
+          },
+          {
+            "msFromClick": 218.7,
+            "lum": 135.3
+          },
+          {
+            "msFromClick": 227.0,
+            "lum": 148.4
+          },
+          {
+            "msFromClick": 239.5,
+            "lum": 165.4
+          },
+          {
+            "msFromClick": 247.9,
+            "lum": 174.4
+          },
+          {
+            "msFromClick": 260.3,
+            "lum": 186.4
+          },
+          {
+            "msFromClick": 268.7,
+            "lum": 192.4
+          },
+          {
+            "msFromClick": 277.0,
+            "lum": 198.1
+          },
+          {
+            "msFromClick": 289.5,
+            "lum": 204.4
+          },
+          {
+            "msFromClick": 297.8,
+            "lum": 208.1
+          },
+          {
+            "msFromClick": 310.4,
+            "lum": 212.1
+          },
+          {
+            "msFromClick": 318.7,
+            "lum": 214.1
+          },
+          {
+            "msFromClick": 327.1,
+            "lum": 216.1
+          },
+          {
+            "msFromClick": 339.5,
+            "lum": 217.1
+          },
+          {
+            "msFromClick": 347.9,
+            "lum": 218.1
+          },
+          {
+            "msFromClick": 368.9,
+            "lum": 218.1
+          },
+          {
+            "msFromClick": 406.2,
+            "lum": 218.1
+          }
+        ]
+      }
+    }
+  },
+  "caveats": [
+    "Table-wrap cards use contain: paint; their frame pseudo-element is inset to the padding box (1px inside the transparent border). All other content cards draw on the border box. Both keep element geometry.",
+    "The definition card's 2px left rule is drawn by the .definition::before override; it was not separately pixel-sampled, but uses the same background-color mechanism and passed the print computed-style check.",
+    "The table/footer/chapter pseudo transitions are scoped by the existing .theme-fade class, so offscreen scopes switch instantly. The sidebar right-edge line keeps an always-on 200ms transition, matching the sidebar's pre-existing background-color transition, and is disabled by prefers-reduced-motion.",
+    "Only 1440x900 at 1x was captured. Mobile drawer geometry and 390x844 were not re-captured; the CSS keeps the sidebar width/padding and print rules unchanged except the border-to-padding swap.",
+    "T15 (budget) was not re-measured; run the existing measure.ps1 comparison before claiming budget compliance."
+  ]
+}
