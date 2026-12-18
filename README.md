@@ -36,26 +36,6 @@ There is no build step and no package manager. Every file in the repository is s
 - **Jump to** offers **Matched word** (the default: scroll the exact hit into the reading area and pulse it for three seconds) and **Section start** (land on the subtopic heading at its normal anchor offset). The jump updates the URL hash and the ordinary scrollspy then marks the active sidebar entry.
 - The Up and Down arrow keys move the selection and wrap at the ends. Clicking a result jumps. `Esc` or clicking the backdrop closes the palette; Enter is intentionally not a jump key. A `/` typed inside the search box is just a slash.
 
-## Open the site
-
-Double-click `index.html`, or drag it into any modern browser. The page runs from the local file system with no server, no install and no network access: all scripts, styles and KaTeX files are plain local files loaded with relative paths.
-
-You can equally serve the folder over HTTP if you prefer:
-
-```sh
-cd /path/to/Physics-Review
-python -m http.server 8000
-```
-
-Then open <http://localhost:8000/>. Deep links such as `#topic-12` work in both modes.
-
-All KaTeX files are loaded from the vendored folder with relative paths, so formulas render from `file://` as well; the page never needs jsDelivr. If the vendored folder is missing, formulas fall back to plain TeX text.
-
-## Deploy to GitHub Pages
-
-1. Push the repository to GitHub (the default branch, usually `main`).
-2. In **Settings → Pages**, set **Source** to *Deploy from a branch*, choose the branch and the repository root (`/`), then save.
-3. Wait for the published URL, then open `https://<account>.github.io/<repository>/`.
 
 All asset links are relative and the page has no server-side routing, so the site works under that sub-path unchanged. `.nojekyll` is already present and must stay in the repository root so GitHub serves the `assets/` and `vendor/` directories untouched.
 
