@@ -1,28 +1,18 @@
 .sidebar {
   position: fixed;
-  inset: 0 auto 0 0;
-  z-index: 20;
+  top: var(--header-h);
+  right: auto;
+  bottom: 0;
+  left: 0;
+  z-index: 40;
   width: var(--sidebar-width);
   overflow: hidden;
-  /* The right edge rule is a ::after line painted with background-color.
-     The 1px border becomes 1px of right padding, which keeps the inner panel
-     width and the outer edge identical. */
-  padding-right: 1px;
-  background: var(--bg);
-  /* Only the composited transform animates: the panel keeps its expanded
-     width, so its contents never re-wrap while it slides out. */
-  transition: transform 280ms cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-.sidebar::after {
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  width: 1px;
-  background-color: var(--line-strong);
-  content: "";
-  pointer-events: none;
+  background: var(--sidebar-bg);
+  /* Guide 8.2: 2px blue edge + soft glow. Only the composited transform
+     animates, so the panel's contents never re-wrap while it slides out. */
+  border-right: 2px solid rgba(var(--title-label-rgb), 0.5);
+  box-shadow: 2px 0 0 rgba(59, 140, 255, 0.12), 0 0 28px rgba(59, 140, 255, 0.1);
+  transition: transform var(--ui-dur) var(--ui-ease);
 }
 
 .sidebar__inner {
@@ -33,53 +23,40 @@
 }
 
 .sidebar__brand {
-  position: relative;
   display: flex;
   flex: 0 0 auto;
   min-height: var(--s9);
   flex-direction: column;
   justify-content: center;
   gap: var(--s1);
-  padding: var(--s5) var(--s5) var(--s4);
-  /* The visible rule is a ::after line; the transparent 1px border keeps the
-     layout height unchanged. */
-  border-bottom: 1px solid transparent;
-  color: var(--fg);
+  padding: 1.15rem 0.95rem 0.85rem;
+  border-bottom: 2px solid #2c2c2c;
+  color: var(--title-main);
   text-decoration: none;
   white-space: nowrap;
 }
 
-.sidebar__brand::after {
-  position: absolute;
-  right: 0;
-  bottom: -1px;
-  left: 0;
-  height: 1px;
-  background-color: var(--line-strong);
-  background-image: var(--line-gradient);
-  content: "";
-  pointer-events: none;
-}
-
 .sidebar__brand:hover {
-  color: var(--fg);
-  filter: brightness(1.1);
+  color: var(--accent-hover);
 }
 
 .sidebar__brand-title {
-  font-size: var(--fs-h3);
+  font-family: var(--font-display);
+  font-size: 1.32rem;
   font-weight: 600;
-  background-image: var(--title-gradient);
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 0 10px var(--title-glow));
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--title-main);
+  text-shadow: 0 0 12px rgba(var(--title-main-rgb), 0.4);
 }
 
 .sidebar__brand-meta {
-  color: var(--fg-dim);
-  font-size: var(--fs-small);
+  color: var(--title-label);
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  text-shadow: 0 0 10px rgba(var(--title-label-rgb), 0.5);
 }
 
 .sidebar__brand,
@@ -90,53 +67,53 @@
 .sidebar__nav {
   flex: 1 1 auto;
   min-height: 0;
-  padding: var(--s5) var(--s3) var(--s5);
+  padding: 1.15rem 0.95rem 1.75rem;
   overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
-  scrollbar-color: var(--line) transparent;
+  scrollbar-color: var(--scroll-thumb) transparent;
   font-size: var(--fs-nav);
 }
 
-/* The footer controls are plain text on the navigation text grid: same left
-   inset as a topic link, no border, no fill, no radius, no shadow. */
+/* Guide 8.2: sidebar footer buttons carry a 2px border, hover red neon. */
 .sidebar__footer {
   display: flex;
   flex: 0 0 auto;
   align-items: center;
   justify-content: space-between;
   gap: var(--s2);
-  padding: var(--s3);
+  padding: var(--s3) 0.95rem;
+  border-top: 2px solid #2c2c2c;
 }
 
 .sidebar__footer button {
   margin: 0;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-  color: var(--fg-muted);
+  padding: 0.45rem 0.65rem;
+  border: 2px solid #3a3a3a;
+  background: #050505;
+  color: #cfd8e3;
   font-family: inherit;
   font-size: var(--fs-small);
-  font-weight: 400;
+  font-weight: 600;
   line-height: 1.4;
   letter-spacing: 0.02em;
-  opacity: 0.85;
-  transition:
-    opacity 200ms ease,
-    padding 200ms cubic-bezier(0.2, 0.7, 0.2, 1),
-    letter-spacing 200ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
 }
 
 .sidebar__footer button:hover {
-  color: var(--fg);
-  opacity: 1;
+  border-color: var(--neon-red);
+  background: rgba(255, 51, 77, 0.1);
+  color: var(--neon-red);
+  box-shadow: 0 0 16px rgba(255, 51, 77, 0.32);
 }
 
-.sidebar__footer button:focus-visible {
-  outline: 2px solid var(--accent);
+.sidebar__footer button:focus-visible,
+.nav-topic-link:focus-visible,
+.nav-subtopic-link:focus-visible,
+.nav-topic__toggle:focus-visible,
+.sidebar__brand:focus-visible {
+  outline: 2px solid var(--focus);
   outline-offset: -2px;
 }
 
@@ -146,12 +123,14 @@
 
 .nav-group__label {
   margin-bottom: var(--s3);
-  padding: 0 var(--s3);
-  color: var(--fg-dim);
-  font-size: var(--fs-small);
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  line-height: 1.5;
+  padding: 0 var(--s3) var(--s2);
+  border-bottom: 1px solid #2c2c2c;
+  color: var(--title-label);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.4;
+  text-shadow: 0 0 10px rgba(var(--title-label-rgb), 0.5);
   white-space: nowrap;
 }
 
@@ -179,69 +158,49 @@
   align-items: baseline;
   gap: var(--s3);
   min-width: 0;
-  padding: var(--s2) var(--s3);
-  border-radius: var(--s1);
-  color: var(--fg-muted);
-  line-height: 1.45;
+  padding: 0.58rem 0.5rem 0.58rem 0.55rem;
+  border: 1px solid transparent;
+  border-left: 3px solid transparent;
+  color: var(--text-soft);
+  font-size: 0.92rem;
+  font-weight: 500;
+  line-height: 1.38;
   text-decoration: none;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
 }
 
-.nav-topic-link::before,
-.nav-subtopic-link::before {
-  position: absolute;
-  inset: var(--s1) auto var(--s1) 0;
-  width: 2px;
-  border-radius: 2px;
-  background: transparent;
-  content: "";
+.nav-topic-link:hover {
+  border-color: rgba(59, 140, 255, 0.3);
+  border-left-color: var(--neon-blue);
+  background: rgba(59, 140, 255, 0.06);
+  color: #ffffff;
 }
 
-.nav-topic-link:hover,
-.nav-subtopic-link:hover {
-  background: transparent;
-  color: var(--fg);
-  filter: none;
-}
-
-.nav-topic-link:hover::before,
-.nav-subtopic-link:hover::before {
-  background: var(--line-strong);
-}
-
-.nav-topic-link:focus-visible,
-.nav-subtopic-link:focus-visible,
-.nav-topic__toggle:focus-visible,
-.sidebar__brand:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: -2px;
-}
-
-/* The current chapter keeps neutral text with an accent rail and number; the
-   current subtopic carries the full accent emphasis. */
 .nav-topic-link.is-active {
-  background: transparent;
-  color: var(--fg);
-}
-
-.nav-topic-link.is-active::before {
-  background: linear-gradient(180deg, var(--accent-2), var(--accent));
-  box-shadow: 0 0 8px var(--accent-glow);
+  border-color: rgba(59, 140, 255, 0.45);
+  border-left-color: var(--neon-blue);
+  background: linear-gradient(90deg, rgba(59, 140, 255, 0.20) 0%, rgba(255, 51, 77, 0.09) 100%);
+  color: #ffffff;
 }
 
 .nav-topic-link__number {
-  flex: 0 0 var(--s5);
-  min-width: var(--s5);
-  color: var(--fg-dim);
-  font-size: var(--fs-small);
+  flex: 0 0 1.75em;
+  min-width: 1.75em;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 
 .nav-topic-link.is-active .nav-topic-link__number {
-  color: var(--accent);
+  color: var(--neon-blue);
+  text-shadow: 0 0 10px rgba(59, 140, 255, 0.55);
 }
 
 .nav-topic-link__title {
   min-width: 0;
+  font-weight: 600;
 }
 
 .nav-topic__toggle {
@@ -251,31 +210,26 @@
   width: var(--s5);
   height: var(--s5);
   border: 0;
-  border-radius: var(--s1);
   background: transparent;
-  color: var(--fg-dim);
+  color: var(--text-faint);
 }
 
 .nav-topic__toggle:hover {
-  background: transparent;
-  color: var(--fg);
+  color: var(--neon-blue);
 }
 
 .nav-topic__chevron {
   position: relative;
   width: var(--s2);
   height: var(--s2);
-  /* Two 1px arms painted with background-color replace the border chevron;
-     the rotation still applies to the element and both arms. */
   transform: rotate(-45deg);
-  transition: transform 160ms ease;
+  transition: transform 0.28s ease;
 }
 
 .nav-topic__chevron::before,
 .nav-topic__chevron::after {
   position: absolute;
-  /* A static token (not currentColor) lets the arms follow the theme colour. */
-  background-color: var(--fg-dim);
+  background-color: var(--text-faint);
   content: "";
   pointer-events: none;
 }
@@ -295,8 +249,10 @@
 }
 
 .nav-topic__toggle:hover .nav-topic__chevron::before,
-.nav-topic__toggle:hover .nav-topic__chevron::after {
-  background-color: var(--fg);
+.nav-topic__toggle:hover .nav-topic__chevron::after,
+.nav-topic.is-open .nav-topic__chevron::before,
+.nav-topic.is-open .nav-topic__chevron::after {
+  background-color: var(--neon-blue);
 }
 
 .nav-topic.is-open .nav-topic__chevron {
@@ -309,7 +265,7 @@
   margin: 0 0 var(--s1) calc(var(--s5) + var(--s2));
   overflow: hidden;
   opacity: 0;
-  transition: max-height 180ms ease, opacity 160ms ease;
+  transition: max-height 0.26s var(--ui-ease), opacity 160ms ease;
 }
 
 .nav-subtopics.is-open {
@@ -317,10 +273,7 @@
   opacity: 1;
 }
 
-/* A scroll-driven chapter switch must not animate its list: the navigation
-   script applies this hook class together with `is-open` for the frame that
-   commits the new height, and removes it on a later frame. The chevron keeps
-   its own rotation transition, exactly as before. */
+/* A scroll-driven chapter switch must not animate its list. */
 .nav-subtopics.is-instant {
   transition: none;
 }
@@ -329,15 +282,25 @@
   position: relative;
   display: flex;
   gap: var(--s2);
-  padding: var(--s2) var(--s3);
-  color: var(--fg-dim);
-  font-size: var(--fs-small);
-  line-height: 1.45;
+  padding: 0.42rem 0.55rem 0.42rem 0.78rem;
+  border-left: 2px solid #363636;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.4;
   text-decoration: none;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.nav-subtopic-link:hover {
+  border-left-color: var(--neon-blue);
+  background: rgba(59, 140, 255, 0.07);
+  color: #ffffff;
 }
 
 .nav-subtopic-link__number {
   flex: 0 0 auto;
+  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
 }
 
@@ -346,13 +309,11 @@
 }
 
 .nav-subtopic-link.is-active {
-  background: transparent;
-  color: var(--accent);
-}
-
-.nav-subtopic-link.is-active::before {
-  background: linear-gradient(180deg, var(--accent-2), var(--accent));
-  box-shadow: 0 0 8px var(--accent-glow);
+  border-left: 3px solid var(--neon-blue);
+  background: linear-gradient(90deg, rgba(59, 140, 255, 0.20) 0%, rgba(255, 51, 77, 0.07) 100%);
+  color: var(--neon-blue);
+  font-weight: 600;
+  text-shadow: 0 0 8px rgba(59, 140, 255, 0.3);
 }
 
 /* Desktop: the drawer opener does not exist; the in-sidebar text control does. */
@@ -363,11 +324,11 @@
 .sidebar-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 15;
-  background: color-mix(in srgb, var(--bg) 80%, transparent);
+  z-index: 65;
+  background: var(--backdrop);
   opacity: 0;
   pointer-events: none;
-  transition: opacity 180ms ease;
+  transition: opacity 0.3s ease;
 }
 
 .sidebar-backdrop.is-visible {
@@ -375,9 +336,7 @@
   pointer-events: auto;
 }
 
-/* Desktop collapse: the panel keeps its expanded width and slides out whole.
-   The class sits on the panel itself (set by nav.js), not on <body>, so the
-   toggle does not invalidate the style of the whole document. */
+/* Desktop collapse: the panel keeps its expanded width and slides out whole. */
 @media (min-width: 861px) {
   .sidebar.is-collapsed {
     transform: translateX(-100%);
@@ -385,71 +344,102 @@
   }
 }
 
+/* Guide 8.2: 38x38 blue-bordered expand button with a red outer ring. */
 .sidebar-expand {
   position: fixed;
-  top: var(--s4);
-  left: var(--s4);
-  z-index: 25;
+  top: 13px;
+  left: 14px;
+  z-index: 60;
   display: inline-flex;
   align-items: center;
-  gap: var(--s2);
-  padding: var(--s2) var(--s3);
-  border: 1px solid var(--line);
-  border-radius: var(--s1);
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 2px solid var(--neon-blue);
   background: var(--bg);
-  color: var(--fg-muted);
+  color: var(--neon-blue);
   font-family: inherit;
-  font-size: var(--fs-small);
-  line-height: 1.4;
-  letter-spacing: 0.02em;
+  font-size: 0;
+  line-height: 1;
+  box-shadow: 0 0 0 1px rgba(255, 51, 77, 0.25), 0 0 16px rgba(59, 140, 255, 0.4);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
+  transform: translateX(-6px);
   transition:
-    opacity 160ms ease,
-    visibility 0s linear 160ms;
+    opacity 0.22s ease,
+    transform 0.22s ease,
+    visibility 0s linear 0.22s,
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease,
+    box-shadow 0.18s ease;
 }
 
-/* Three short rules, painted the same way as the other icon lines. */
+/* Three short rules forming the hamburger icon. */
 .sidebar-expand::before {
   width: 14px;
   height: 10px;
   background:
-    linear-gradient(var(--fg-dim), var(--fg-dim)) 0 0 / 100% 1px no-repeat,
-    linear-gradient(var(--fg-dim), var(--fg-dim)) 0 50% / 100% 1px no-repeat,
-    linear-gradient(var(--fg-dim), var(--fg-dim)) 0 100% / 100% 1px no-repeat;
+    linear-gradient(var(--neon-blue), var(--neon-blue)) 0 0 / 100% 1px no-repeat,
+    linear-gradient(var(--neon-blue), var(--neon-blue)) 0 50% / 100% 1px no-repeat,
+    linear-gradient(var(--neon-blue), var(--neon-blue)) 0 100% / 100% 1px no-repeat;
   content: "";
 }
 
 .sidebar-expand:hover {
-  color: var(--fg);
+  border-color: var(--neon-red);
+  background: var(--neon-red);
+  color: var(--accent-contrast);
+  box-shadow: 0 0 24px rgba(255, 51, 77, 0.7);
+}
+
+.sidebar-expand:hover::before {
+  background:
+    linear-gradient(var(--accent-contrast), var(--accent-contrast)) 0 0 / 100% 1px no-repeat,
+    linear-gradient(var(--accent-contrast), var(--accent-contrast)) 0 50% / 100% 1px no-repeat,
+    linear-gradient(var(--accent-contrast), var(--accent-contrast)) 0 100% / 100% 1px no-repeat;
 }
 
 .sidebar-expand:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: -2px;
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
 }
 
 .sidebar-expand.is-visible {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
+  transform: translateX(0);
   transition:
-    opacity 160ms ease,
-    visibility 0s linear 0s;
+    opacity 0.28s ease 0.16s,
+    transform 0.28s ease 0.16s,
+    visibility 0s linear 0s,
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease,
+    box-shadow 0.18s ease;
 }
 
 @media (max-width: 860px) {
   .sidebar {
-    top: var(--anchor-offset);
-    width: min(320px, calc(100vw - var(--s7)));
-    transform: translateX(-100%);
+    top: var(--header-h);
+    z-index: 70;
+    width: min(340px, 88vw);
+    border-right: 2px solid var(--neon-blue);
+    box-shadow: 12px 0 60px rgba(0, 0, 0, 0.9), 0 0 28px rgba(59, 140, 255, 0.16);
+    transform: translateX(-104%);
+    visibility: hidden;
     pointer-events: none;
+    transition: transform 0.32s var(--ui-ease), visibility 0s linear 0.32s;
   }
 
   .sidebar.sidebar--open {
     transform: translateX(0);
+    visibility: visible;
     pointer-events: auto;
+    transition: transform 0.32s var(--ui-ease), visibility 0s linear 0s;
   }
 
   .sidebar__inner {
@@ -457,64 +447,67 @@
   }
 
   .sidebar__brand {
-    padding-top: calc(var(--s5) + env(safe-area-inset-top));
+    padding-top: calc(1.15rem + env(safe-area-inset-top));
   }
 
   .sidebar__footer {
     display: none;
   }
 
-  .theme-toggle,
   .sidebar-collapse,
   .sidebar-expand {
     display: none;
   }
 
-  /* Mobile: a text-only strip flush with the top edge, not a floating button. */
+  /* Mobile: a 38x38 blue-bordered menu button inside the fixed header. */
   .sidebar-toggle {
     position: fixed;
-    top: 0;
-    right: 0;
-    left: 0;
-    z-index: 30;
-    display: flex;
+    top: 9px;
+    left: 12px;
+    z-index: 60;
+    display: inline-flex;
     align-items: center;
-    height: var(--anchor-offset);
-    padding: 0 var(--s6);
-    border: 0;
-    /* The top-strip rule uses the same background-color line technique as the
-       sidebar edge. */
-    border-bottom: 1px solid transparent;
-    border-radius: 0;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: 2px solid var(--neon-blue);
     background: var(--bg);
-    color: var(--fg-muted);
+    color: var(--neon-blue);
     font-family: inherit;
-    font-size: var(--fs-small);
-    font-weight: 400;
-    line-height: 1.2;
-    letter-spacing: 0.02em;
-    text-align: left;
+    font-size: 0;
+    line-height: 1;
+    box-shadow: 0 0 0 1px rgba(255, 51, 77, 0.25), 0 0 16px rgba(59, 140, 255, 0.4);
+    transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
   }
 
-  .sidebar-toggle::after {
-    position: absolute;
-    right: 0;
-    bottom: -1px;
-    left: 0;
-    height: 1px;
-    background-color: var(--line-strong);
-    background-image: var(--line-gradient);
+  .sidebar-toggle::before {
+    width: 14px;
+    height: 10px;
+    background:
+      linear-gradient(var(--neon-blue), var(--neon-blue)) 0 0 / 100% 1px no-repeat,
+      linear-gradient(var(--neon-blue), var(--neon-blue)) 0 50% / 100% 1px no-repeat,
+      linear-gradient(var(--neon-blue), var(--neon-blue)) 0 100% / 100% 1px no-repeat;
     content: "";
-    pointer-events: none;
   }
 
   .sidebar-toggle:hover {
-    color: var(--fg);
+    border-color: var(--neon-red);
+    background: var(--neon-red);
+    color: var(--accent-contrast);
+    box-shadow: 0 0 24px rgba(255, 51, 77, 0.7);
+  }
+
+  .sidebar-toggle:hover::before {
+    background:
+      linear-gradient(var(--accent-contrast), var(--accent-contrast)) 0 0 / 100% 1px no-repeat,
+      linear-gradient(var(--accent-contrast), var(--accent-contrast)) 0 50% / 100% 1px no-repeat,
+      linear-gradient(var(--accent-contrast), var(--accent-contrast)) 0 100% / 100% 1px no-repeat;
   }
 
   .sidebar-toggle:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: -2px;
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
   }
 }
 
@@ -527,7 +520,6 @@
   .nav-subtopics,
   .nav-topic__chevron,
   .sidebar-collapse,
-  .theme-toggle,
   .sidebar-toggle,
   .sidebar__nav,
   .sidebar__brand,

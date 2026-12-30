@@ -2,12 +2,16 @@
 *::before,
 *::after {
   box-sizing: border-box;
+  border-radius: 0 !important;
 }
 
 html {
+  min-height: 100%;
+  background: var(--bg);
   scroll-behavior: smooth;
   scroll-padding-top: 0;
-  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 /* The first paint must not animate the shell into place. */
@@ -33,11 +37,9 @@ table {
 body {
   min-width: 320px;
   min-height: 100vh;
-  background-color: var(--bg);
-  background-image: var(--bg-glow);
-  background-attachment: fixed;
-  color: var(--fg);
-  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
   font-size: var(--fs-body);
   line-height: var(--lh-body);
   -webkit-font-smoothing: antialiased;
@@ -48,15 +50,16 @@ body {
 h1,
 h2,
 h3 {
-  color: var(--fg);
+  color: var(--text);
+  font-family: var(--font-display);
   font-weight: 600;
-  line-height: 1.25;
+  line-height: 1.2;
+  letter-spacing: -0.012em;
   text-wrap: balance;
 }
 
 h1 {
-  font-size: var(--fs-h1);
-  letter-spacing: -0.02em;
+  font-size: var(--fs-h2);
 }
 
 h2 {
@@ -67,15 +70,20 @@ h3 {
   font-size: var(--fs-h3);
 }
 
+p {
+  margin: 0 0 1.05em;
+}
+
 a {
   color: var(--accent);
   text-decoration-line: underline;
   text-decoration-thickness: 1px;
-  text-underline-offset: var(--s1);
+  text-underline-offset: 0.18em;
 }
 
 a:hover {
-  filter: brightness(1.12);
+  color: var(--accent-hover);
+  text-shadow: 0 0 12px rgba(var(--title-main-rgb), 0.45);
 }
 
 button,
@@ -87,17 +95,24 @@ textarea {
 }
 
 button {
+  -webkit-appearance: none;
+  appearance: none;
   cursor: pointer;
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: var(--s1);
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
 }
 
 ::selection {
-  background: var(--surface-2);
-  color: var(--fg);
+  background: var(--selection-bg);
+  color: #ffffff;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scroll-thumb) transparent;
 }
 
 img,
@@ -110,18 +125,29 @@ svg {
   display: none;
 }
 
+@media (max-width: 860px) {
+  body {
+    font-size: 17px;
+  }
+}
+
 @media (max-width: 720px) {
   :root {
     --gutter: var(--s4);
-  }
-
-  h1 {
-    font-size: var(--fs-h1-sm);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
   }
 }

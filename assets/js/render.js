@@ -247,6 +247,8 @@
     // would keep selecting the second chapter after the third insertion.
     var chapter = container.lastElementChild;
     if (!chapter) throw new Error("The chapter element was not created.");
+    // Theme_Guide.md: top-level chapters alternate red / blue neon accents.
+    chapter.setAttribute("data-neon", insertedCount % 2 === 0 ? "red" : "blue");
     var body = chapter.lastElementChild;
     if (!body) throw new Error("The chapter body element was not created.");
     var subtopics = Array.isArray(topic.subtopics) ? topic.subtopics : [];
@@ -391,6 +393,47 @@
     scheduledHandle = null;
   }
 
+  // Landing page at the top of #content (Theme_Guide.md 5.3, 9, 10.1).
+  function buildLanding(topics) {
+    var subtopics = 0;
+    var tables = 0;
+    topics.forEach(function (topic) {
+      var items = Array.isArray(topic.subtopics) ? topic.subtopics : [];
+      subtopics += items.length;
+      items.forEach(function (subtopic) {
+        var blocks = Array.isArray(subtopic.blocks) ? subtopic.blocks : [];
+        blocks.forEach(function (block) {
+          if (block && block.type === "table") tables += 1;
+        });
+      });
+    });
+    var cards = topics.map(function (topic) {
+      var num = topic.level === "AP"
+        ? "AP"
+        : String(topic.number == null ? 0 : topic.number).padStart(2, "0");
+      return (
+        '<a class="landing-card" href="#' + escapeHtml(topic.id) + '">' +
+        '<span class="landing-card-num">' + escapeHtml(num) + "</span>" +
+        '<span class="landing-card-title">' + escapeHtml(topic.title) + "</span>" +
+        "</a>"
+      );
+    }).join("");
+    return (
+      '<section class="landing" id="landing" aria-labelledby="landing-title">\n' +
+      '  <p class="landing-eyebrow">CIE 9702 - AS &amp; A Level</p>\n' +
+      '  <h1 class="landing-title" id="landing-title">Physics 9702</h1>\n' +
+      '  <p class="landing-lead">Syllabus reference for the Cambridge International AS &amp; A Level Physics 9702 syllabus (2026-2027): definitions, formulas, facts and tables.</p>\n' +
+      '  <ul class="landing-stats">\n' +
+      '    <li class="landing-stat"><span class="landing-stat-value">' + topics.length + '</span><span class="landing-stat-label">chapters</span></li>\n' +
+      '    <li class="landing-stat"><span class="landing-stat-value">' + subtopics + '</span><span class="landing-stat-label">subtopics</span></li>\n' +
+      '    <li class="landing-stat"><span class="landing-stat-value">' + tables + '</span><span class="landing-stat-label">tables</span></li>\n' +
+      '  </ul>\n' +
+      '  <p class="landing-index-head">Chapters</p>\n' +
+      '  <nav class="landing-index" aria-label="Chapters">\n' + cards + "\n  </nav>\n" +
+      "</section>"
+    );
+  }
+
   function renderAll(topics) {
     if (container) return;
     container = document.getElementById("content");
@@ -405,6 +448,7 @@
     if (anchorTopic && anchorTopic !== firstTopic) queue.push(anchorTopic);
     queue = queue.concat(remaining);
     container.textContent = "";
+    container.insertAdjacentHTML("beforeend", buildLanding(list));
     if (!queue.length) {
       markComplete();
       return;

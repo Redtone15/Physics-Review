@@ -3,12 +3,87 @@ body {
   overflow-x: hidden;
 }
 
+html {
+  scroll-padding-top: var(--anchor-offset);
+}
+
 body {
   --shell-gutter: var(--s6);
 }
 
+/* Fixed header with an animated red/blue bottom strip (Theme_Guide.md 5.1, 7.2). */
+.site-header {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 50;
+  height: var(--header-h);
+  overflow: hidden;
+  background: var(--header-bg);
+  -webkit-backdrop-filter: blur(14px) saturate(1.15);
+  backdrop-filter: blur(14px) saturate(1.15);
+  box-shadow: 0 2px 0 rgba(255, 51, 77, 0.18), 0 0 22px rgba(59, 140, 255, 0.16);
+}
+
+.site-header::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 200%;
+  height: 2px;
+  background: linear-gradient(90deg,
+    #3b8cff 0%, #ff334d 14%, #ff8698 24%, #9ec5ff 38%, #3b8cff 50%,
+    #ff334d 64%, #ff8698 74%, #9ec5ff 88%, #3b8cff 100%);
+  animation: header-rgb-flow 12s linear infinite;
+  content: "";
+  pointer-events: none;
+}
+
+@keyframes header-rgb-flow {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  height: 100%;
+  padding: 0 clamp(1rem, 2.2vw, 2rem);
+}
+
+.site-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-size: clamp(0.92rem, 0.84rem + 0.25vw, 1.12rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.site-title a {
+  color: var(--title-main);
+  text-decoration: none;
+  text-shadow: 0 0 12px rgba(var(--title-main-rgb), 0.45);
+}
+
+.site-title a:hover {
+  color: var(--accent-hover);
+  text-shadow: 0 0 16px rgba(var(--title-main-rgb), 0.65);
+}
+
+body:has(.sidebar.is-collapsed) .header-inner {
+  padding-left: 4.4rem;
+}
+
 .content {
-  padding: var(--s8) var(--shell-gutter) var(--s9);
+  padding: calc(var(--header-h) + clamp(1.5rem, 4vw, 3rem)) var(--shell-gutter) var(--s9);
   outline: none;
 }
 
@@ -20,30 +95,19 @@ body {
   margin-left: auto;
 }
 
+.chapter {
+  padding-bottom: clamp(2.6rem, 5vw, 4rem);
+}
+
 .chapter + .chapter {
-  margin-top: var(--s8);
-  padding-top: var(--s8);
-  /* The visible rule is drawn by the following chapter header's ::before;
-     the real border keeps its 1px width, transparent (T36). */
-  border-top: 1px solid transparent;
+  margin-top: clamp(2.1rem, 4.5vw, 3.3rem);
+  padding-top: clamp(2.1rem, 4.5vw, 3.3rem);
+  border-top: 2px solid #2a2a2a;
 }
 
 .chapter__header {
   position: relative;
-  margin-bottom: var(--s7);
-}
-
-.chapter + .chapter > .chapter__header::before {
-  position: absolute;
-  top: calc(-1 * var(--s8) - 1px);
-  right: 0;
-  left: 0;
-  height: 1px;
-  background-color: var(--line-strong);
-  background-image: var(--line-gradient);
-  box-shadow: 0 0 10px var(--accent-glow);
-  content: "";
-  pointer-events: none;
+  margin-bottom: clamp(1.3rem, 2.4vw, 1.9rem);
 }
 
 .chapter__body {
@@ -61,51 +125,21 @@ body {
   margin-top: var(--s5);
 }
 
+/* Guide 8.2: 2px default visible border, square corners, low-alpha fills. */
 .content-card {
   position: relative;
   min-width: 0;
   padding: var(--s5);
-  /* The visible frame is a masked pseudo-element painted with background-color
-     (T36). The real border keeps its width, transparent, so layout and print
-     geometry stay unchanged. */
-  border: 1px solid transparent;
-  border-radius: var(--s2);
+  border: 2px solid #303030;
   background: var(--surface);
-}
-
-.content-card::before {
-  position: absolute;
-  inset: -1px;
-  padding: 1px;
-  border-radius: inherit;
-  background-color: var(--line-strong);
-  background-image: var(--line-gradient);
-  content: "";
-  pointer-events: none;
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  mask-composite: exclude;
 }
 
 .site-footer {
   position: relative;
   padding: var(--s6) var(--shell-gutter) var(--s7);
-  border-top: 1px solid transparent;
-  color: var(--fg-dim);
+  border-top: 2px solid #2a2a2a;
+  color: var(--text-faint);
   font-size: var(--fs-small);
-}
-
-.site-footer::before {
-  position: absolute;
-  top: -1px;
-  right: 0;
-  left: 0;
-  height: 1px;
-  background-color: var(--line-strong);
-  background-image: var(--line-gradient);
-  content: "";
-  pointer-events: none;
 }
 
 .site-footer p,
@@ -118,27 +152,25 @@ body {
 /* Desktop shell: both sidebar states share one layout. The reading column is
    laid out at the full-width geometry and merely shifted with a transform
    while the sidebar is open, so toggling never changes line breaks, document
-   height or the vertical scroll position. The measure is capped at the width
-   it would have beside the narrowest sidebar, which keeps the expanded
-   resting geometry identical to the old layout at every width.
-   The collapsed state is written by nav.js as an inline transform on the same
-   elements; animating a body-level class would invalidate the style of the
-   whole document on every toggle. */
+   height or the vertical scroll position. The collapsed state is written by
+   nav.js as an inline transform on the same elements. */
 @media (min-width: 861px) {
+  .landing,
   .chapter,
   .render-error,
   .site-footer p {
-    max-width: min(var(--read-max), calc(100% - var(--sidebar-min)));
+    max-width: min(var(--read-max), calc(100% - var(--sidebar-w)));
     transform: translateX(calc(var(--sidebar-width) / 2));
-    transition: transform 280ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition: transform var(--ui-dur) var(--ui-ease);
   }
 }
 
 .render-error {
   margin-bottom: var(--s6);
   padding: var(--s4);
-  border: 1px solid var(--line);
-  background: var(--surface);
+  border: 2px solid var(--warn-border);
+  background: var(--warn-bg);
+  color: var(--warn-ink);
 }
 
 .noscript-message {
@@ -146,8 +178,9 @@ body {
   inset: var(--s4) var(--s4) auto;
   z-index: 40;
   padding: var(--s4);
-  border: 1px solid var(--line);
-  background: var(--surface);
+  border: 2px solid var(--warn-border);
+  background: var(--warn-bg);
+  color: var(--warn-ink);
 }
 
 body.drawer-open {
@@ -161,16 +194,28 @@ body.drawer-open {
 }
 
 @media (max-width: 860px) {
-  :root {
-    --anchor-offset: calc(var(--s3) + var(--s7) + env(safe-area-inset-top, 0px));
+  :root,
+  html[data-theme="dark"] {
+    --header-h: 56px;
+    --anchor-offset: calc(var(--header-h) + 0.9rem);
   }
 
   body {
     --sidebar-width: 0px;
   }
 
+  .header-inner {
+    gap: 0.55rem;
+    padding-inline: 0.85rem;
+    padding-left: 4.35rem;
+  }
+
+  .site-title {
+    font-size: clamp(0.8rem, 0.75rem + 0.25vw, 1rem);
+  }
+
   .content {
-    padding-top: calc(var(--anchor-offset) + var(--s6));
+    padding-top: calc(var(--header-h) + 1.45rem);
   }
 
   .site-footer {
@@ -180,10 +225,8 @@ body.drawer-open {
 
 @media (prefers-reduced-motion: reduce) {
   .content,
-  .site-footer {
-    transition: none;
-  }
-
+  .site-footer,
+  .landing,
   .chapter,
   .render-error,
   .site-footer p {

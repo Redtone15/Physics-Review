@@ -229,6 +229,7 @@
       initialShift.id = "sidebar-initial-shift";
       initialShift.textContent =
         "@media (min-width: 861px) {" +
+        "body.sidebar-collapsed .landing," +
         "body.sidebar-collapsed .chapter," +
         "body.sidebar-collapsed .render-error," +
         "body.sidebar-collapsed .site-footer p" +
@@ -314,7 +315,7 @@
     });
     var navScroller = sidebar.querySelector(".sidebar__nav");
     var shiftTargets = [].slice.call(
-      document.querySelectorAll(".chapter, .render-error, .site-footer p")
+      document.querySelectorAll(".landing, .chapter, .render-error, .site-footer p")
     );
 
     // The markup may already contain one pre-opened chapter (see

@@ -3,27 +3,50 @@
   line-height: var(--lh-body);
 }
 
+/* Theme_Guide.md 7.1: chapters alternate red / blue neon accents. */
+.chapter[data-neon="red"] {
+  --neon: #ff334d;
+  --neon-rgb: 255, 51, 77;
+  --other-rgb: 59, 140, 255;
+}
+
+.chapter[data-neon="blue"] {
+  --neon: #3b8cff;
+  --neon-rgb: 59, 140, 255;
+  --other-rgb: 255, 51, 77;
+}
+
+/* Title tier 1: label (100% saturation blue). */
 .chapter__marker {
-  margin-bottom: var(--s3);
-  color: var(--accent-2);
-  font-size: var(--fs-small);
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  line-height: 1.4;
-  text-shadow: 0 0 10px var(--accent-glow);
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0 0 0.4rem;
+  color: var(--title-label);
+  font-size: 0.73rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  line-height: 1.5;
+  text-shadow: 0 0 10px rgba(var(--title-label-rgb), 0.55);
   text-transform: uppercase;
 }
 
-/* Gradient-clipped titles with a soft neon halo (dark theme only; the light
-   theme and print set --title-glow to transparent or drop the effect). */
+.chapter__marker::after {
+  content: "";
+  flex: 0 1 2.6rem;
+  height: 1px;
+  opacity: 0.85;
+  background: linear-gradient(90deg, var(--neon-blue), var(--neon-red));
+  box-shadow: 0 0 12px rgba(var(--title-label-rgb), 0.45);
+}
+
+/* Title tier 2: main (75% saturation blue, solid, never gradient). */
 .chapter__header h2 {
   font-size: var(--fs-h2);
-  background-image: var(--title-gradient);
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 0 12px var(--title-glow));
+  line-height: 1.08;
+  letter-spacing: -0.024em;
+  color: var(--title-main);
+  text-shadow: 0 0 8px rgba(var(--title-main-rgb), 0.55), 0 0 24px rgba(var(--title-main-rgb), 0.3);
 }
 
 .chapter__title-row {
@@ -40,17 +63,21 @@
 .chapter-print {
   flex: 0 0 auto;
   margin-left: auto;
-  padding: var(--s1) var(--s2);
-  border: 0;
-  border-radius: var(--s1);
-  background: transparent;
-  color: var(--fg-dim);
+  padding: var(--s1) var(--s3);
+  border: 2px solid #3a3a3a;
+  background: #050505;
+  color: var(--text-muted);
   font-size: var(--fs-small);
+  font-weight: 600;
   letter-spacing: 0.02em;
+  transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
 }
 
 .chapter-print:hover {
-  color: var(--fg);
+  border-color: var(--neon-red);
+  background: rgba(255, 51, 77, 0.1);
+  color: var(--neon-red);
+  box-shadow: 0 0 16px rgba(255, 51, 77, 0.32);
 }
 
 .subtopic {
@@ -69,51 +96,57 @@
 
 .subtopic__number {
   flex: 0 0 auto;
-  color: var(--accent);
-  font-size: var(--fs-small);
+  color: var(--neon, var(--accent));
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
-  text-shadow: 0 0 8px var(--accent-glow);
+  text-shadow: 0 0 10px rgba(var(--neon-rgb, 59, 140, 255), 0.5);
 }
 
+/* Title tier 3: subchapter (49% saturation blue), 3px alternating neon bar. */
 .subtopic__heading h3 {
   font-size: var(--fs-h3);
-  background-image: var(--title-gradient-soft);
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 0 7px var(--title-glow));
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.005em;
+  padding-left: 0.75rem;
+  border-left: 3px solid rgba(var(--neon-rgb, 59, 140, 255), 0.95);
+  color: var(--title-sub);
+  text-shadow: 0 0 8px rgba(var(--title-sub-rgb), 0.35), 0 0 18px rgba(var(--title-sub-rgb), 0.18);
 }
 
+/* Definition cards map to guide .note: blue border, 5px left bar, low-alpha fill. */
 .definition {
-  /* Keep the 2px geometry; the card frame pseudo-element draws the rule. */
-  border-left: 2px solid transparent;
-}
-
-.definition::before {
-  /* The definition card has a 2px left rule instead of the 1px card frame. */
-  inset: -1px -1px -1px -2px;
-  padding: 1px 1px 1px 2px;
+  padding: 1.05rem 1.2rem 1.05rem 1.25rem;
+  border: 2px solid var(--note-border);
+  border-left: 5px solid var(--note-border);
+  background: linear-gradient(90deg, rgba(59, 140, 255, 0.14) 0%, rgba(59, 140, 255, 0.035) 55%, rgba(255, 51, 77, 0.07) 100%);
+  box-shadow: -2px 0 22px rgba(59, 140, 255, 0.28), inset 0 0 0 1px rgba(255, 51, 77, 0.08);
+  color: var(--note-ink);
 }
 
 .definition__term {
   margin-bottom: var(--s2);
-  color: var(--fg);
-  font-weight: 600;
+  color: var(--term-color);
+  font-weight: 700;
+  text-shadow: 0 0 10px rgba(59, 140, 255, 0.22);
 }
 
 .definition__text {
-  color: var(--fg-muted);
+  color: var(--text-soft);
   line-height: 1.6;
 }
 
 .formula {
-  background: var(--surface-2);
+  border: 2px solid #303030;
+  background: var(--code-bg);
+  color: var(--text);
 }
 
 .formula__label {
   margin-bottom: var(--s3);
-  color: var(--fg-muted);
+  color: var(--text-muted);
   font-size: var(--fs-small);
   letter-spacing: 0.01em;
 }
@@ -128,34 +161,19 @@
 }
 
 .formula__units {
-  position: relative;
   display: flex;
   align-items: baseline;
   gap: var(--s3);
   margin-top: var(--s3);
   padding-top: var(--s3);
-  /* The visible rule is a ::before line; the transparent 1px border keeps the
-     layout height and the print fallback geometry. */
-  border-top: 1px solid transparent;
-  color: var(--fg-muted);
+  border-top: 1px solid var(--rule-strong);
+  color: var(--text-muted);
   font-size: var(--fs-small);
   flex-wrap: wrap;
 }
 
-.formula__units::before {
-  position: absolute;
-  top: -1px;
-  right: 0;
-  left: 0;
-  height: 1px;
-  background-color: var(--line-strong);
-  background-image: var(--line-gradient);
-  content: "";
-  pointer-events: none;
-}
-
 .formula__units-label {
-  color: var(--fg-dim);
+  color: var(--text-faint);
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
@@ -182,70 +200,68 @@
   top: 0.75em;
   left: var(--s1);
   width: var(--s2);
-  height: 1px;
-  background: var(--fg-dim);
+  height: 2px;
+  background: var(--neon, var(--accent));
   content: "";
 }
 
+/* Guide 8.2 table hierarchy: 2px frame, 2px header rule, 1px grid, 2px row-header rule. */
 .table-wrap {
   padding: 0;
+  border: 2px solid var(--table-frame);
+  background: #03060b;
+  box-shadow: 0 0 0 1px rgba(59, 140, 255, 0.18), 0 0 20px rgba(59, 140, 255, 0.08);
   overflow-x: auto;
   /* Wide tables scroll inside their card instead of widening the page. */
   contain: paint;
-}
-
-/* Paint containment clips descendants to the card's padding box, so this
-   card's frame is drawn just inside the transparent 1px border. */
-.table-wrap::before {
-  inset: 0;
 }
 
 .content-table {
   width: 100%;
   border-collapse: collapse;
   text-align: left;
+  background: var(--table-body-bg);
 }
 
 .content-table th,
 .content-table td {
-  position: relative;
-  padding: var(--s3) var(--s4);
-  /* The visible rule is drawn by ::after; the transparent 1px border keeps
-     the row geometry and the print fallback. */
-  border-bottom: 1px solid transparent;
+  padding: 0.68rem 0.85rem;
+  border-bottom: 1px solid var(--table-grid-h);
+  border-right: 1px solid var(--table-grid-v);
   vertical-align: top;
 }
 
-/* Table rules are the closest thing to a graph grid in this reference, so
-   they use the brighter --line-strong plus a red-to-blue gradient sheen. */
-.content-table th::after,
-.content-table tbody tr:not(:last-child) td::after {
-  position: absolute;
-  right: 0;
-  bottom: -1px;
-  left: 0;
-  height: 1px;
-  background-color: var(--line-strong);
-  background-image: var(--line-gradient);
-  content: "";
-  pointer-events: none;
+.content-table th:last-child,
+.content-table td:last-child {
+  border-right: 0;
 }
 
-.content-table th::after {
-  height: 2px;
-  box-shadow: 0 0 8px var(--accent-glow);
+.content-table th {
+  border-bottom: 2px solid var(--table-header-rule);
+  border-right-color: #4a5f80;
+  background: var(--table-header-bg);
+  color: #f2f8ff;
+  font-size: 0.82em;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
 }
 
-.content-table th:not(:first-child)::before,
-.content-table td:not(:first-child)::before {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: 1px;
-  background-color: var(--line);
-  content: "";
-  pointer-events: none;
+.content-table tbody tr:nth-child(even) {
+  background: var(--table-stripe-bg);
+}
+
+.content-table tbody tr:hover {
+  background: rgba(59, 140, 255, 0.12);
+}
+
+.content-table tbody td:first-child {
+  border-right: 2px solid var(--table-row-rule);
+  background: rgba(59, 140, 255, 0.08);
+}
+
+.content-table tbody tr:last-child td {
+  border-bottom: 0;
 }
 
 .content-table th:first-child,
@@ -258,65 +274,38 @@
   padding-right: var(--s5);
 }
 
-.content-table th {
-  color: var(--fg-muted);
-  font-size: var(--fs-small);
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.content-table tbody tr:last-child td {
-  border-bottom: 0;
+/* Summary maps to guide .chapter-overview. */
+.chapter-summary {
+  padding: 1rem 1.15rem 1.1rem;
+  border: 1px solid #3c4d68;
+  border-left: 4px solid var(--neon-blue);
+  background: linear-gradient(90deg, rgba(59, 140, 255, 0.11) 0%, rgba(59, 140, 255, 0.03) 55%, rgba(255, 51, 77, 0.07) 100%);
+  box-shadow: 0 0 0 1px rgba(255, 51, 77, 0.08), 0 0 22px rgba(59, 140, 255, 0.08);
 }
 
 .chapter-summary__label {
   margin-bottom: var(--s4);
-  font-size: var(--fs-h3);
-  background-image: var(--title-gradient-soft);
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 0 7px var(--title-glow));
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--overview-heading);
 }
 
 .chapter-summary__list {
   display: grid;
   gap: var(--s3);
-  color: var(--fg-muted);
+  color: var(--text-soft);
 }
 
 .content-pending {
-  position: relative;
   margin: 0;
   padding: var(--s5) 0;
-  border-top: 1px solid transparent;
-  border-bottom: 1px solid transparent;
-  color: var(--fg-dim);
+  border-top: 2px solid #2a2a2a;
+  border-bottom: 2px solid #2a2a2a;
+  color: var(--text-faint);
   font-size: var(--fs-small);
   letter-spacing: 0.06em;
   text-transform: uppercase;
-}
-
-.content-pending::before,
-.content-pending::after {
-  position: absolute;
-  right: 0;
-  left: 0;
-  height: 1px;
-  background-color: var(--line-strong);
-  background-image: var(--line-gradient);
-  content: "";
-  pointer-events: none;
-}
-
-.content-pending::before {
-  top: -1px;
-}
-
-.content-pending::after {
-  bottom: -1px;
 }
 
 /* Accent emphasis inside KaTeX output (\htmlClass{accent}{...}). */
@@ -343,7 +332,221 @@
   color: inherit;
 }
 
+/* Landing page (Theme_Guide.md 5.3, 6, 7.2, 9). */
+.landing {
+  width: 100%;
+  max-width: var(--read-max);
+  margin: 0 auto;
+  padding: 0 0 2.4rem;
+  border-bottom: 2px solid #2a2a2a;
+}
+
+.landing-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0 0 0.6rem;
+  color: var(--title-label);
+  font-size: 0.73rem;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  text-shadow: 0 0 10px rgba(var(--title-label-rgb), 0.5);
+}
+
+.landing-eyebrow::after {
+  content: "";
+  flex: 0 1 2.6rem;
+  height: 1px;
+  background: linear-gradient(90deg, var(--neon-red), var(--neon-blue));
+  box-shadow: 0 0 12px rgba(255, 51, 77, 0.55), 0 0 12px rgba(59, 140, 255, 0.35);
+}
+
+/* Guide 6 documented hero exception: animated blue -> white -> red drift. */
+.landing-title {
+  margin: 0 0 1.2rem;
+  color: var(--title-main);
+  font-family: var(--font-display);
+  font-size: clamp(2.05rem, 1.55rem + 1.9vw, 2.85rem);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.026em;
+  text-shadow: 0 0 10px rgba(var(--title-main-rgb), 0.5), 0 0 28px rgba(255, 51, 77, 0.28);
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .landing-title {
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    text-shadow: none;
+    background-image: linear-gradient(90deg,
+      #5f9be8 0%, #9ec5ff 14%, #ffffff 24%, #ff8698 36%, #ff334d 46%,
+      #ff8698 56%, #9ec5ff 66%, #ffffff 76%, #5f9be8 88%, #5f9be8 100%);
+    background-size: 220% 100%;
+    background-position: 0% 50%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    filter: drop-shadow(0 0 12px rgba(var(--title-main-rgb), 0.38)) drop-shadow(0 0 26px rgba(255, 51, 77, 0.2));
+    animation: landing-title-drift 16s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes landing-title-drift {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
+}
+
+.landing-title::after {
+  content: "";
+  display: block;
+  width: 8rem;
+  height: 3px;
+  margin-top: 0.65rem;
+  background: linear-gradient(90deg,
+    var(--neon-blue) 0%, var(--neon-red) 12%, #9ec5ff 25%, var(--neon-red) 37%, var(--neon-blue) 50%,
+    var(--neon-red) 62%, #9ec5ff 75%, var(--neon-red) 87%, var(--neon-blue) 100%);
+  background-size: 200% 100%;
+  box-shadow: 0 0 12px rgba(59, 140, 255, 0.45), 0 0 12px rgba(255, 51, 77, 0.35);
+  animation: title-bar-flow 9s linear infinite;
+}
+
+@keyframes title-bar-flow {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
+}
+
+.landing-lead {
+  max-width: 68ch;
+  margin: 0 0 1.35rem;
+  color: var(--text-soft);
+  font-size: 0.98rem;
+  line-height: 1.65;
+}
+
+.landing-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+  gap: 2px;
+  margin: 0 0 1.2rem;
+  padding: 0;
+  border: 2px solid #3a3a3a;
+  background: #3a3a3a;
+  overflow: hidden;
+  list-style: none;
+}
+
+.landing-stat {
+  padding: 0.9rem 1rem;
+  background: #040404;
+}
+
+.landing-stat-value {
+  display: block;
+  color: var(--neon-blue);
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 12px rgba(59, 140, 255, 0.45);
+}
+
+.landing-stat:nth-child(even) .landing-stat-value {
+  color: var(--neon-red);
+  text-shadow: 0 0 12px rgba(255, 51, 77, 0.45);
+}
+
+.landing-stat-label {
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--text-muted);
+  font-size: 0.76rem;
+  line-height: 1.4;
+}
+
+.landing-index-head {
+  margin: 0 0 0.6rem;
+  color: var(--text-faint);
+  font-size: 0.73rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.landing-index {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.landing-card {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  border: 2px solid #363636;
+  background: #030303;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: left;
+  text-decoration: none;
+  transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.landing-card-num {
+  flex: none;
+  min-width: 1.6em;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.landing-card:nth-child(odd) .landing-card-num {
+  color: var(--neon-blue);
+}
+
+.landing-card:nth-child(even) .landing-card-num {
+  color: var(--neon-red);
+}
+
+.landing-card:hover {
+  border-color: var(--neon-blue);
+  background: rgba(59, 140, 255, 0.08);
+  color: #ffffff;
+  box-shadow: 0 0 20px rgba(59, 140, 255, 0.2);
+}
+
+.landing-card:nth-child(even):hover {
+  border-color: var(--neon-red);
+  background: rgba(255, 51, 77, 0.08);
+  box-shadow: 0 0 20px rgba(255, 51, 77, 0.2);
+}
+
+.landing-card-title {
+  min-width: 0;
+}
+
 @media (max-width: 520px) {
+  .landing-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .landing-stat {
+    padding: 0.75rem 0.6rem;
+  }
+
+  .landing-stat-value {
+    font-size: 1.4rem;
+  }
+
   .content-card {
     padding: var(--s4);
   }

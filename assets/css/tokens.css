@@ -1,30 +1,112 @@
-:root {
+:root,
+html[data-theme="dark"] {
   color-scheme: dark;
 
-  /* Neon red-to-blue dark palette: deep indigo surfaces, luminous accents. */
-  --bg: #07080f;
-  --surface: #101322;
-  --surface-2: #171b30;
-  --line: #39446d;
-  --line-strong: #5b6ba8;
-  --fg: #edf1ff;
-  --fg-muted: #aeb8d8;
-  --fg-dim: #7f8ab3;
-  --accent: #45a8ff;
-  --accent-2: #ff3b6b;
-  --accent-3: #b45cff;
+  /* Surfaces */
+  --bg: #000000;
+  --bg-soft: #050505;
+  --surface: #050505;
+  --surface-2: #0a0a0a;
+  --sidebar-bg: #020202;
+  --header-bg: rgba(0, 0, 0, 0.88);
 
-  /* Gradient and glow tokens for titles, rules and the ambient backdrop. */
-  --title-gradient: linear-gradient(100deg, #ff3b6b 0%, #d456c8 48%, #45a8ff 100%);
-  --title-gradient-soft: linear-gradient(100deg, #ff6b8f 0%, #8fa4ff 55%, #45a8ff 100%);
-  --title-glow: rgba(180, 92, 255, 0.36);
-  --accent-glow: rgba(69, 168, 255, 0.35);
-  --line-gradient: linear-gradient(90deg, rgba(255, 59, 107, 0.75), rgba(180, 92, 255, 0.55), rgba(69, 168, 255, 0.75));
-  --bg-glow:
-    radial-gradient(ellipse 70% 45% at 8% 0%, rgba(255, 59, 107, 0.10), transparent 70%),
-    radial-gradient(ellipse 70% 45% at 92% 0%, rgba(69, 168, 255, 0.11), transparent 70%);
+  /* Text */
+  --text: #f2f5f9;
+  --text-soft: #c7d0dc;
+  --text-muted: #929eae;
+  --text-faint: #687384;
 
-  /* Spacing scale: every margin, padding and gap refers to these steps. */
+  /* Rules and borders */
+  --rule: #262626;
+  --rule-strong: #3d3d3d;
+
+  /* Structural blue accent */
+  --accent: #3b8cff;
+  --accent-hover: #86b9ff;
+  --accent-strong: #d4e4ff;
+  --accent-soft: rgba(59, 140, 255, 0.14);
+  --accent-tint: rgba(59, 140, 255, 0.07);
+  --accent-contrast: #000000;
+  --focus: #ff334d;
+  --selection-bg: rgba(59, 140, 255, 0.32);
+
+  /* Code, tables, diagrams, overlays */
+  --code-bg: #07090d;
+  --table-head-bg: #07101f;
+  --table-stripe-bg: #04060a;
+  --diagram-bg: #020305;
+  --backdrop: rgba(0, 0, 0, 0.84);
+  --shadow-drawer: 0 24px 80px rgba(0, 0, 0, 0.85);
+
+  /* Callouts */
+  --note-bg: #040a18;
+  --note-border: #3b8cff;
+  --note-ink: #d4e4ff;
+  --tip-bg: #140508;
+  --tip-border: #ff334d;
+  --tip-ink: #ffd4da;
+  --warn-bg: #160608;
+  --warn-border: #ff4d5e;
+  --warn-ink: #ffd9de;
+
+  /* Misc */
+  --term-color: #86b9ff;
+  --missing-ink: #d4e4ff;
+  --scroll-thumb: #3a3a3a;
+
+  /* Aliases for hand-authored SVG diagrams */
+  --ink: var(--text);
+  --paper: var(--bg);
+  --muted: var(--text-muted);
+  --line: var(--rule-strong);
+  --diagram-stroke: var(--text);
+  --diagram-accent: var(--accent);
+  --diagram-muted: var(--text-muted);
+  --diagram-paper: var(--diagram-bg);
+  --diagram-warn: var(--warn-border);
+
+  /* Highlight colors for diagrams, kept inside the red/blue family */
+  --chem-orange: #ff6b6b;   /* coral red */
+  --chem-green: #4da3ff;    /* blue */
+  --chem-purple: #ff4d8d;   /* pink-red */
+  --chem-yellow: #9ec5ff;   /* pale blue */
+
+  /* Neon pair and glow RGB triplets */
+  --neon-blue: #3b8cff;
+  --neon-blue-light: #93c5ff;
+  --neon-blue-light-rgb: 147, 197, 255;
+  --neon-red: #ff334d;
+  --neon-red-light: #ff8698;
+  --neon-red-light-rgb: 255, 134, 152;
+
+  /* Three blue title tiers: label 100% sat, main 75%, sub 49% */
+  --title-label: #1a8cff;
+  --title-label-rgb: 26, 140, 255;
+  --title-main: #5f9be8;
+  --title-main-rgb: 95, 155, 232;
+  --title-sub: #9bb8dd;
+  --title-sub-rgb: 155, 184, 221;
+  --overview-heading: #dce8f8;
+
+  /* Table and border hierarchy tokens */
+  --table-frame: #58749c;
+  --table-grid-h: #4e5f78;
+  --table-grid-v: #40506a;
+  --table-header-rule: #7f9dc4;
+  --table-header-bg: #0b1a33;
+  --table-row-rule: #5f7da6;
+  --table-body-bg: #04070d;
+
+  /* Layout and motion */
+  --header-h: 64px;
+  --sidebar-w: 312px;
+  --ui-dur: 0.34s;
+  --ui-ease: cubic-bezier(0.22, 0.8, 0.3, 1);
+  --font-body: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-display: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "Cascadia Mono", "SF Mono", SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+
+  /* Site spacing scale and reading measure */
   --s1: 4px;
   --s2: 8px;
   --s3: 12px;
@@ -36,43 +118,14 @@
   --s9: 96px;
 
   --gutter: var(--s6);
-  --read-max: 68ch;
-  --sidebar-min: 240px;
-  --sidebar-width: clamp(var(--sidebar-min), 20vw, 300px);
-  --anchor-offset: var(--s6);
+  --read-max: 78ch;
+  --sidebar-width: var(--sidebar-w);
+  --anchor-offset: calc(var(--header-h) + 1.15rem);
 
-  --font-sans: 'Inter', 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-
-  --fs-body: 17px;
-  --lh-body: 1.65;
-  --fs-h1: 40px;
-  --fs-h1-sm: 30px;
-  --fs-h2: 24px;
-  --fs-h3: 19px;
-  --fs-nav: 14.5px;
+  --fs-body: 18px;
+  --lh-body: 1.7;
+  --fs-h2: clamp(2.05rem, 1.55rem + 1.8vw, 2.75rem);
+  --fs-h3: clamp(1.2rem, 1.1rem + 0.45vw, 1.42rem);
+  --fs-nav: 0.92rem;
   --fs-small: 13px;
-}
-
-/* Light theme: the same structure with a restrained red-to-blue gradient. */
-html[data-theme="light"] {
-  color-scheme: light;
-
-  --bg: #fbfbfd;
-  --surface: #f2f3f7;
-  --surface-2: #e9ebf1;
-  --line: #c9cede;
-  --line-strong: #aeb6cf;
-  --fg: #14161b;
-  --fg-muted: #565c6b;
-  --fg-dim: #878da0;
-  --accent: #2563eb;
-  --accent-2: #d92d56;
-  --accent-3: #8b3dff;
-
-  --title-gradient: linear-gradient(100deg, #d92d56 0%, #8b3dff 48%, #2563eb 100%);
-  --title-gradient-soft: linear-gradient(100deg, #d92d56 0%, #4f46e5 60%, #2563eb 100%);
-  --title-glow: transparent;
-  --accent-glow: transparent;
-  --line-gradient: linear-gradient(90deg, rgba(217, 45, 86, 0.35), rgba(37, 99, 235, 0.35));
-  --bg-glow: none;
 }

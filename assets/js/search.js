@@ -19,7 +19,7 @@
   var lastFocused = null;
   var previousBodyOverflow = "";
   var highlightTimer = null;
-  var HIGHLIGHT_MS = 3000;
+  var HIGHLIGHT_MS = 2600;
   var MAX_RESULTS = 14;
 
   // Search what a reader sees: KaTeX's hidden MathML duplicate and the

@@ -16,12 +16,6 @@
     if (!content) return;
 
     try {
-      if (window.PR_THEME) window.PR_THEME.init();
-    } catch (error) {
-      console.warn("[main] Theme control failed to initialise.", error);
-    }
-
-    try {
       var manifest = window.PR_MANIFEST;
       var schema = window.PR_SCHEMA;
       // The sidebar is built from the manifest alone, so fill it before the

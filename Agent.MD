@@ -21,6 +21,9 @@ Newest entry first. Update your row at the start and again when the task ends.
 
 | ID | Date (Asia/Hong_Kong) | Status | Task | Files touched | Verification | Follow-ups |
 | --- | --- | --- | --- | --- | --- | --- |
+| T047 | 2026-12-30 | Done | Append reusable porting lessons and verification workflow to Theme_Guide.md (sections 15-16). | `Theme_Guide.md`, `Agent.MD` | `git diff --check` passes; sections 1-14 unchanged, new sections appended. | None. |
+| T046 | 2026-12-30 | Done | Add a landing page at the top of the site (fixed header, eyebrow, animated hero title, stats, chapter index grid) matching Theme_Guide.md and the supplied screenshot. | `index.html`, `assets/js/render.js`, `assets/js/nav.js`, `assets/css/tokens.css`, `assets/css/layout.css`, `assets/css/sidebar.css`, `assets/css/content.css`, `assets/css/search.css`, `assets/css/print.css`, `README.md`, `Agent.MD` | `node --check` on render.js and nav.js, `git diff --check` pass. Headless Edge CDP (file://, 1440x900 + 390x844): 26/80/1721, 0 KaTeX errors, 0 console warnings/errors, no overflow; verified landing first child, 26 cards, stats 26/80/87, hero gradient drift and animated underline, header 64/56px RGB strip, `#openSearch` in header, card jump to `#topic-05` with active nav, collapsed alignment of landing/chapter, print hiding header+landing, mobile menu button and 3-column stats; desktop/collapsed/mobile screenshots inspected. | None. |
+| T045 | 2026-12-30 | Done | Re-theme the site to Theme_Guide.md (pure black red/blue neon, three solid-blue title tiers, square corners, heavy borders, no light theme/toggle, prominent table grid). | `index.html`, `assets/css/*.css`, `assets/js/render.js`, `assets/js/main.js`, `assets/js/search.js`, `assets/js/theme.js` (deleted), `Agent.MD` | `node --check` on main/render/search and `git diff --check` pass. Headless Edge CDP (file://, 1440x900 + 390x844): 26/80/1721, 0 KaTeX errors, 0 console warnings/errors, no overflow; `#000000` bg, 0 non-zero border-radii, exact three blue title tiers, alternating `data-neon`, 2px table frame/header/first-column and 1px grid, print black titles, collapse and search checks; dark desktop/table/mobile/search screenshots inspected. | None. Supersedes T044 gradient titles and the T036 pseudo-line/border technique. |
 | T044 | 2026-12-30 | Done | Neon-style red-to-blue gradient titles and dark-theme palette, plus brighter structural/table grid lines. | `assets/css/tokens.css`, `assets/css/base.css`, `assets/css/layout.css`, `assets/css/content.css`, `assets/css/sidebar.css`, `assets/css/search.css`, `assets/css/print.css`, `Agent.MD` | `git diff --check` passes. Headless Edge CDP (file://, 1440x900 + 390x844, dark/light/print): counts 26/80/1721, 0 KaTeX errors, 0 console warnings/errors, no horizontal overflow; verified computed title gradients, glow, `--line-strong` + `--line-gradient` rules, print neutralisation, and inspected dark desktop/table/mobile + light desktop screenshots. | None. No plotted graphs exist in the content; "graph lines" were interpreted as table/structural grid lines. |
 | T043 | 2026-12-17 | Done | Desktop sidebar (owner task): replace the 64px collapsed rail and its vertical "Show contents" label with a floating top-left expand button. The sidebar keeps its expanded width and slides out with transform only. The reading column changes position with a transform while its measure is state-independent, so toggling never rewraps text or moves the page vertically. | `index.html`, `assets/css/tokens.css`, `assets/css/layout.css`, `assets/css/sidebar.css`, `assets/css/search.css`, `assets/css/print.css`, `assets/js/nav.js`, `Agent.MD` | `node --check assets/js/nav.js`; `git diff --check`; headless Edge CDP file:// 1440x900: 78 checks passed across expanded, collapsed, scrolled, rapid reversal, 900/1024/1680 widths, stored-collapse reload, 390x844 mobile drawer, reduced motion, print emulation; zero console warnings/errors. Full measure.ps1 budget not run. | None required. The collapsed rail no longer exists; the expand control is desktop-only and the mobile top strip is unchanged. |
 | T042 | 2026-12-17 | Done | Add quick search to Physics Review: sidebar search entry, `/` floating blurred palette, ranked subtopic results with one leading number and chapter > subtopic breadcrumb, original-case snippets, and a Jump to radio (matched word with temporary highlight vs. section start); arrows select, Esc/backdrop closes, Enter does not jump. | `index.html`, `assets/js/search.js`, `assets/css/search.css`, `assets/css/print.css`, `README.md`, `Agent.MD` | `node --check assets/js/search.js`; `git diff --check`; headless Edge CDP file:// at 1440x900 and 390x844: 19 logged groups passed (boot counts 26/80/1721, click + slash open, literal slash, breadcrumb, KaTeX-visible indexing, arrow wrap, Enter no-op, word/math/section jumps, pulse removal, sidebar collapse, mobile drawer/Esc, print, zero console warnings/errors/exceptions); PR_SEARCH counts and geometry in T042 EOT. | None. Lazy index builds on first open; section and word jumps do not call PR_NAV internals. |
@@ -84,26 +87,26 @@ for every topic, with mathematics typeset by a vendored KaTeX.
 
 | Path | Role |
 | --- | --- |
-| `index.html` | The only page: head theme guard, shell markup (sidebar toggle, backdrop, sidebar with search trigger, `#content`, footer, noscript, search dialog), 8 stylesheets and 38 deferred classic scripts in fixed order. |
-| `assets/css/tokens.css` | Design tokens: neon red-to-blue dark defaults on `:root`, restrained gradient light overrides on `html[data-theme="light"]`, title gradients/glows (`--title-gradient`, `--title-gradient-soft`, `--title-glow`, `--accent-glow`), line tokens (`--line`, `--line-strong`, `--line-gradient`), ambient `--bg-glow`, spacing scale, fonts, sizes, `--sidebar-width`, `--anchor-offset`, `--read-max`. |
-| `assets/css/base.css` | Reset, base typography, link/button rules, focus ring, selection, reduced-motion overrides, first-paint `no-transition`. Theme changes switch colours directly with no CSS transitions. |
-| `assets/css/layout.css` | Shell layout: fixed sidebar width variable, content/footer margins, chapter column, cards, error/noscript messages, responsive breakpoint at 860px, collapsed sidebar (`body.sidebar-collapsed`), drawer-open body lock; since T036 the chapter separators, content-card frames and footer rule are pseudo-element lines (`::before`) painted with `background-color`. |
-| `assets/css/sidebar.css` | Sidebar internals: brand, scrollable nav, footer controls, nav groups, topic rows, subtopic lists (collapsible via `max-height`), layout-only sidebar width/transform transitions; since T036 the right edge is `.sidebar::after` (the 1 px border became 1 px of `padding-right`), the brand rule and nav-topic chevron are pseudo-element lines, active states, backdrop, desktop collapse, mobile drawer, reduced-motion resets. Theme colours switch without transitions. |
-| `assets/css/content.css` | Chapter/subtopic/card typography: print button, definitions, formulas (horizontal scroll + paint containment), facts/summary lists, tables, KaTeX sizing, accent class, 520px tweaks; since T036 the table grid lines, formula-unit rules, table-wrap frame and `content-pending` rules are pseudo-element lines painted with `background-color`. Theme colours switch without transitions. |
-| `assets/css/print.css` | Print-only rules (loaded with `media="print"`): white theme, hides screen-only UI, one chapter per job via `body.print-mode`, page breaks, overflow unwrapping, avoid-break rules; since T036 it also hides the pseudo-element lines and restores real table borders. |
-| `assets/css/search.css` | T042 quick search: sidebar trigger, floating blurred palette, radio options, result rows, footer and transient `mark.pr-search-hit` pulse; hiding the trigger when the desktop sidebar is collapsed and print overrides live here/print.css. Theme colours use existing tokens and no colour transitions. |
+| `index.html` | The only page: inline dark-theme guard (`data-theme="dark"`, `<meta name="theme-color" content="#000000">`), shell markup (fixed `.site-header` with `#sidebar-toggle` and `#openSearch`, `#sidebar-expand`, backdrop, sidebar, `#content`, footer, noscript, search dialog), 7 stylesheets and 37 deferred classic scripts in fixed order. |
+| `assets/css/tokens.css` | Design tokens from `Theme_Guide.md`: pure black `#000000` canvas, red/blue neon pair, three blue title tiers (`--title-label`, `--title-main`, `--title-sub`), table/border hierarchy tokens, callout tokens, spacing scale, fonts, sizes, `--sidebar-width`, `--anchor-offset`, `--read-max`. No light-theme overrides. |
+| `assets/css/base.css` | Universal `border-radius: 0 !important`, reset, base typography, link/button rules, red focus ring, blue selection, scrollbars, reduced-motion overrides, first-paint `no-transition`. |
+| `assets/css/layout.css` | Shell layout: fixed 64px/56px header with animated RGB strip, fixed sidebar width variable, content/footer margins, chapter column, 2 px default card borders, error/noscript messages, responsive breakpoint at 860px, collapsed sidebar (`body.sidebar-collapsed`), drawer-open body lock. |
+| `assets/css/sidebar.css` | Sidebar internals: brand (label/main blue tiers), scrollable nav, footer button, nav groups, topic rows, subtopic lists (collapsible via `max-height`), 2 px blue edge, blue/red gradient active fills, desktop collapse, mobile drawer, reduced-motion resets. |
+| `assets/css/content.css` | Landing page (eyebrow, animated gradient hero title, stats, chapter index grid) plus chapter/subtopic/card typography: print button, `[data-neon]` alternating red/blue chapter accents, three solid-blue title tiers, definitions as blue callouts with 5 px left bar, formulas (horizontal scroll + paint containment), facts/summary lists, thick table grid, KaTeX sizing, accent class, 520px tweaks. |
+| `assets/css/print.css` | Print-only rules (loaded with `media="print"`): white paper, black titles, hairline rules, hides header, landing and other screen-only UI, one chapter per job via `body.print-mode`, page breaks, overflow unwrapping, avoid-break rules. |
+| `assets/css/search.css` | T042 quick search: header trigger, floating blue-bordered palette with red outer ring, square radio options, result rows, footer and transient `mark.pr-search-hit` pulse; print overrides live here/print.css. |
 | `assets/js/data/topics/topic-01.js` 鈥?`topic-25.js` | 25 syllabus topic data files. Each is pure data registering itself on `window.PR_TOPICS["topic-XX"]`. |
 | `assets/js/data/topics/appendix-practical.js` | Practical-skills appendix data (`appendix-practical`, level `AP`, number `0`, subtopic ids `pa-1`鈥pa-4`). |
 | `assets/js/data/manifest.js` | Fixed order `topic-01`鈥topic-25` + `appendix-practical`; builds `window.PR_MANIFEST` with `order`, `topics`, `navigation` (AS group and A-Level group). Warns for missing registry entries. |
 | `assets/js/data/schema.js` | `window.PR_SCHEMA`: `normalizeTopic` (render-safe copy, never mutates source), `assertTopic` (dev validator, no DOM), `blockTypes` (documented registry member; no page script reads it). |
 | `assets/js/html.js` | `window.PR_HTML.escapeHtml(value)` 鈥?the one escaping helper (`& < > " '`). Mandatory before interpolating text into markup. |
-| `assets/js/render.js` | `window.PR_RENDER`: topic 鈫?chapter/subtopic/card DOM, per-chapter Print button, chunked async rendering, deep-link chapter ordering, readiness API (`renderAll`, `whenComplete`, `isComplete`, `forceComplete`). |
+| `assets/js/render.js` | `window.PR_RENDER`: landing page from topic data, chapter/subtopic/card DOM, topic 鈫?chapter/subtopic/card DOM, per-chapter Print button, chunked async rendering, deep-link chapter ordering, readiness API (`renderAll`, `whenComplete`, `isComplete`, `forceComplete`). |
 | `assets/js/math.js` | `window.PR_MATH`: `renderTex(tex, displayMode)` (KaTeX string generation with a bounded 512-entry memo cache) and `renderMathIn(element)` (KaTeX auto-render pass with `data-math-rendered` guard). |
-| `assets/js/nav.js` | `window.PR_NAV.fill(manifest)` builds the sidebar markup from the manifest before content rendering; `window.PR_NAV.init(manifest)` wires collapse/drawer controls, deep links, hash routing, scrollspy with rAF coalescing, active-state persistence, a11y attributes and focus handling. |
+| `assets/js/nav.js` | `window.PR_NAV.fill(manifest)` builds the sidebar markup from the manifest before content rendering; `window.PR_NAV.init(manifest)` wires collapse/drawer controls, deep links, hash routing, scrollspy with rAF coalescing, active-state persistence, a11y attributes and focus handling, and shifts `.landing` together with chapters. |
 | `assets/js/print.js` | `window.PR_PRINT.init()`: delegated chapter Print button handler (`[data-print-chapter]`), `body.print-mode` + `.is-printable`, forces complete rendering before printing, cleanup on `afterprint` and `beforeprint`. |
-| `assets/js/theme.js` | `window.PR_THEME`: theme toggle persistence (`pr:theme`), direct `data-theme` attribute swap, `aria-pressed`/label sync. No fade class, scope collection, timers, listeners or View Transition. |
 | `assets/js/search.js` | T042 `window.PR_SEARCH` (`open`, `close`, `rebuild`): lazy index over the 80 rendered `.subtopic` elements (visible prose and `katex-html`, hidden `katex-mathml` and the separate number excluded), ranked breadcrumb results with original-case snippets, `Jump to` word/section landing, per-character highlight map and `mark.pr-search-hit` lifetime. Initialises from `PR_RENDER.whenComplete`. |
-| `assets/js/main.js` | Boot: theme init -> sidebar markup fill (`PR_NAV.fill`) -> manifest + schema normalization -> `renderAll` -> after completion `nav.init` + `print.init`; error paragraph fallback; removes `no-transition` after two rAFs. |
+| `assets/js/main.js` | Boot: sidebar markup fill (`PR_NAV.fill`) -> manifest + schema normalization -> `renderAll` -> after completion `nav.init` + `print.init`; error paragraph fallback; removes `no-transition` after two rAFs. |
+| `Theme_Guide.md` | User-supplied single source of truth for the visual theme (sections 1-14) plus reusable porting lessons and verification workflow appended in T046/T047 (sections 15-16): pure black red/blue neon, three solid-blue title tiers, square corners, 2 px borders, 5 px left bars, heavy table grid, no light theme or toggle. |
 | `vendor/katex/` | Vendored KaTeX 0.16.22 (minified JS, auto-render, CSS, fonts, LICENSE). Do not replace with a CDN; offline and `file://` operation depend on it. |
 | `docs/content-schema.md` | Authoritative content contract (fields, block types, math delimiters, ids/anchors, writing rules, prohibited content). |
 | `docs/review-report.md` | Historical review: ES-module 鈫?classic-script conversion, numbering normalisation, owner rewrite of topics 16鈥?9, verification counts, remaining issues from that time. |
@@ -118,13 +121,13 @@ Ships with **no `package.json`, no bundler, no build step and no automated test 
 
 ## 3. How it runs (boot sequence)
 
-1. The inline `<head>` script reads `localStorage["pr:theme"]` and sets
-   `data-theme` on `<html>` before any stylesheet paints (default `dark`).
+1. The inline `<head>` script sets `data-theme="dark"` on `<html>` before any stylesheet
+   paints. There is no light theme or theme toggle (T045 / `Theme_Guide.md`).
 2. Stylesheets load; `vendor/katex/katex.min.css` sits between `base.css` and the layout CSS.
    T042 adds `search.css` after `content.css` and before the print stylesheet.
 3. All body scripts carry `defer`: KaTeX scripts, then `topic-01`鈥topic-25` +
    `appendix-practical`, then `manifest.js`, `schema.js`, `html.js`, `render.js`, `math.js`,
-   `nav.js`, `print.js`, `theme.js`, `search.js`, `main.js`. Deferred scripts download in parallel and
+   `nav.js`, `print.js`, `search.js`, `main.js`. Deferred scripts download in parallel and
    execute **strictly in that document order** after parsing.
 4. Each topic file registers itself on `window.PR_TOPICS`. Anyone reading a topic file
    must assume the topic files never call the DOM.
@@ -133,10 +136,9 @@ Ships with **no `package.json`, no bundler, no build step and no automated test 
    group `a-level`).
 6. `main.js` starts (immediately if `document.readyState !== "loading"`, else on
    `DOMContentLoaded`):
-   - `PR_THEME.init()`;
    - `PR_NAV.fill(PR_MANIFEST)` builds the sidebar markup from the manifest (T039);
    - `PR_SCHEMA.normalizeTopic()` for every manifest topic;
-   - `PR_RENDER.renderAll(normalized)`;
+   - `PR_RENDER.renderAll(normalized)` inserts `.landing` first, then chapters in chunks;
    - `PR_RENDER.whenComplete(...)` -> `PR_NAV.init(PR_MANIFEST)` and `PR_PRINT.init()`;
    - removes `no-transition` from `<html>` after two animation frames.
 7. `renderAll` builds chapters **in chunks** (see below), typesetting math as each piece is
@@ -148,7 +150,7 @@ Ships with **no `package.json`, no bundler, no build step and no automated test 
 
 Global registries are frozen objects: `window.PR_TOPICS`, `window.PR_MANIFEST`,
 `window.PR_SCHEMA`, `window.PR_HTML`, `window.PR_MATH`, `window.PR_RENDER`,
-`window.PR_NAV`, `window.PR_PRINT`, `window.PR_THEME`, `window.PR_SEARCH`. Do not add new globals unless
+`window.PR_NAV`, `window.PR_PRINT`, `window.PR_SEARCH`. Do not add new globals unless
 strictly necessary; keep the `PR_` prefix if you must.
 
 ## 4. Content model and editing rules
@@ -301,14 +303,14 @@ deliberate.
   re-aligns once fonts settle. `beginAnchorJump()` deliberately reads
   `document.documentElement.offsetHeight` once as a correctness barrier before
   `scrollIntoView`. The current CSS has no `html.anchor-jump` rule, so the class has no stylesheet consumer.
-- Controls: `#theme-toggle` (text "Light"/"Dark", `aria-pressed`, swaps `data-theme`
-  directly with a hard switch; no transition or View Transition is started),
-  `#sidebar-collapse`/`#sidebar-toggle`
-  with the ARIA labels set in `syncToggle()`. Buttons are plain text controls by design.
+- Controls: `#sidebar-collapse`/`#sidebar-toggle` and `#sidebar-expand`
+  with the ARIA labels set in `syncToggle()`. `#sidebar-toggle` is a 38x38 menu button
+  inside the fixed header on mobile; `#openSearch` is the header Search button. The theme
+  toggle was removed in T045.
 - Accessibility must be preserved: focus-visible outline, `aria-expanded`/`aria-controls`,
   focus return from the mobile drawer, inert/`aria-hidden` sidebar when the drawer is
   closed, `prefers-reduced-motion` overrides.
-- T042 quick search: `#openSearch` (`.pr-search-trigger`) sits in `.sidebar__inner`
+- T042 quick search: `#openSearch` (`.pr-search-trigger`) sits in `.header-inner`
   after the brand and before `#navigation`, so it folds with the desktop sidebar and
   travels inside the mobile drawer. The trigger slides away with the sidebar
   on desktop; `/` still opens the palette from that state and from a closed mobile
@@ -333,48 +335,40 @@ deliberate.
 
 ## 8. Theme, print, and storage
 
-- **Theme:** attribute `data-theme="light"|"dark"` on `<html>`, default dark. An inline
-  head script applies the stored value before paint. `theme.js` rebinds the button and
-  persists on toggle. A toggle writes `data-theme` directly; the two palettes swap through
-  CSS variables in `tokens.css`. No `.theme-fade` class is added and no fade timers or
-  listeners are used.
-  Theme colours (root/body backgrounds, text, surfaces, lines, accents, borders and the
-  sidebar panel and its controls) have no CSS transitions, so foreground and background
-  switch together in one direct repaint. The sampled 1 px rules remain pseudo-element lines
-  painted with `background-color` (table grid, formula units, table-wrap/definition/card
-  frames, chapter separators, footer, content-pending, sidebar right edge, brand rule,
-  nav-topic chevron, mobile toggle rule); the real borders keep their widths but are
-  transparent, and `print.css` restores real table borders and hides the pseudo lines. The
-  earlier scoped-fade mechanism, budgets and T036 evidence are historical (T041). CSS
-  variables live in `tokens.css`.
-  Since T044 the dark theme uses a neon red (`--accent-2: #ff3b6b`) to blue
-  (`--accent: #45a8ff`) palette on deep indigo surfaces, with ambient radial glows
-  on `body` (`--bg-glow`, `background-attachment: fixed`), gradient-clipped titles
-  (`--title-gradient`, `--title-gradient-soft`) with `drop-shadow` glow, and brighter
-  `--line-strong` rules carrying an optional `--line-gradient` overlay. Table grids also
-  have 1 px `::before` column dividers and a 2 px glowing header rule. The light theme
-  keeps the same gradient titles without glow (`--title-glow` and `--bg-glow` are
-  transparent/none), and `print.css` restores plain near-black titles and hides the
-  gradient overlays and column dividers. No colour transitions were added.
+- **Theme (T045, `Theme_Guide.md`):** pure black `#000000` canvas, red/blue neon accents,
+  three **solid-blue** title tiers (label `#1a8cff`, main `#5f9be8`, sub `#9bb8dd`),
+  square corners (`border-radius: 0 !important` on everything), 2 px default visible
+  borders, 5 px left bars on definition callouts, low-alpha gradient fills and soft glows.
+  `data-theme="dark"` is forced by the inline head script; `<meta name="theme-color"
+  content="#000000">`. There is **no light theme, no theme toggle and no `pr:theme`
+  storage key**; `assets/js/theme.js` and `window.PR_THEME` were removed. All tokens live
+  in `tokens.css`. Top-level `.chapter` elements alternate `data-neon="red"|"blue"`
+  (set in `render.js` `openChapter()`); `--neon` drives the 3 px subtopic title bars,
+  list markers and alternating accents. Table grid follows guide 8.2: 2 px `#58749c`
+  frame, 2 px `#7f9dc4` header rule, 2 px `#5f7da6` first-column rule, 1 px
+  `#4e5f78`/`#40506a` grid, `#0b1a33` header fill, even-row stripe. The earlier
+  pseudo-element line technique (T036), gradient titles (T044) and scoped-fade mechanism
+  (T041) are historical and were replaced by real borders in T045.
 - **Print:** any chapter can be printed via its Print button; it forces rendering complete,
   adds `body.print-mode` and `.is-printable` on that chapter, waits one rAF, calls
   `window.print()`, cleans up on `afterprint`. The browser's own print keeps all chapters
-  with page breaks per chapter; the sidebar is hidden. `print.css` overrides tokens to
+  with page breaks per chapter; the header, landing and sidebar are hidden. `print.css` overrides tokens to
   white/near-black and unwraps overflow (tables/formulas). `beforeprint` cancels the drawer
   and forces completion. T042 also hides `.pr-search-trigger`/`.pr-search-overlay` and
   neutralises a live `mark.pr-search-hit` in print.
-- **localStorage keys:** `pr:theme`, `pr:sidebar-collapsed`, `pr:sidebar-open-chapter`.
+- **localStorage keys:** `pr:sidebar-collapsed`, `pr:sidebar-open-chapter`.
   Storage access is always wrapped in try/catch.
 - **DOM flags/classes to know:** `html.no-transition`,
   `html.anchor-jump`, `html[data-pr-boot="complete"]`, `body.sidebar-collapsed`,
   `body.drawer-open`, `body.print-mode`, `.is-printable`, `.is-open`,
   `.is-instant`, `.is-active`, `[data-math-rendered="true"]`, `[data-anchor]`,
-  `[data-toggle]`, `[data-nav-topic]`, `[data-print-chapter]`. T042 adds
+  `[data-toggle]`, `[data-nav-topic]`, `[data-print-chapter]`, `[data-neon]`, `.landing`,
+  `.site-header`. T042 adds
   `.pr-search-trigger`, `.pr-search-overlay`, `.pr-search-result`, `.is-selected`
   and `mark.pr-search-hit`; `.katex-mathml` and `.subtopic__number` are excluded
   from search text, while visible `.katex-html` is included. The retired
-  `theme-transition`, `.theme-fade` and `::view-transition-*` no longer exist. A theme
-  switch only swaps `data-theme`; no transition, animation or View Transition is created.
+  `theme-transition`, `.theme-fade` and `::view-transition-*` no longer exist, and there
+  is no theme switch. `[data-neon="red"]` / `[data-neon="blue"]` marks chapter alternation.
 
 ## 9. Coding conventions for agents
 
@@ -520,7 +514,8 @@ instead of claiming verification.
 - Content contract and prohibited-content rules in `docs/content-schema.md` remain in force.
 - Interface/content text in English; ASCII in code, comments, docs; no emoji/Chinese.
 - Preserve keyboard/focus, reduced motion, mobile drawer, deep links, per-chapter print,
-  theme persistence, zero console output in normal use.
+  zero console output in normal use. Theme persistence is deliberately retired by T045
+  (`Theme_Guide.md` mandates a single dark theme with no toggle).
 - Do not claim performance improvements without comparable before/after evidence.
 - Documentation and code comments are English ASCII.
 
@@ -1172,3 +1167,38 @@ row in the Task Log at the top must be updated in the same task.
 - `assets/css/print.css`: token overrides neutralise gradients/glows; explicit print rules restore plain near-black titles (`background: none`, `-webkit-text-fill-color: currentColor`, `filter: none`), remove text/box shadows, and suppress the 2 px header rule and column dividers. No theme-reactive CSS transitions were added, so the T041 hard switch is preserved.
 - Verification: `git diff --check` passes (only LF/CRLF notices). Headless Edge CDP against `file://` at 1440x900 and 390x844 (fresh temporary profile) confirmed counts 26 chapters / 80 subtopics / 1721 `.katex` / 0 `.katex-error`, zero console warnings/errors/exceptions, no horizontal overflow, computed title gradients and glows, `--line-strong` + `--line-gradient` rules, light-theme switch, print emulation neutralisation, and only the existing layout-only sidebar transform transition. Dark desktop, dark table, dark mobile and light desktop screenshots were inspected. No full `measure.ps1` performance budget or HTTP pass was run; no performance improvement is claimed.
 - Interpretation: the site contains no plotted graphs or SVG charts; "lines of a graph" was addressed by making the table grid, card frames and horizontal rules clearly visible.
+
+### T045 - 2026-12-30 - Re-theme to Theme_Guide.md (pure black red/blue neon)
+
+- Followed the user-supplied `Theme_Guide.md` as the single source of truth, superseding T044's gradient titles and T036's pseudo-element line technique while preserving this site's DOM, IDs, layout geometry, chunked renderer, navigation, deep links, search and per-chapter print.
+- `index.html`: `<meta name="theme-color" content="#000000">`, `color-scheme: dark`, inline head script now forces `data-theme="dark"` with no `pr:theme` lookup; removed `#theme-toggle` and the `theme.js` script tag. `assets/js/theme.js` deleted and `window.PR_THEME` removed; `main.js` no longer calls `PR_THEME.init()`. `search.js` highlight lifetime changed from 3000 ms to 2600 ms to match guide 10.2.
+- `assets/js/render.js`: `openChapter()` sets `data-neon="red"|"blue"` by `insertedCount % 2` so chapters alternate red/blue neon accents in render order.
+- `assets/css/tokens.css`: replaced the palette with the guide's exact token block (pure black `#000000`, `--neon-blue`/`--neon-red`, three blue title tiers, callout/table/border tokens, three font stacks, motion tokens) plus site spacing scale and measure `78ch`; removed all `html[data-theme="light"]` overrides.
+- `assets/css/base.css`: universal `border-radius: 0 !important`, sans-only typography, red focus ring, blue selection, thin scrollbars, 18px/17px body with 1.7 leading, reduced-motion global stop.
+- `assets/css/layout.css`: 2 px `#2a2a2a` chapter separators, 2 px `#303030` card borders, 2 px footer rule, transform-only desktop shift at `--ui-dur` (0.34s), 860px breakpoint and mobile offsets preserved.
+- `assets/css/content.css`: three solid-blue title tiers (label `#1a8cff` marker with red→blue rule, main `#5f9be8` chapter h2, sub `#9bb8dd` subtopic h3 with 3 px alternating `--neon` bar, `#dce8f8` summary label); no gradient text; `[data-neon]` variables; definitions styled as guide `.note` callouts (2 px blue border, 5 px left bar, blue→red low-alpha fill, glow); formulas as `#07090d` panels; summary as `.chapter-overview`; table grid per guide 8.2 (2 px `#58749c` frame, 2 px `#7f9dc4` header rule, 2 px `#5f7da6` first-column rule, 1 px `#4e5f78`/`#40506a` grid, `#0b1a33` header fill, even-row stripe, hover tint).
+- `assets/css/sidebar.css`: 2 px blue right edge, brand label/main blue tiers, 2 px bordered footer and search trigger (red hover), blue/red active TOC gradient fills, 38x38 blue-bordered expand button with red outer ring and hamburger icon, mobile top strip with 2 px blue rule and red glow, 340px/88vw drawer at z-index 70 with no backdrop blur.
+- `assets/css/search.css`: 2 px blue dialog border + red outer ring, square radio controls (`appearance: none`), blue result accents and 2.4s blue hit pulse.
+- `assets/css/print.css`: white paper, black titles, hairline rules, strips all neon fills, borders and shadows; preserves `body.print-mode` and `.is-printable`.
+- Verification: `node --check` on `main.js`, `render.js`, `search.js` and `git diff --check` pass (LF/CRLF notices only). Headless Edge CDP (`file://`, fresh temp profile, 1440x900 and 390x844) confirmed 26 chapters / 80 subtopics / 1721 `.katex` / 0 `.katex-error`, zero console warnings/errors, no horizontal overflow, `rgb(0,0,0)` body background, `meta[theme-color]="#000000"`, no `#theme-toggle`, zero non-zero `border-radius` values across all elements, three exact blue title colors with no gradient background on titles, alternating `data-neon` red/blue, exact table border widths/colors, 5 px blue definition left bar, search panel border/glow, print black titles with no glow, desktop collapse and focus, and mobile 17px body with 2 px blue top rule. Dark desktop, dark table, dark search and dark mobile screenshots were inspected. Not run: full `measure.ps1` performance budgets or HTTP pass; no performance improvement is claimed.
+- Docs: `Agent.MD` sections 2, 3, 7, 8, 11 and this task log/EOT entry updated; `README.md` and `Theme_Guide.md` untouched.
+
+### T046 - 2026-12-30 - Landing page and fixed header
+
+- `index.html`: added `<body id="top">` and a fixed `.site-header > .header-inner` containing `#sidebar-toggle` (mobile 38x38 menu button), `<h1 class="site-title"><a href="#top">CIE 9702 · AS &amp; A Level Physics</a></h1>` and `#openSearch` (`.pr-search-trigger`, moved out of the sidebar); `#sidebar-expand` and `#sidebar-backdrop` stay outside the header. `#sidebar-expand` and `#sidebar-backdrop` order and all other IDs are unchanged.
+- `assets/js/render.js`: `buildLanding(topics)` builds `<section class="landing" id="landing">` from normalized topic data and `renderAll()` inserts it as the first child of `#content` after clearing, before the chunked chapter queue. It computes live counts (26 chapters, 80 subtopics, 87 tables) and renders one `<a class="landing-card" href="#topic-XX">` per topic with alternating blue/red numbers (appendix uses `AP`).
+- `assets/js/nav.js`: `.landing` joined the desktop shift targets in `shiftTargets` and the `sidebar-initial-shift` style so it stays aligned with chapters in both expanded and collapsed states.
+- `assets/css/tokens.css`: `--anchor-offset` now `calc(var(--header-h) + 1.15rem)`; `layout.css` mobile media sets `--header-h: 56px` and `--anchor-offset: calc(var(--header-h) + 0.9rem)` on both `:root` and `html[data-theme="dark"]` so the higher-specificity dark token cannot override it.
+- `assets/css/layout.css`: fixed 64px/56px `.site-header` with an animated 2px red/blue RGB bottom strip (12s), `.header-inner`, `.site-title`, `body:has(.sidebar.is-collapsed) .header-inner` left padding, content top padding `calc(var(--header-h) + clamp(1.5rem, 4vw, 3rem))`, `scroll-padding-top: var(--anchor-offset)`, and `.landing` in the desktop transform/reduced-motion rules.
+- `assets/css/sidebar.css`: desktop `.sidebar` starts at `top: var(--header-h)`; mobile `.sidebar` also starts below the header; `#sidebar-toggle` restyled as a 38x38 blue-bordered hamburger button with red outer ring and red hover inside the header.
+- `assets/css/content.css`: landing styles from `Theme_Guide.md` 5.3/6/7.2/9: eyebrow with red→blue rule, hero title with the documented animated blue→white→red gradient drift and 3px flowing underline, lead text, 2px-framed stats grid with alternating blue/red values, 2-column chapter index cards with alternating blue/red numbers and hover glow, plus a `max-width: 520px` override that keeps stats in three columns on phones.
+- `assets/css/search.css`: `#openSearch` restyled as a 36px header button (red hover). `assets/css/print.css`: hides `.site-header` and `.landing` and resets `.landing` transform.
+- Verification: `node --check assets/js/render.js` and `assets/js/nav.js`, `git diff --check` pass. Headless Edge CDP (`file://`, fresh temp profile, 1440x900 and 390x844) confirmed 26 chapters / 80 subtopics / 1721 `.katex` / 0 `.katex-error`, `.landing` as `#content` first child, 26 landing cards and stats `26 / 80 / 87`, exact hero gradient/filter, 3px underline, 64px desktop and 56px mobile header with 2px strip, `#openSearch` in header, zero console warnings/errors, no horizontal overflow, card click to `#topic-05` with active nav after smooth scroll, collapsed landing/chapter left alignment (336.578125 px both), header search still opens, print hides header and landing, mobile 38x38 menu button and three-column stats. Desktop, collapsed and mobile screenshots inspected. Not run: full `measure.ps1` budgets or HTTP pass.
+- Docs: `README.md` landing/header/search wording updated; `Agent.MD` sections 2, 3, 7, 8 and this task log/EOT entry updated. `Theme_Guide.md` untouched in T046.
+
+### T047 - 2026-12-30 - Reusable porting notes appended to Theme_Guide.md
+
+- Appended sections 15 and 16 to `Theme_Guide.md` without altering sections 1-14, on user request to record what was learned for reuse.
+- Section 15 ("Lessons learned while applying this guide") records 11 general rules: token specificity vs media queries with `html[data-theme="dark"]`; native radio/checkbox needing `appearance: none` for true square corners; shell updates required by a fixed header; including a new `.landing` in the transform-shift target list; injecting landing from the renderer when the container is cleared; deterministic `data-neon` assignment during render; mapping legacy headings to solid-blue tiers; mapping definition/summary/formula/table surfaces to guide components; mobile stats grid override; print hiding of new screen-only blocks; scoping hover transitions to interactive elements.
+- Section 16 ("Reusable adaptation and verification workflow") adds a legacy-markup mapping table and a headless-browser verification checklist (1440x900 + 390x844) covering black canvas, zero non-zero border radii, exact blue title colors, `data-neon` alternation, table border widths, landing alignment in expanded/collapsed states, header/search/menu behavior, print neutralisation, and console/overflow/reduced-motion checks.
+- Verification: `git diff --check` passes (LF/CRLF notices only); sections 1-14 of `Theme_Guide.md` byte-identical. No site CSS/JS/HTML was changed.
