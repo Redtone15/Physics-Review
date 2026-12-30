@@ -39,7 +39,9 @@ body {
   right: 0;
   left: 0;
   height: 1px;
-  background-color: var(--line);
+  background-color: var(--line-strong);
+  background-image: var(--line-gradient);
+  box-shadow: 0 0 10px var(--accent-glow);
   content: "";
   pointer-events: none;
 }
@@ -76,7 +78,8 @@ body {
   inset: -1px;
   padding: 1px;
   border-radius: inherit;
-  background-color: var(--line);
+  background-color: var(--line-strong);
+  background-image: var(--line-gradient);
   content: "";
   pointer-events: none;
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
@@ -99,7 +102,8 @@ body {
   right: 0;
   left: 0;
   height: 1px;
-  background-color: var(--line);
+  background-color: var(--line-strong);
+  background-image: var(--line-gradient);
   content: "";
   pointer-events: none;
 }

@@ -1,15 +1,28 @@
 :root {
   color-scheme: dark;
 
-  /* Monochrome surfaces plus a single accent hue for emphasis. */
-  --bg: #0a0a0c;
-  --surface: #131317;
-  --surface-2: #1a1a20;
-  --line: #26262e;
-  --fg: #e9e9ee;
-  --fg-muted: #a0a0ac;
-  --fg-dim: #6e6e7a;
-  --accent: #8fb5ff;
+  /* Neon red-to-blue dark palette: deep indigo surfaces, luminous accents. */
+  --bg: #07080f;
+  --surface: #101322;
+  --surface-2: #171b30;
+  --line: #39446d;
+  --line-strong: #5b6ba8;
+  --fg: #edf1ff;
+  --fg-muted: #aeb8d8;
+  --fg-dim: #7f8ab3;
+  --accent: #45a8ff;
+  --accent-2: #ff3b6b;
+  --accent-3: #b45cff;
+
+  /* Gradient and glow tokens for titles, rules and the ambient backdrop. */
+  --title-gradient: linear-gradient(100deg, #ff3b6b 0%, #d456c8 48%, #45a8ff 100%);
+  --title-gradient-soft: linear-gradient(100deg, #ff6b8f 0%, #8fa4ff 55%, #45a8ff 100%);
+  --title-glow: rgba(180, 92, 255, 0.36);
+  --accent-glow: rgba(69, 168, 255, 0.35);
+  --line-gradient: linear-gradient(90deg, rgba(255, 59, 107, 0.75), rgba(180, 92, 255, 0.55), rgba(69, 168, 255, 0.75));
+  --bg-glow:
+    radial-gradient(ellipse 70% 45% at 8% 0%, rgba(255, 59, 107, 0.10), transparent 70%),
+    radial-gradient(ellipse 70% 45% at 92% 0%, rgba(69, 168, 255, 0.11), transparent 70%);
 
   /* Spacing scale: every margin, padding and gap refers to these steps. */
   --s1: 4px;
@@ -40,16 +53,26 @@
   --fs-small: 13px;
 }
 
-/* Light theme: the same monochrome structure with a single blue accent. */
+/* Light theme: the same structure with a restrained red-to-blue gradient. */
 html[data-theme="light"] {
   color-scheme: light;
 
   --bg: #fbfbfd;
   --surface: #f2f3f7;
   --surface-2: #e9ebf1;
-  --line: #d7dae3;
+  --line: #c9cede;
+  --line-strong: #aeb6cf;
   --fg: #14161b;
   --fg-muted: #565c6b;
   --fg-dim: #878da0;
   --accent: #2563eb;
+  --accent-2: #d92d56;
+  --accent-3: #8b3dff;
+
+  --title-gradient: linear-gradient(100deg, #d92d56 0%, #8b3dff 48%, #2563eb 100%);
+  --title-gradient-soft: linear-gradient(100deg, #d92d56 0%, #4f46e5 60%, #2563eb 100%);
+  --title-glow: transparent;
+  --accent-glow: transparent;
+  --line-gradient: linear-gradient(90deg, rgba(217, 45, 86, 0.35), rgba(37, 99, 235, 0.35));
+  --bg-glow: none;
 }

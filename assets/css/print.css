@@ -17,12 +17,42 @@
     --fg-muted: #333333;
     --fg-dim: #555555;
     --accent: #111111;
+    --accent-2: #111111;
+    --accent-3: #111111;
+    --title-gradient: none;
+    --title-gradient-soft: none;
+    --title-glow: transparent;
+    --accent-glow: transparent;
+    --line-gradient: none;
+    --bg-glow: none;
   }
 
   html,
   body {
     background: #ffffff;
     color: #111111;
+  }
+
+  /* Paper output uses plain near-black titles, not gradient-clipped neon. */
+  .chapter__header h2,
+  .subtopic__heading h3,
+  .chapter-summary__label,
+  .sidebar__brand-title {
+    background: none;
+    color: var(--fg);
+    -webkit-text-fill-color: currentColor;
+    filter: none;
+  }
+
+  .chapter__marker,
+  .subtopic__number,
+  .nav-topic-link.is-active::before,
+  .nav-subtopic-link.is-active::before,
+  .chapter + .chapter > .chapter__header::before,
+  .content-table th::after,
+  .pr-search-panel {
+    box-shadow: none;
+    text-shadow: none;
   }
 
   body,
@@ -179,7 +209,9 @@
   }
 
   .content-table th::after,
-  .content-table tbody tr:not(:last-child) td::after {
+  .content-table tbody tr:not(:last-child) td::after,
+  .content-table th:not(:first-child)::before,
+  .content-table td:not(:first-child)::before {
     content: none;
   }
 

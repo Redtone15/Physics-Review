@@ -5,16 +5,25 @@
 
 .chapter__marker {
   margin-bottom: var(--s3);
-  color: var(--accent);
+  color: var(--accent-2);
   font-size: var(--fs-small);
   font-weight: 600;
   letter-spacing: 0.08em;
   line-height: 1.4;
+  text-shadow: 0 0 10px var(--accent-glow);
   text-transform: uppercase;
 }
 
+/* Gradient-clipped titles with a soft neon halo (dark theme only; the light
+   theme and print set --title-glow to transparent or drop the effect). */
 .chapter__header h2 {
   font-size: var(--fs-h2);
+  background-image: var(--title-gradient);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 12px var(--title-glow));
 }
 
 .chapter__title-row {
@@ -63,10 +72,17 @@
   color: var(--accent);
   font-size: var(--fs-small);
   font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 8px var(--accent-glow);
 }
 
 .subtopic__heading h3 {
   font-size: var(--fs-h3);
+  background-image: var(--title-gradient-soft);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 7px var(--title-glow));
 }
 
 .definition {
@@ -132,7 +148,8 @@
   right: 0;
   left: 0;
   height: 1px;
-  background-color: var(--line);
+  background-color: var(--line-strong);
+  background-image: var(--line-gradient);
   content: "";
   pointer-events: none;
 }
@@ -199,6 +216,8 @@
   vertical-align: top;
 }
 
+/* Table rules are the closest thing to a graph grid in this reference, so
+   they use the brighter --line-strong plus a red-to-blue gradient sheen. */
 .content-table th::after,
 .content-table tbody tr:not(:last-child) td::after {
   position: absolute;
@@ -206,6 +225,24 @@
   bottom: -1px;
   left: 0;
   height: 1px;
+  background-color: var(--line-strong);
+  background-image: var(--line-gradient);
+  content: "";
+  pointer-events: none;
+}
+
+.content-table th::after {
+  height: 2px;
+  box-shadow: 0 0 8px var(--accent-glow);
+}
+
+.content-table th:not(:first-child)::before,
+.content-table td:not(:first-child)::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 1px;
   background-color: var(--line);
   content: "";
   pointer-events: none;
@@ -236,6 +273,12 @@
 .chapter-summary__label {
   margin-bottom: var(--s4);
   font-size: var(--fs-h3);
+  background-image: var(--title-gradient-soft);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 7px var(--title-glow));
 }
 
 .chapter-summary__list {
@@ -262,7 +305,8 @@
   right: 0;
   left: 0;
   height: 1px;
-  background-color: var(--line);
+  background-color: var(--line-strong);
+  background-image: var(--line-gradient);
   content: "";
   pointer-events: none;
 }

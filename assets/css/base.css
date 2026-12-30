@@ -33,7 +33,9 @@ table {
 body {
   min-width: 320px;
   min-height: 100vh;
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image: var(--bg-glow);
+  background-attachment: fixed;
   color: var(--fg);
   font-family: var(--font-sans);
   font-size: var(--fs-body);

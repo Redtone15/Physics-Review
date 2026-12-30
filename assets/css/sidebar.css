@@ -20,7 +20,7 @@
   right: 0;
   bottom: 0;
   width: 1px;
-  background-color: var(--line);
+  background-color: var(--line-strong);
   content: "";
   pointer-events: none;
 }
@@ -55,7 +55,8 @@
   bottom: -1px;
   left: 0;
   height: 1px;
-  background-color: var(--line);
+  background-color: var(--line-strong);
+  background-image: var(--line-gradient);
   content: "";
   pointer-events: none;
 }
@@ -68,6 +69,12 @@
 .sidebar__brand-title {
   font-size: var(--fs-h3);
   font-weight: 600;
+  background-image: var(--title-gradient);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 10px var(--title-glow));
 }
 
 .sidebar__brand-meta {
@@ -198,7 +205,7 @@
 
 .nav-topic-link:hover::before,
 .nav-subtopic-link:hover::before {
-  background: var(--line);
+  background: var(--line-strong);
 }
 
 .nav-topic-link:focus-visible,
@@ -217,7 +224,8 @@
 }
 
 .nav-topic-link.is-active::before {
-  background: var(--accent);
+  background: linear-gradient(180deg, var(--accent-2), var(--accent));
+  box-shadow: 0 0 8px var(--accent-glow);
 }
 
 .nav-topic-link__number {
@@ -343,7 +351,8 @@
 }
 
 .nav-subtopic-link.is-active::before {
-  background: var(--accent);
+  background: linear-gradient(180deg, var(--accent-2), var(--accent));
+  box-shadow: 0 0 8px var(--accent-glow);
 }
 
 /* Desktop: the drawer opener does not exist; the in-sidebar text control does. */
@@ -493,7 +502,8 @@
     bottom: -1px;
     left: 0;
     height: 1px;
-    background-color: var(--line);
+    background-color: var(--line-strong);
+    background-image: var(--line-gradient);
     content: "";
     pointer-events: none;
   }
