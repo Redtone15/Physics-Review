@@ -1,0 +1,302 @@
+{
+  "schemaVersion": 1,
+  "task": "T051",
+  "date": "2026-12-31T03:51:17.417Z",
+  "method": "Node CDP profiler (headless Edge, --disable-gpu, Emulation.setCPUThrottlingRate 4, fresh profile per run, 3 runs per viewport, file:// snapshot); medians of 3; scroll = 180 wheel events of deltaY 320 at ~16ms cadence; idle = 3s rAF window at top; search = open + first query; jump = landing card click to #topic-12. Desktop collapse/toggle rows are no-ops on mobile (controls hidden).",
+  "1440x900": {
+    "before": {
+      "boot": {
+        "wallMs": 8085,
+        "fcpMs": 644,
+        "dclMs": 268,
+        "loadMs": 589,
+        "taskDurationS": 8.32,
+        "scriptDurationS": 1.003,
+        "layoutDurationS": 1.873,
+        "recalcStyleDurationS": 1.469,
+        "layoutCount": 67,
+        "recalcStyleCount": 211
+      },
+      "idle": {
+        "fps": 55.7,
+        "p50GapMs": 16.7,
+        "p95GapMs": 33.2,
+        "maxGapMs": 66.7,
+        "taskDurationS": 2.831869
+      },
+      "scroll": {
+        "fps": 22.5,
+        "meanGapMs": 44.4,
+        "p50GapMs": 33.4,
+        "p95GapMs": 66.7,
+        "maxGapMs": 150.1,
+        "gapsOver33Ms": 357,
+        "gapsOver50Ms": 138,
+        "gapsOver100Ms": 3,
+        "taskDurationS": 15.883981,
+        "layoutDurationS": 0.045199,
+        "recalcStyleDurationS": 0.502829,
+        "layoutCount": 20
+      },
+      "collapse": {
+        "fps": 20,
+        "p95GapMs": 416.7,
+        "maxGapMs": 416.7,
+        "taskDurationS": 1.505799
+      },
+      "sidebarToggle": {
+        "fps": 53.5,
+        "maxGapMs": 33.4,
+        "taskDurationS": 0.627683
+      },
+      "search": {
+        "openHandlerMs": 125.5,
+        "queryHandlerMs": 3.9,
+        "fps": 59.9,
+        "p95GapMs": 16.7,
+        "maxGapMs": 16.7,
+        "gapsOver50Ms": 0,
+        "gapsOver100Ms": 0,
+        "taskDurationS": 1.545653
+      },
+      "anchorJump": {
+        "fps": 21,
+        "p50GapMs": 50,
+        "p95GapMs": 66.7,
+        "maxGapMs": 83.3,
+        "gapsOver50Ms": 7,
+        "gapsOver100Ms": 0,
+        "taskDurationS": 1.67255
+      },
+      "dom": {
+        "elements": 67069,
+        "chapters": 26,
+        "subtopics": 80,
+        "katex": 1721,
+        "scrollHeight": 207109,
+        "contentBytes": 2599453
+      }
+    },
+    "after": {
+      "boot": {
+        "wallMs": 2871,
+        "fcpMs": 660,
+        "dclMs": 279,
+        "loadMs": 634,
+        "taskDurationS": 2.945,
+        "scriptDurationS": 1.223,
+        "layoutDurationS": 0.697,
+        "recalcStyleDurationS": 0.344,
+        "layoutCount": 37,
+        "recalcStyleCount": 110
+      },
+      "idle": {
+        "fps": 60,
+        "p50GapMs": 16.7,
+        "p95GapMs": 16.7,
+        "maxGapMs": 16.8,
+        "taskDurationS": 0.758555
+      },
+      "scroll": {
+        "fps": 52.7,
+        "meanGapMs": 19,
+        "p50GapMs": 16.7,
+        "p95GapMs": 33.3,
+        "maxGapMs": 166.7,
+        "gapsOver33Ms": 35,
+        "gapsOver50Ms": 7,
+        "gapsOver100Ms": 1,
+        "taskDurationS": 3.504559,
+        "layoutDurationS": 0.34923,
+        "recalcStyleDurationS": 0.542289,
+        "layoutCount": 41
+      },
+      "collapse": {
+        "fps": 40.9,
+        "p95GapMs": 33.4,
+        "maxGapMs": 216.7,
+        "taskDurationS": 0.511026
+      },
+      "sidebarToggle": {
+        "fps": 60,
+        "maxGapMs": 16.8,
+        "taskDurationS": 0.201845
+      },
+      "search": {
+        "openHandlerMs": 55.5,
+        "queryHandlerMs": 3.5,
+        "fps": 20,
+        "p95GapMs": 233.3,
+        "maxGapMs": 233.3,
+        "gapsOver50Ms": 2,
+        "gapsOver100Ms": 1,
+        "taskDurationS": 0.435156
+      },
+      "anchorJump": {
+        "fps": 35.9,
+        "p50GapMs": 16.7,
+        "p95GapMs": 83.3,
+        "maxGapMs": 166.6,
+        "gapsOver50Ms": 6,
+        "gapsOver100Ms": 2,
+        "taskDurationS": 1.247314
+      },
+      "dom": {
+        "elements": 67070,
+        "chapters": 26,
+        "subtopics": 80,
+        "katex": 1721,
+        "scrollHeight": 215317,
+        "contentBytes": 2599453
+      }
+    }
+  },
+  "390x844": {
+    "before": {
+      "boot": {
+        "wallMs": 8917,
+        "fcpMs": 284,
+        "dclMs": 324,
+        "loadMs": 590,
+        "taskDurationS": 9.127,
+        "scriptDurationS": 1.123,
+        "layoutDurationS": 1.987,
+        "recalcStyleDurationS": 1.483,
+        "layoutCount": 70,
+        "recalcStyleCount": 223
+      },
+      "idle": {
+        "fps": 57.7,
+        "p50GapMs": 16.7,
+        "p95GapMs": 16.8,
+        "maxGapMs": 50,
+        "taskDurationS": 2.667655
+      },
+      "scroll": {
+        "fps": 25.1,
+        "meanGapMs": 39.8,
+        "p50GapMs": 33.4,
+        "p95GapMs": 66.7,
+        "maxGapMs": 116.6,
+        "gapsOver33Ms": 344,
+        "gapsOver50Ms": 101,
+        "gapsOver100Ms": 1,
+        "taskDurationS": 14.398545,
+        "layoutDurationS": 0.049929,
+        "recalcStyleDurationS": 0.479555,
+        "layoutCount": 13
+      },
+      "collapse": {
+        "fps": 54.8,
+        "p95GapMs": 33.3,
+        "maxGapMs": 33.4,
+        "taskDurationS": 0.776622
+      },
+      "sidebarToggle": {
+        "fps": 55,
+        "maxGapMs": 66.7,
+        "taskDurationS": 0.587944
+      },
+      "search": {
+        "openHandlerMs": 125.9,
+        "queryHandlerMs": 3.1,
+        "fps": 30,
+        "p95GapMs": 33.3,
+        "maxGapMs": 33.3,
+        "gapsOver50Ms": 0,
+        "gapsOver100Ms": 0,
+        "taskDurationS": 1.592024
+      },
+      "anchorJump": {
+        "fps": 22.3,
+        "p50GapMs": 49.9,
+        "p95GapMs": 66.7,
+        "maxGapMs": 100,
+        "gapsOver50Ms": 5,
+        "gapsOver100Ms": 0,
+        "taskDurationS": 1.700223
+      },
+      "dom": {
+        "elements": 67069,
+        "chapters": 26,
+        "subtopics": 80,
+        "katex": 1721,
+        "scrollHeight": 318729,
+        "contentBytes": 2599453
+      }
+    },
+    "after": {
+      "boot": {
+        "wallMs": 2364,
+        "fcpMs": 500,
+        "dclMs": 244,
+        "loadMs": 460,
+        "taskDurationS": 2.455,
+        "scriptDurationS": 1.091,
+        "layoutDurationS": 0.654,
+        "recalcStyleDurationS": 0.265,
+        "layoutCount": 35,
+        "recalcStyleCount": 102
+      },
+      "idle": {
+        "fps": 60,
+        "p50GapMs": 16.7,
+        "p95GapMs": 16.8,
+        "maxGapMs": 16.8,
+        "taskDurationS": 0.660628
+      },
+      "scroll": {
+        "fps": 55.2,
+        "meanGapMs": 18.1,
+        "p50GapMs": 16.7,
+        "p95GapMs": 16.8,
+        "maxGapMs": 133.4,
+        "gapsOver33Ms": 15,
+        "gapsOver50Ms": 6,
+        "gapsOver100Ms": 1,
+        "taskDurationS": 2.068578,
+        "layoutDurationS": 0.277952,
+        "recalcStyleDurationS": 0.259715,
+        "layoutCount": 31
+      },
+      "collapse": {
+        "fps": 60,
+        "p95GapMs": 16.7,
+        "maxGapMs": 16.8,
+        "taskDurationS": 0.10624
+      },
+      "sidebarToggle": {
+        "fps": 60,
+        "maxGapMs": 16.7,
+        "taskDurationS": 0.127529
+      },
+      "search": {
+        "openHandlerMs": 54.9,
+        "queryHandlerMs": 4.3,
+        "fps": 82.2,
+        "p95GapMs": 50.1,
+        "maxGapMs": 150,
+        "gapsOver50Ms": 1,
+        "gapsOver100Ms": 1,
+        "taskDurationS": 0.37965
+      },
+      "anchorJump": {
+        "fps": 33.1,
+        "p50GapMs": 16.7,
+        "p95GapMs": 116.7,
+        "maxGapMs": 133.3,
+        "gapsOver50Ms": 8,
+        "gapsOver100Ms": 3,
+        "taskDurationS": 1.294486
+      },
+      "dom": {
+        "elements": 67070,
+        "chapters": 26,
+        "subtopics": 80,
+        "katex": 1721,
+        "scrollHeight": 317177,
+        "contentBytes": 2599453
+      }
+    }
+  }
+}

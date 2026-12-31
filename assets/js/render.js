@@ -394,9 +394,29 @@
   }
 
   // Landing page at the top of #content (Theme_Guide.md 5.3, 9, 10.1).
+  // The chapter index mirrors the sidebar's two syllabus levels so AS and
+  // A Level material are visually and semantically distinct.
   function buildLanding(topics) {
     var subtopics = 0;
     var tables = 0;
+    var groups = [
+      {
+        key: "as",
+        name: "AS Level",
+        papers: "Papers 1-3",
+        scope: "Topics 01-11",
+        label: "AS Level chapters",
+        topics: [],
+      },
+      {
+        key: "al",
+        name: "A Level",
+        papers: "Papers 4-5",
+        scope: "Topics 12-25 + Practical appendix",
+        label: "A Level chapters",
+        topics: [],
+      },
+    ];
     topics.forEach(function (topic) {
       var items = Array.isArray(topic.subtopics) ? topic.subtopics : [];
       subtopics += items.length;
@@ -406,30 +426,48 @@
           if (block && block.type === "table") tables += 1;
         });
       });
+      groups[topic && topic.level === "AS" ? 0 : 1].topics.push(topic);
     });
-    var cards = topics.map(function (topic) {
-      var num = topic.level === "AP"
-        ? "AP"
-        : String(topic.number == null ? 0 : topic.number).padStart(2, "0");
-      return (
-        '<a class="landing-card" href="#' + escapeHtml(topic.id) + '">' +
-        '<span class="landing-card-num">' + escapeHtml(num) + "</span>" +
-        '<span class="landing-card-title">' + escapeHtml(topic.title) + "</span>" +
-        "</a>"
-      );
-    }).join("");
+    var groupMarkup = groups
+      .map(function (group) {
+        var cards = group.topics.map(function (topic) {
+          var num = topic.level === "AP"
+            ? "AP"
+            : String(topic.number == null ? 0 : topic.number).padStart(2, "0");
+          return (
+            '<a class="landing-card" href="#' + escapeHtml(topic.id) + '">' +
+            '<span class="landing-card-num">' + escapeHtml(num) + "</span>" +
+            '<span class="landing-card-title">' + escapeHtml(topic.title) + "</span>" +
+            "</a>"
+          );
+        }).join("\n");
+        return (
+          '  <section class="landing-group" data-level="' + escapeHtml(group.key) + '">\n' +
+          '    <header class="landing-group__head">\n' +
+          '      <p class="landing-group__papers">' + escapeHtml(group.papers) + "</p>\n" +
+          '      <h2 class="landing-group__title">' + escapeHtml(group.name) + "</h2>\n" +
+          '      <p class="landing-group__meta">' +
+          escapeHtml(group.topics.length + " chapters | " + group.scope) +
+          "</p>\n" +
+          "    </header>\n" +
+          '    <nav class="landing-index" aria-label="' + escapeHtml(group.label) + '">\n' +
+          cards + "\n    </nav>\n" +
+          "  </section>"
+        );
+      })
+      .join("\n");
     return (
       '<section class="landing" id="landing" aria-labelledby="landing-title">\n' +
       '  <p class="landing-eyebrow">CIE 9702 - AS &amp; A Level</p>\n' +
       '  <h1 class="landing-title" id="landing-title">Physics 9702</h1>\n' +
-      '  <p class="landing-lead">Syllabus reference for the Cambridge International AS &amp; A Level Physics 9702 syllabus (2026-2027): definitions, formulas, facts and tables.</p>\n' +
+      '  <p class="landing-lead">Syllabus reference for the Cambridge International AS &amp; A Level Physics 9702 syllabus (2026-2027): definitions, formulas, facts and tables. AS Level covers Papers 1-3; A Level covers Papers 4-5 and the Practical appendix.</p>\n' +
       '  <ul class="landing-stats">\n' +
       '    <li class="landing-stat"><span class="landing-stat-value">' + topics.length + '</span><span class="landing-stat-label">chapters</span></li>\n' +
       '    <li class="landing-stat"><span class="landing-stat-value">' + subtopics + '</span><span class="landing-stat-label">subtopics</span></li>\n' +
       '    <li class="landing-stat"><span class="landing-stat-value">' + tables + '</span><span class="landing-stat-label">tables</span></li>\n' +
       '  </ul>\n' +
       '  <p class="landing-index-head">Chapters</p>\n' +
-      '  <nav class="landing-index" aria-label="Chapters">\n' + cards + "\n  </nav>\n" +
+      '  <div class="landing-groups">\n' + groupMarkup + "\n  </div>\n" +
       "</section>"
     );
   }

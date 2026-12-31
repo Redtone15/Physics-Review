@@ -86,27 +86,27 @@ window.PR_TOPICS["topic-16"] = {
             [
               "U",
               "Internal energy",
-              "\\mathrm{J}"
+              "$\\mathrm{J}$"
             ],
             [
               "T",
               "Thermodynamic temperature",
-              "\\mathrm{K}"
+              "$\\mathrm{K}$"
             ],
             [
               "N",
               "Number of molecules",
-              "\\text{dimensionless}"
+              "$\\text{dimensionless}$"
             ],
             [
               "n",
               "Amount of substance",
-              "\\mathrm{mol}"
+              "$\\mathrm{mol}$"
             ],
             [
               "k",
               "Boltzmann constant",
-              "\\mathrm{J\\,K^{-1}}"
+              "$\\mathrm{J\\,K^{-1}}$"
             ]
           ]
         }
@@ -279,29 +279,29 @@ window.PR_TOPICS["topic-16"] = {
           ],
           "rows": [
             [
-              "\\Delta U",
+              "$\\Delta U$",
               "Change in internal energy",
-              "\\mathrm{J}"
+              "$\\mathrm{J}$"
             ],
             [
               "q",
               "Thermal energy supplied to the system",
-              "\\mathrm{J}"
+              "$\\mathrm{J}$"
             ],
             [
               "W",
               "Work done on the system",
-              "\\mathrm{J}"
+              "$\\mathrm{J}$"
             ],
             [
               "p",
               "Pressure of the gas",
-              "\\mathrm{Pa}"
+              "$\\mathrm{Pa}$"
             ],
             [
-              "\\Delta V",
+              "$\\Delta V$",
               "Change in volume of the gas",
-              "\\mathrm{m^3}"
+              "$\\mathrm{m^3}$"
             ]
           ]
         }

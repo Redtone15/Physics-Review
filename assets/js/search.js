@@ -35,6 +35,16 @@
     return str.replace(/\s+/g, " ").trim();
   }
 
+  // Equivalent to element.matches(SKIP_TEXT) for the fixed skip list above,
+  // without running the selector engine on every element of the document.
+  function isSkippedElement(node) {
+    var tag = node.tagName;
+    if (tag === "SCRIPT" || tag === "STYLE" || tag === "NOSCRIPT" || tag === "TEMPLATE" || tag === "svg" || tag === "SVG") return true;
+    if (node.hasAttribute && node.hasAttribute("hidden")) return true;
+    var classes = node.classList;
+    return !!(classes && (classes.contains("katex-mathml") || classes.contains("subtopic__number")));
+  }
+
   function skippedText(node, root) {
     var parent = node.parentElement;
     if (!parent) return true;
@@ -55,7 +65,7 @@
       if (node.nodeType !== 1) return;
       var isBlock = node !== root && BLOCK_TAGS.test(node.tagName);
       if (node !== root) {
-        if (node.matches && node.matches(SKIP_TEXT)) return;
+        if (isSkippedElement(node)) return;
         if (isBlock) out += " ";
       }
       for (var child = node.firstChild; child; child = child.nextSibling) walk(child);
@@ -72,22 +82,93 @@
     return title ? clean(title.textContent) : "";
   }
 
+  function indexEntryFor(subtopic) {
+    var numberEl = subtopic.querySelector(".subtopic__number");
+    var titleEl = subtopic.querySelector(".subtopic__heading h3");
+    var title = titleEl ? clean(titleEl.textContent) : subtopic.id;
+    var raw = plainText(subtopic);
+    return {
+      id: subtopic.id,
+      number: numberEl ? clean(numberEl.textContent) : "",
+      crumbs: [chapterTitleFor(subtopic), title],
+      titleNorm: normalise(title),
+      raw: raw,
+      norm: normalise(raw),
+    };
+  }
+
+  // The index is built lazily. After the page has finished rendering it is
+  // prewarmed in short idle slices so the first search opens without a long
+  // synchronous walk of the whole document. Opening the palette while the
+  // prewarm is still running finishes the index synchronously instead.
+  var prewarmHandle = 0;
+  var prewarmKind = "";
+  var prewarmNodes = null;
+  var prewarmEntries = null;
+  var prewarmNext = 0;
+
+  function nowMs() {
+    return window.performance && typeof window.performance.now === "function" ? window.performance.now() : Date.now();
+  }
+
+  function cancelPrewarm() {
+    if (!prewarmKind) return;
+    if (prewarmKind === "idle" && typeof window.cancelIdleCallback === "function") window.cancelIdleCallback(prewarmHandle);
+    else window.clearTimeout(prewarmHandle);
+    prewarmKind = "";
+    prewarmHandle = 0;
+    prewarmNodes = null;
+    prewarmEntries = null;
+    prewarmNext = 0;
+  }
+
+  function schedulePrewarmStep() {
+    if (typeof window.requestIdleCallback === "function") {
+      prewarmKind = "idle";
+      prewarmHandle = window.requestIdleCallback(prewarmStep, { timeout: 300 });
+      return;
+    }
+    prewarmKind = "timeout";
+    prewarmHandle = window.setTimeout(function () {
+      prewarmStep(null);
+    }, 50);
+  }
+
+  function prewarmStep(deadline) {
+    prewarmKind = "";
+    prewarmHandle = 0;
+    var started = nowMs();
+    while (prewarmNext < prewarmNodes.length) {
+      prewarmEntries.push(indexEntryFor(prewarmNodes[prewarmNext]));
+      prewarmNext += 1;
+      var used = nowMs() - started;
+      if (used >= 4 || (deadline && typeof deadline.timeRemaining === "function" && deadline.timeRemaining() < 2)) break;
+    }
+    if (prewarmNext >= prewarmNodes.length) {
+      INDEX = prewarmEntries;
+      indexBuilt = true;
+      prewarmNodes = null;
+      prewarmEntries = null;
+      prewarmNext = 0;
+      return;
+    }
+    schedulePrewarmStep();
+  }
+
+  function prewarmIndex() {
+    if (indexBuilt || prewarmKind) return;
+    prewarmNodes = [].slice.call(document.querySelectorAll(".subtopic"));
+    prewarmEntries = [];
+    prewarmNext = 0;
+    schedulePrewarmStep();
+  }
+
   function buildIndex() {
-    INDEX = [];
-    [].slice.call(document.querySelectorAll(".subtopic")).forEach(function (subtopic) {
-      var numberEl = subtopic.querySelector(".subtopic__number");
-      var titleEl = subtopic.querySelector(".subtopic__heading h3");
-      var title = titleEl ? clean(titleEl.textContent) : subtopic.id;
-      var raw = plainText(subtopic);
-      INDEX.push({
-        id: subtopic.id,
-        number: numberEl ? clean(numberEl.textContent) : "",
-        crumbs: [chapterTitleFor(subtopic), title],
-        titleNorm: normalise(title),
-        raw: raw,
-        norm: normalise(raw),
-      });
-    });
+    cancelPrewarm();
+    var subtopics = document.querySelectorAll(".subtopic");
+    var built = [];
+    for (var i = 0; i < subtopics.length; i += 1) built.push(indexEntryFor(subtopics[i]));
+    INDEX = built;
     indexBuilt = true;
   }
 
@@ -170,7 +251,9 @@
     var html = "";
     item.crumbs.forEach(function (crumb, i) {
       if (i) html += '<span class="pr-search-sep" aria-hidden="true">&rsaquo;</span>';
-      html += '<span class="pr-search-crumb">' + escapeHtml(crumb) + "</span>";
+      // The first crumb is the chapter/topic; give it the neon-blue topic class.
+      html += '<span class="pr-search-crumb' + (i ? "" : " pr-search-crumb--topic") + '">' +
+        escapeHtml(crumb) + "</span>";
     });
     return html;
   }
@@ -243,25 +326,57 @@
     });
   }
 
-  // Normalised text plus a per-character map back to the original text nodes.
-  // TreeWalker order keeps an inline match inside one DOM range.
+  // Normalised text plus segments back to the original text nodes. Segments
+  // avoid allocating one map entry per character; a segment whose lower-case
+  // form expands to more than one code unit is flagged and resolved by
+  // scanning that node when a hit lands inside it.
   function textStream(root) {
     var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
     var text = "";
-    var map = [];
+    var segments = [];
     while (walker.nextNode()) {
       var node = walker.currentNode;
       if (skippedText(node, root)) continue;
       var value = node.nodeValue;
+      var start = text.length;
+      var expanded = false;
       for (var i = 0; i < value.length; i++) {
         var piece = value.charAt(i).toLowerCase();
-        for (var k = 0; k < piece.length; k++) {
-          text += piece.charAt(k);
-          map.push({ node: node, offset: i });
-        }
+        if (piece.length !== 1) expanded = true;
+        text += piece;
+      }
+      if (text.length > start) {
+        segments.push({ node: node, start: start, end: text.length, expanded: expanded });
       }
     }
-    return { text: text, map: map };
+    return { text: text, segments: segments };
+  }
+
+  function locateIndex(stream, index) {
+    var segments = stream.segments;
+    var low = 0;
+    var high = segments.length - 1;
+    var segment = null;
+    while (low <= high) {
+      var middle = (low + high) >> 1;
+      var candidate = segments[middle];
+      if (index < candidate.start) high = middle - 1;
+      else if (index >= candidate.end) low = middle + 1;
+      else {
+        segment = candidate;
+        break;
+      }
+    }
+    if (!segment) return null;
+    if (!segment.expanded) return { node: segment.node, offset: index - segment.start };
+    var value = segment.node.nodeValue;
+    var at = segment.start;
+    for (var i = 0; i < value.length; i++) {
+      var length = value.charAt(i).toLowerCase().length;
+      if (index < at + length) return { node: segment.node, offset: i };
+      at += length;
+    }
+    return null;
   }
 
   function locateMatch(root, terms) {
@@ -285,8 +400,8 @@
   function highlightAt(root, terms) {
     var found = locateMatch(root, terms);
     if (!found) return null;
-    var first = found.stream.map[found.start];
-    var last = found.stream.map[found.start + found.length - 1];
+    var first = locateIndex(found.stream, found.start);
+    var last = locateIndex(found.stream, found.start + found.length - 1);
     if (!first || !last) return null;
     var range = document.createRange();
     range.setStart(first.node, first.offset);
@@ -320,13 +435,92 @@
     }
   }
 
+  // Run the callback once the scroll position rests: either the browser fires
+  // scrollend or the offset stays within half a pixel for three frames.
+  function whenScrollSettled(callback) {
+    var finished = false;
+    var last = window.scrollY;
+    var stable = 0;
+    var moved = false;
+    var frames = 0;
+
+    function finish() {
+      if (finished) return;
+      finished = true;
+      window.removeEventListener("scrollend", finish);
+      callback();
+    }
+
+    window.addEventListener("scrollend", finish, { once: true });
+    (function tick() {
+      if (finished) return;
+      frames += 1;
+      var now = window.scrollY;
+      if (Math.abs(now - last) >= 0.5) {
+        moved = true;
+        stable = 0;
+        last = now;
+      } else if (moved) {
+        stable += 1;
+      } else if (frames > 45) {
+        finish();
+        return;
+      }
+      if (moved && stable >= 3) {
+        finish();
+        return;
+      }
+      requestAnimationFrame(tick);
+    })();
+  }
+
+  // Chapters read as content-visibility estimates while a long smooth jump
+  // flies past, so the browser can come to rest slightly off the destination
+  // once those chapters lay out. Glide the residual distance into place when
+  // the scroll rests; reduced motion and the last attempt snap instead.
+  function settleScroll(target, attempts) {
+    if (!target || !target.isConnected) return;
+    var expected = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+    var delta = target.getBoundingClientRect().top - expected;
+    if (Math.abs(delta) <= 0.5) return;
+    // Sub-pixel and rounding residuals snap immediately; smooth scrolling
+    // cannot move less than a pixel and would only delay the landing.
+    if (attempts <= 0 || prefersReducedMotion() || Math.abs(delta) <= 1.5) {
+      window.scrollTo({ top: window.scrollY + delta, behavior: "instant" });
+      return;
+    }
+    var destination = window.scrollY + delta;
+    window.scrollTo({ top: destination, behavior: "smooth" });
+    whenScrollSettled(function () {
+      // Respect a reader who scrolled away while the correction was running.
+      if (Math.abs(window.scrollY - destination) > 2) return;
+      settleScroll(target, attempts - 1);
+    });
+  }
+
   function jumpToSection(id) {
     var target = document.getElementById(id);
     if (!target) return false;
     setRouteHash(id);
-    target.scrollIntoView({
-      behavior: prefersReducedMotion() ? "auto" : "smooth",
-      block: "start",
+    if (prefersReducedMotion()) {
+      target.scrollIntoView({ behavior: "auto", block: "start" });
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          settleScroll(target, 0);
+        });
+      });
+      return true;
+    }
+    // Re-measure the destination every frame: content-visibility chapters
+    // settle from estimates to real heights while the jump flies past them.
+    var margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+    window.PR_SCROLL.smoothScrollTo(function () {
+      if (!target.isConnected) return window.scrollY;
+      return target.getBoundingClientRect().top + window.scrollY - margin;
+    }, {
+      onDone: function (completed) {
+        if (completed) settleScroll(target, 2);
+      },
     });
     return true;
   }
@@ -334,19 +528,54 @@
   // Landing the exact hit in the reading area: about 20% from the top, above
   // the navigation reading line (30% of the viewport, capped at 220px), so the
   // scrollspy also settles on the containing subtopic.
+  function landingOffset() {
+    var viewport = window.innerHeight || document.documentElement.clientHeight || 0;
+    return Math.max(72, Math.min(viewport * 0.2, 180));
+  }
+
+  function markTargetTop(mark) {
+    var viewport = window.innerHeight || document.documentElement.clientHeight || 0;
+    var scrollY = window.scrollY === undefined ? window.pageYOffset : window.scrollY;
+    var maxScroll = Math.max(0, document.documentElement.scrollHeight - viewport);
+    var top = mark.getBoundingClientRect().top + scrollY - landingOffset();
+    return Math.max(0, Math.min(maxScroll, top));
+  }
+
+  function settleMark(mark, attempts) {
+    if (!mark || !mark.isConnected) return;
+    var delta = markTargetTop(mark) - window.scrollY;
+    if (Math.abs(delta) <= 0.5) return;
+    if (attempts <= 0 || prefersReducedMotion() || Math.abs(delta) <= 1.5) {
+      window.scrollTo({ top: window.scrollY + delta, behavior: "instant" });
+      return;
+    }
+    var destination = window.scrollY + delta;
+    window.scrollTo({ top: destination, behavior: "smooth" });
+    whenScrollSettled(function () {
+      if (Math.abs(window.scrollY - destination) > 2) return;
+      settleMark(mark, attempts - 1);
+    });
+  }
+
   function jumpToMatch(id, mark) {
     var target = document.getElementById(id);
     if (!target || !mark) return false;
-    var viewport = window.innerHeight || document.documentElement.clientHeight || 0;
-    var landing = Math.max(72, Math.min(viewport * 0.2, 180));
-    var scrollY = window.scrollY === undefined ? window.pageYOffset : window.scrollY;
-    var maxScroll = Math.max(0, document.documentElement.scrollHeight - viewport);
-    var top = mark.getBoundingClientRect().top + scrollY - landing;
-    top = Math.max(0, Math.min(maxScroll, top));
     setRouteHash(id);
-    window.scrollTo({
-      top: top,
-      behavior: prefersReducedMotion() ? "auto" : "smooth",
+    if (prefersReducedMotion()) {
+      window.scrollTo({ top: markTargetTop(mark), behavior: "instant" });
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          settleMark(mark, 0);
+        });
+      });
+      return true;
+    }
+    window.PR_SCROLL.smoothScrollTo(function () {
+      return markTargetTop(mark);
+    }, {
+      onDone: function (completed) {
+        if (completed) settleMark(mark, 2);
+      },
     });
     return true;
   }
@@ -391,25 +620,70 @@
 
   function open() {
     if (!initialized) return;
+    // Cancel an in-flight exit so reopening mid-close is seamless.
+    if (closeTimer) {
+      window.clearTimeout(closeTimer);
+      closeTimer = null;
+    }
+    overlay.classList.remove("is-closing");
+    // While closing, previousBodyOverflow already holds the pre-open value;
+    // only snapshot it when coming from a fully hidden overlay, otherwise a
+    // reopen mid-close would capture the locked "hidden" and restore it.
+    if (overlay.hidden) {
+      previousBodyOverflow = document.body.style.overflow;
+    }
+    overlay.hidden = false;
+    document.body.style.overflow = "hidden";
     lastFocused = document.activeElement;
     clearHighlights();
     ensureIndex();
-    overlay.hidden = false;
-    previousBodyOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
     input.value = "";
     render("");
     input.focus();
     if (openBtn) openBtn.setAttribute("aria-expanded", "true");
   }
 
-  function close() {
-    if (overlay.hidden) return;
+  // Exit effect: close() adds .is-closing, waits for the CSS float-down
+  // animation to end (with a timeout fallback), then hides the overlay.
+  var closeTimer = null;
+
+  function finishClose() {
+    if (closeTimer) {
+      window.clearTimeout(closeTimer);
+      closeTimer = null;
+    }
+    overlay.classList.remove("is-closing");
     overlay.hidden = true;
     document.body.style.overflow = previousBodyOverflow;
     previousBodyOverflow = "";
     if (openBtn) openBtn.setAttribute("aria-expanded", "false");
     if (lastFocused && lastFocused.focus) lastFocused.focus();
+  }
+
+  // Persistent: the float-down animationend bubbles up from the panel;
+  // the result-hit pulse has a different animationName and is ignored.
+  overlay.addEventListener("animationend", function (event) {
+    if (event.animationName !== "pr-search-float-down") return;
+    if (!overlay.classList.contains("is-closing")) return;
+    finishClose();
+  });
+
+  function close() {
+    if (overlay.hidden) return;
+    if (overlay.classList.contains("is-closing")) return;
+    var reduceMotion = false;
+    try {
+      reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    } catch (error) {
+      reduceMotion = false;
+    }
+    if (reduceMotion) {
+      finishClose();
+      return;
+    }
+    overlay.classList.add("is-closing");
+    // Safety net in case animationend never fires (hidden tab, etc.).
+    closeTimer = window.setTimeout(finishClose, 420);
   }
 
   function rebuild() {
@@ -468,6 +742,7 @@
   if (window.PR_RENDER && typeof window.PR_RENDER.whenComplete === "function") {
     window.PR_RENDER.whenComplete(function () {
       initialized = true;
+      prewarmIndex();
     });
   }
 })();

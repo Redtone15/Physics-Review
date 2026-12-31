@@ -97,37 +97,37 @@ window.PR_TOPICS["topic-15"] = {
             [
               "p",
               "Pressure",
-              "\\mathrm{Pa}"
+              "$\\mathrm{Pa}$"
             ],
             [
               "V",
               "Volume",
-              "\\mathrm{m^3}"
+              "$\\mathrm{m^3}$"
             ],
             [
               "n",
               "Amount of substance",
-              "\\mathrm{mol}"
+              "$\\mathrm{mol}$"
             ],
             [
               "R",
               "Molar gas constant",
-              "\\mathrm{J\\,K^{-1}\\,mol^{-1}}"
+              "$\\mathrm{J\\,K^{-1}\\,mol^{-1}}$"
             ],
             [
               "N",
               "Number of molecules",
-              "\\text{dimensionless}"
+              "$\\text{dimensionless}$"
             ],
             [
               "k",
               "Boltzmann constant",
-              "\\mathrm{J\\,K^{-1}}"
+              "$\\mathrm{J\\,K^{-1}}$"
             ],
             [
               "T",
               "Thermodynamic temperature",
-              "\\mathrm{K}"
+              "$\\mathrm{K}$"
             ]
           ]
         },
@@ -227,18 +227,18 @@ window.PR_TOPICS["topic-15"] = {
           "rows": [
             [
               "Mean kinetic energy per molecule",
-              "\\frac{3}{2}kT",
-              "\\mathrm{J}"
+              "$\\frac{3}{2}kT$",
+              "$\\mathrm{J}$"
             ],
             [
               "r.m.s. speed",
-              "c_{\\text{r.m.s.}}=\\sqrt{\\frac{3kT}{m}}=\\sqrt{\\frac{3RT}{M_r\\times10^{-3}}}",
-              "\\mathrm{m\\,s^{-1}}"
+              "$c_{\\text{r.m.s.}}=\\sqrt{\\frac{3kT}{m}}=\\sqrt{\\frac{3RT}{M_r\\times10^{-3}}}$",
+              "$\\mathrm{m\\,s^{-1}}$"
             ],
             [
               "Pressure (kinetic theory)",
-              "p=\\frac{1}{3}\\rho\\langle c^2\\rangle",
-              "\\mathrm{Pa}"
+              "$p=\\frac{1}{3}\\rho\\langle c^2\\rangle$",
+              "$\\mathrm{Pa}$"
             ]
           ]
         }

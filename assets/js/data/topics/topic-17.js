@@ -93,37 +93,37 @@ window.PR_TOPICS["topic-17"] = {
             [
               "x",
               "Displacement from equilibrium",
-              "\\mathrm{m}"
+              "$\\mathrm{m}$"
             ],
             [
-              "x_0",
+              "$x_0$",
               "Amplitude",
-              "\\mathrm{m}"
+              "$\\mathrm{m}$"
             ],
             [
               "v",
               "Velocity",
-              "\\mathrm{m\\,s^{-1}}"
+              "$\\mathrm{m\\,s^{-1}}$"
             ],
             [
               "a",
               "Acceleration",
-              "\\mathrm{m\\,s^{-2}}"
+              "$\\mathrm{m\\,s^{-2}}$"
             ],
             [
-              "\\omega",
+              "$\\omega$",
               "Angular frequency",
-              "\\mathrm{rad\\,s^{-1}}"
+              "$\\mathrm{rad\\,s^{-1}}$"
             ],
             [
               "T",
               "Period",
-              "\\mathrm{s}"
+              "$\\mathrm{s}$"
             ],
             [
               "f",
               "Frequency",
-              "\\mathrm{Hz}"
+              "$\\mathrm{Hz}$"
             ]
           ]
         }

@@ -78,10 +78,6 @@ body {
   text-shadow: 0 0 16px rgba(var(--title-main-rgb), 0.65);
 }
 
-body:has(.sidebar.is-collapsed) .header-inner {
-  padding-left: 4.4rem;
-}
-
 .content {
   padding: calc(var(--header-h) + clamp(1.5rem, 4vw, 3rem)) var(--shell-gutter) var(--s9);
   outline: none;
@@ -161,6 +157,27 @@ body:has(.sidebar.is-collapsed) .header-inner {
   .site-footer p {
     max-width: min(var(--read-max), calc(100% - var(--sidebar-w)));
     transform: translateX(calc(var(--sidebar-width) / 2));
+  }
+
+  /* T051: nav.js toggles `body.sidebar-collapsed` together with the collapsed
+     panel, so this state class replaces the former
+     `body:has(.sidebar.is-collapsed)` selector. A `:has()` anchored on <body>
+     made Blink re-evaluate style for the whole document whenever any child of
+     <body> changed (for example opening the search palette or adding a result
+     row). Kept inside the desktop query because the collapsed header padding
+     only applies above the mobile breakpoint. */
+  body.sidebar-collapsed .header-inner {
+    padding-left: 4.4rem;
+  }
+
+  /* T051: only the targets on screen during a toggle keep the slide
+     transition. Offscreen chapters are skipped by content-visibility, so
+     moving them in one step is invisible and avoids promoting and repainting
+     every chapter for a frame nobody sees. */
+  .landing.is-shift-animating,
+  .chapter.is-shift-animating,
+  .render-error.is-shift-animating,
+  .site-footer p.is-shift-animating {
     transition: transform var(--ui-dur) var(--ui-ease);
   }
 }
@@ -229,7 +246,11 @@ body.drawer-open {
   .landing,
   .chapter,
   .render-error,
-  .site-footer p {
+  .site-footer p,
+  .landing.is-shift-animating,
+  .chapter.is-shift-animating,
+  .render-error.is-shift-animating,
+  .site-footer p.is-shift-animating {
     transition: none;
   }
 }

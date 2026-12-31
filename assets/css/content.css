@@ -86,6 +86,17 @@
 
 .chapter {
   scroll-margin-top: var(--anchor-offset);
+  /* T051: offscreen chapters skip layout, style and paint, which keeps the
+     live display list small enough for incremental repaint. `auto` remembers
+     each chapter's real height once it has been shown; the fallback estimate
+     is the measured average chapter height at desktop (8000px) and mobile
+     (12000px) widths. `overflow: clip` plus `overflow-clip-margin` keep the
+     callout and table glows visible past the chapter box under the paint
+     containment that content-visibility applies. */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 8000px;
+  overflow: clip;
+  overflow-clip-margin: 28px;
 }
 
 .subtopic__heading {
@@ -339,6 +350,25 @@
   margin: 0 auto;
   padding: 0 0 2.4rem;
   border-bottom: 2px solid #2a2a2a;
+  /* Container query drives the side-by-side level split from the landing's own
+     available width, so desktop sidebar collapse is handled automatically. */
+  container-type: inline-size;
+  container-name: landing;
+  /* T051: once the reader is past the landing, its animated hero title stops
+     being painted until it scrolls back into view. The clip margin keeps the
+     title's drop-shadow glow inside the paint containment. */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 1300px;
+  overflow: clip;
+  overflow-clip-margin: 32px;
+}
+
+/* Match the desktop reading-column width used by layout.css for chapters so
+   the landing stays aligned with them when the sidebar is open or collapsed. */
+@media (min-width: 861px) {
+  .landing {
+    max-width: min(var(--read-max), calc(100% - var(--sidebar-w)));
+  }
 }
 
 .landing-eyebrow {
@@ -466,11 +496,105 @@
 }
 
 .landing-index-head {
-  margin: 0 0 0.6rem;
+  margin: 0 0 0.75rem;
   color: var(--text-faint);
   font-size: 0.73rem;
   font-weight: 700;
   letter-spacing: 0.01em;
+}
+
+/* The two landing groups mirror the sidebar's AS / A Level split. Blue marks
+   AS Level (Papers 1-3), red marks A Level (Papers 4-5 + appendix); group
+   titles stay in the solid-blue sub tier per Theme_Guide.md 6 and 7.1. */
+.landing-groups {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.landing-group {
+  --neon: var(--neon-blue);
+  --neon-rgb: 59, 140, 255;
+  --other-rgb: 255, 51, 77;
+}
+
+.landing-group[data-level="al"] {
+  --neon: var(--neon-red);
+  --neon-rgb: 255, 51, 77;
+  --other-rgb: 59, 140, 255;
+}
+
+.landing-group + .landing-group {
+  margin-top: 1.75rem;
+  padding-top: 1.75rem;
+  border-top: 2px solid #262626;
+}
+
+.landing-group__head {
+  margin: 0 0 0.75rem;
+  padding: 0.78rem 1rem 0.82rem;
+  border: 1px solid rgba(var(--neon-rgb), 0.42);
+  border-right-color: rgba(var(--other-rgb), 0.5);
+  border-left: 5px solid var(--neon);
+  background: linear-gradient(90deg, rgba(var(--neon-rgb), 0.14) 0%, rgba(var(--neon-rgb), 0.035) 55%, rgba(var(--other-rgb), 0.1) 100%);
+  box-shadow: -2px 0 22px rgba(var(--neon-rgb), 0.28), inset 0 0 0 1px rgba(var(--other-rgb), 0.08);
+}
+
+.landing-group__papers {
+  margin: 0 0 0.2rem;
+  color: rgba(var(--neon-rgb), 0.95);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.18em;
+}
+
+.landing-group__title {
+  margin: 0;
+  color: var(--title-sub);
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.55rem);
+  font-weight: 600;
+  line-height: 1.1;
+  text-shadow: 0 0 7px rgba(var(--title-sub-rgb), 0.5), 0 0 18px rgba(var(--title-sub-rgb), 0.28);
+}
+
+.landing-group__meta {
+  margin: 0.3rem 0 0;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+/* Wide reading column: AS Level on the left, A Level on the right, separated
+   by a 2px rule and one card column each so the rows align across levels. */
+@container landing (min-width: 600px) {
+  .landing-groups {
+    position: relative;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1.5rem;
+  }
+
+  .landing-groups::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(50% - 1px);
+    width: 2px;
+    background: #262626;
+    pointer-events: none;
+  }
+
+  .landing-group + .landing-group {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .landing-group .landing-index {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .landing-index {
@@ -509,29 +633,29 @@
   font-variant-numeric: tabular-nums;
 }
 
-.landing-card:nth-child(odd) .landing-card-num {
-  color: var(--neon-blue);
+.landing-group .landing-card-num {
+  color: var(--neon);
 }
 
-.landing-card:nth-child(even) .landing-card-num {
-  color: var(--neon-red);
-}
-
-.landing-card:hover {
-  border-color: var(--neon-blue);
-  background: rgba(59, 140, 255, 0.08);
+.landing-group .landing-card:hover {
+  border-color: var(--neon);
+  background: rgba(var(--neon-rgb), 0.08);
   color: #ffffff;
-  box-shadow: 0 0 20px rgba(59, 140, 255, 0.2);
-}
-
-.landing-card:nth-child(even):hover {
-  border-color: var(--neon-red);
-  background: rgba(255, 51, 77, 0.08);
-  box-shadow: 0 0 20px rgba(255, 51, 77, 0.2);
+  box-shadow: 0 0 20px rgba(var(--neon-rgb), 0.2);
 }
 
 .landing-card-title {
   min-width: 0;
+}
+
+@media (max-width: 860px) {
+  .chapter {
+    contain-intrinsic-size: auto 12000px;
+  }
+
+  .landing {
+    contain-intrinsic-size: auto 2100px;
+  }
 }
 
 @media (max-width: 520px) {

@@ -54,17 +54,17 @@ window.PR_TOPICS["topic-13"] = {
             [
               "g",
               "Gravitational field strength (acceleration of free fall)",
-              "\\mathrm{N\\,kg^{-1}}\\equiv\\mathrm{m\\,s^{-2}}"
+              "$\\mathrm{N\\,kg^{-1}}\\equiv\\mathrm{m\\,s^{-2}}$"
             ],
             [
               "m",
               "Mass",
-              "\\mathrm{kg}"
+              "$\\mathrm{kg}$"
             ],
             [
               "W",
               "Weight (gravitational force)",
-              "\\mathrm{N}"
+              "$\\mathrm{N}$"
             ]
           ]
         },
@@ -260,22 +260,22 @@ window.PR_TOPICS["topic-13"] = {
           "rows": [
             [
               "Orbital speed",
-              "v=\\sqrt{\\frac{GM}{r}}",
+              "$v=\\sqrt{\\frac{GM}{r}}$",
               "decreases with increasing $r$"
             ],
             [
               "Orbital period",
-              "T=2\\pi\\sqrt{\\frac{r^3}{GM}}",
+              "$T=2\\pi\\sqrt{\\frac{r^3}{GM}}$",
               "increases as $r^{3/2}$"
             ],
             [
               "Kinetic energy",
-              "E_k=\\frac{GMm}{2r}",
+              "$E_k=\\frac{GMm}{2r}$",
               "decreases with increasing $r$"
             ],
             [
               "Total energy",
-              "E_{\\text{total}}=-\\frac{GMm}{2r}",
+              "$E_{\\text{total}}=-\\frac{GMm}{2r}$",
               "always negative in a bound orbit"
             ]
           ]

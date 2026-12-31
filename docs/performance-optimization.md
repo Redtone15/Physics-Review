@@ -594,6 +594,63 @@ Interpretation:
 - Scroll style recalculation fell but not by the 40% target in round 1, because the `setActive()` differential update had not been deployed at that point. That update has since shipped (see the round-2 section below), and its effect is unmeasured.
 - Raw content hashes differ because the `data-math-rendered` marker moved from `#content` in the baseline to 26 chapter elements in the round-1 chunked version; round 2 moved it again onto each subtopic and summary, so this paragraph's digests describe round 1 only (see the evidence-status note above). `docs/evidence/content-equivalence.json` proves byte-identical content after removing those markers (both SHA-256 `33471c50202ea24aef11e25fbe125da4b4454a81953e8e75c87603d80b86f5e4`, 2590102 bytes); all four anchor deviations are unchanged from the baseline.
 
+## T051 runtime performance on weak hardware (2026-12-31)
+
+**Method.** Node CDP profiler against isolated `file://` snapshots of the tree before and after T051: headless Edge, `--disable-gpu` (software rasterisation to emulate a weak GPU), `Emulation.setCPUThrottlingRate 4`, fresh profile per run, three runs per viewport, medians in `docs/evidence/perf-t051-comparison.json`; raw runs in `docs/evidence/perf-t051-{before,after}-{desktop-1440x900,mobile-390x844}.json`. Workloads: boot until `PR_RENDER.isComplete()` plus fonts; 3 s idle rAF window at the top; 180 wheel events of `deltaY 320` at ~16 ms cadence; sidebar collapse/expand; sidebar chapter toggle; search open + first query; landing-card jump to `#topic-12`. The bundled `tools/perf/measure.ps1` still clicks the removed `#theme-toggle`, so it cannot complete on any T045+ tree and was not modified during T051.
+
+**Diagnosis (measured on the before tree).**
+
+- **Idle animation repainted the whole document.** With 67k elements in one scrolling layer, any main-thread animation (hero `background-position` drift, title underline flow) made Blink repaint every offscreen chapter each frame: idle at the top burned 2.83 s of main-thread Task time in a 3 s window at 4x (55.7 fps, 66.7 ms max gap), and the same invalidation ran during scrolling (22.5 fps, 138 frames over 50 ms).
+- **Boot and scroll paid full-document layout and paint.** Chapters were all laid out and painted from the start: boot 8.1 s wall at 4x with 1.87 s Layout and 1.47 s RecalcStyle across 67 layouts; every scroll frame could repaint any part of the 207,000 px document.
+- **Sidebar collapse promoted and repainted every chapter.** All 26 shift targets ran a transform transition at once (p95 gap 416.7 ms, 20 fps).
+- **A `:has()` selector on `<body>` invalidated the whole document on unrelated changes.** `body:has(.sidebar.is-collapsed) .header-inner` made opening the search palette (a child of `<body>`) recalculate style for all 67k elements: +0.56-0.62 s RecalcStyle at 4x per open.
+- **The lazy search index was built synchronously inside the open click** (125 ms handler at 4x plus the overlay paint, single long task of 700-830 ms at 4x).
+
+**Changes.**
+
+- `assets/css/content.css`: `.chapter` and `.landing` use `content-visibility: auto` with `contain-intrinsic-size: auto 8000px` / `auto 1300px` (12000px / 2100px at max-width 860px, from measured chapter height averages 7,853 px and 12,136 px). `overflow: clip` with `overflow-clip-margin` 28px / 32px keeps callout, table and title glows visible under paint containment.
+- `assets/css/print.css`: forces `.landing` and `.chapter` back to `content-visibility: visible` and `overflow: visible` for print.
+- `assets/css/layout.css`: desktop slide transition only on `.is-shift-animating`; `body.sidebar-collapsed .header-inner` (inside the desktop media query) replaces the `body:has(...)` selector.
+- `assets/js/nav.js`: the collapse/expand click marks only shift targets within 160 px of the viewport with `.is-shift-animating` for 420 ms; anchor clicks use `PR_SCROLL.smoothScrollTo` and `settleAnchorJump` (snap residual <= 1.5 px, short glide above, abort when the reader scrolls away); reduced motion keeps instant jumps.
+- `assets/js/scroll.js` (new, 38th deferred script, loaded before `nav.js`): `PR_SCROLL.smoothScrollTo()` re-measures the destination every frame (ease-in ramp, cruise, proportional ease-out, 1 px arrival epsilon, whole-pixel stall guard), disables scroll anchoring for the flight, restores it on arrival, and yields on wheel/touch/scroll keys or outside scroll changes. Needed because a one-shot native smooth scroll lands at the pre-flight position once passed chapters settle from estimates to real heights (measured overshoot 700-4,300 px desktop, more on mobile).
+- `assets/js/search.js`: index prewarmed in <= 4 ms `requestIdleCallback` slices after completion (open mid-prewarm still builds synchronously), `plainText` skip checks without `element.matches(SKIP_TEXT)` per node, segment-based `textStream` mapping instead of one object per character, section/word jumps through `PR_SCROLL` with a small `settleScroll`/`settleMark` correction.
+
+**Measured outcome (medians of 3, 4x CPU, `--disable-gpu`, `file://`).**
+
+| Field | 1440x900 before | 1440x900 after | 390x844 before | 390x844 after |
+| --- | ---: | ---: | ---: | ---: |
+| Boot wall until render complete (ms) | 8085 | 2871 (-64.5%) | 8917 | 2364 (-73.5%) |
+| Boot LayoutDuration (s) | 1.873 | 0.697 (-62.8%) | 1.987 | 0.654 (-67.1%) |
+| Boot RecalcStyleDuration (s) | 1.469 | 0.344 (-76.6%) | 1.483 | 0.265 (-82.1%) |
+| Boot LayoutCount | 67 | 37 | 70 | 35 |
+| Idle fps / p95 gap (ms) / Task (s) | 55.7 / 33.2 / 2.83 | 60 / 16.7 / 0.76 | 57.7 / 16.8 / 2.67 | 60 / 16.8 / 0.66 |
+| Scroll fps | 22.5 | 52.7 (+134%) | 25.1 | 55.2 (+120%) |
+| Scroll mean gap (ms) | 44.4 | 19.0 | 39.8 | 18.1 |
+| Scroll gaps > 50 ms | 138 | 7 (-94.9%) | 101 | 6 (-94.1%) |
+| Scroll TaskDuration (s) | 15.88 | 3.50 (-77.9%) | 14.40 | 2.07 (-85.6%) |
+| Sidebar collapse fps / p95 gap (ms) | 20.0 / 416.7 | 40.9 / 33.4 | n/a | n/a |
+| Sidebar collapse TaskDuration (s) | 1.506 | 0.511 (-66.1%) | n/a | n/a |
+| Chapter toggle TaskDuration (s) | 0.628 | 0.202 (-67.8%) | 0.588 | 0.128 (-78.3%) |
+| Search open handler (ms) | 125.5 | 55.5 (-55.8%) | 125.9 | 54.9 (-56.4%) |
+| Search window TaskDuration (s) | 1.546 | 0.435 (-71.8%) | 1.592 | 0.380 (-76.2%) |
+| Anchor jump fps / p50 gap (ms) | 21.0 / 50.0 | 35.9 / 16.7 | 22.3 / 49.9 | 33.1 / 16.7 |
+| Anchor jump TaskDuration (s) | 1.673 | 1.247 (-25.4%) | 1.700 | 1.294 (-23.9%) |
+
+**Functional and visual verification.**
+
+- Before/after regression battery (headless Edge, `file://`, 1440x900 and 390x844, zero console entries): counts 26 chapters / 80 subtopics / 2 groups / 26 chapter links / 26 Print buttons / 1721 KaTeX / 0 errors and no horizontal overflow are identical; search results, snippets, highlight marks, arrow/Enter/Esc behaviour are byte-identical for `physical quantities`, `kg`, `momentum`, `zzzz`, `/`; mobile drawer and search blur are identical; print emulation is identical and `Page.printToPDF` gives 153 pages before and after; collapse/expand/double-toggle states, header padding (31.68 px expanded, 70.4 px collapsed, 69.6 px mobile) and stored-collapse reload are identical.
+- Anchors: landing card, `location.hash`, sidebar click and initial deep links (`#topic-12`, `#t01-1`, `#pa-4`, `#appendix-practical`) settle within 0.4 px of `scroll-margin-top` with the right active link; search section jump lands at 0.2-0.4 px; scrollspy sampled at eight positions per viewport is consistent with `elementFromPoint` at every sample.
+- Jump edge cases: wheel interruption, superseded jump, rapid sidebar double click and reduced-motion instant jumps (0.1 px) all end with no `.anchor-jump`, restored `overflow-anchor` and working scrollspy.
+- Visual: screenshots with all animations frozen at 1 s were compared pixel-wise (desktop top + five anchors, mobile top + three anchors). Remaining pixel differences are sub-pixel rasterisation/AA shifts caused by paint-containment layer snapping (layout boxes are identical: landing/chapter x 497.58, width 756.84); crops of the card edges, glows, group header and title were inspected and show the same effects.
+
+**Remaining costs (not hidden).**
+
+- Scroll LayoutDuration/Count rise (0.045 s -> 0.349 s, 20 -> 41 layouts on desktop) because skipped chapters lay out as they approach the viewport; net main-thread work still falls 78-86%.
+- The search palette still spends one frame of 135-330 ms at 4x on software rasterisation when opening (backdrop blur raster plus the T052/T053 float-up entrance); before T051 the same open was a single 700-830 ms long task.
+- Anchor jumps are smoother on average but show 2-3 first-render frames of 133-202 ms at 4x while passing chapters that were never rendered before; the before tree spread 50-100 ms frames across the whole jump.
+- Mobile FCP median went 284 -> 500 ms at 4x, inside the before range (280-580 ms) and not improved; boot wall improved 73.5%.
+- The document height uses chapter estimates until a chapter has been visited (`auto` remembers real heights afterwards); the scrollbar thumb settles as chapters are passed and deep links land aligned to the target's current layout position.
+
 ## 5 Not applied (P2)
 
 - **Bundler, code splitting and framework migration:** excluded because the repository deliberately has no build step, package manager or runtime framework. Script order and `file://` behavior are product constraints.

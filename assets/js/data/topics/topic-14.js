@@ -179,27 +179,27 @@ window.PR_TOPICS["topic-14"] = {
             [
               "Q",
               "Thermal energy supplied",
-              "\\mathrm{J}"
+              "$\\mathrm{J}$"
             ],
             [
               "m",
               "Mass",
-              "\\mathrm{kg}"
+              "$\\mathrm{kg}$"
             ],
             [
               "c",
               "Specific heat capacity",
-              "\\mathrm{J\\,kg^{-1}\\,K^{-1}}"
+              "$\\mathrm{J\\,kg^{-1}\\,K^{-1}}$"
             ],
             [
-              "\\Delta\\theta",
+              "$\\Delta\\theta$",
               "Temperature change",
-              "\\mathrm{K}"
+              "$\\mathrm{K}$"
             ],
             [
               "L",
               "Specific latent heat",
-              "\\mathrm{J\\,kg^{-1}}"
+              "$\\mathrm{J\\,kg^{-1}}$"
             ]
           ]
         },

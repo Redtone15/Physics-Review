@@ -4,7 +4,7 @@ A static, single-page reference for the Cambridge International AS & A Level Phy
 
 The site is deliberately a *reference only*. It contains no exercises, practice questions, worked examples, quizzes, flashcards, self-assessment material or progress tracking, and it never records user data. All interface and content text is English.
 
-A landing page opens the site with the syllabus title, live chapter/subtopic/table counts and a chapter index grid; the chapters follow below it. The fixed header carries the site title and the **Search** button (also `/` or `Ctrl`/`Cmd` + `K`). Search indexes the rendered content of every subtopic, shows the syllabus number followed by the chapter and subtopic titles, and can jump either to the section start or to the exact matched word, which is briefly highlighted.
+A landing page opens the site with the syllabus title, live chapter/subtopic/table counts and a chapter index split into two clearly marked groups — **AS Level** (Papers 1-3, blue accent) on the left and **A Level** (Papers 4-5 plus the Practical appendix, red accent) on the right on desktop, stacked on narrow screens; the chapters follow below it. The fixed header carries the site title and the **Search** button (also `/` or `Ctrl`/`Cmd` + `K`). Search indexes the rendered content of every subtopic, shows the syllabus number followed by the chapter and subtopic titles, and can jump either to the section start or to the exact matched word, which is briefly highlighted.
 
 ## What is in the repository
 
@@ -16,9 +16,10 @@ A landing page opens the site with the syllabus title, live chapter/subtopic/tab
 | `assets/js/main.js` | Boot sequence: normalise → render → KaTeX pass → navigation → print. |
 | `assets/js/render.js` | Builds the landing page from topic data, turns topic data into chapters, subtopics and content cards, and adds the per-chapter Print button. |
 | `assets/js/nav.js` | Builds the sidebar outline, desktop collapse, mobile drawer and scroll tracking. |
+| `assets/js/scroll.js` | `PR_SCROLL.smoothScrollTo()`: dynamic smooth scrolling for anchor and search jumps. The destination is re-measured every frame, so chapters that settle from `content-visibility` estimates to real heights during a long jump cannot pull the landing off target. |
 | `assets/js/math.js` | Wraps the KaTeX globals to render display and inline mathematics. |
 | `assets/js/print.js` | Per-chapter printing (the Print button opens the print dialog) and print cleanup. |
-| `assets/js/search.js` | Lazy index over the rendered subtopics and the quick-search palette (`PR_SEARCH`). |
+| `assets/js/search.js` | Lazy index over the rendered subtopics (prewarmed in idle slices after rendering completes) and the quick-search palette (`PR_SEARCH`). |
 | `assets/js/html.js` | Shared HTML escaping helper used by the renderer and the sidebar. |
 | `assets/js/data/manifest.js` | Fixed syllabus order (topic 01–25, then the practical appendix), topic lookup and the two navigation groups. |
 | `assets/js/data/schema.js` | Normalisation and validation of the topic data contract. |
@@ -28,6 +29,8 @@ A landing page opens the site with the syllabus title, live chapter/subtopic/tab
 | `.nojekyll` | Keeps GitHub Pages from running Jekyll over the static files. |
 
 There is no build step and no package manager. Every file in the repository is served exactly as it is stored.
+
+Chapters and the landing page use `content-visibility: auto` with `contain-intrinsic-size` estimates (8000px per chapter on desktop, 12000px on narrow screens), so offscreen chapters skip layout, style and paint until they scroll near the viewport. Print styles force every chapter visible again. `docs/performance-optimization.md` records the measurements behind this and the other performance work.
 
 ## Search
 

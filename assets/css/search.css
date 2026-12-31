@@ -42,6 +42,8 @@
   background: var(--backdrop);
   -webkit-backdrop-filter: blur(5px);
   backdrop-filter: blur(5px);
+  /* Each open restarts this: the overlay goes display: none -> flex. */
+  animation: pr-search-overlay-in 0.24s ease both;
 }
 
 .pr-search-overlay[hidden] {
@@ -61,6 +63,57 @@
   box-shadow: 0 0 0 1px rgba(255, 51, 77, 0.35),
               0 0 44px rgba(59, 140, 255, 0.2),
               0 30px 90px rgba(0, 0, 0, 0.9);
+  /* Float up from below the input line when the palette opens. */
+  animation: pr-search-float-up 0.34s var(--ui-ease) both;
+}
+
+@keyframes pr-search-overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pr-search-float-up {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Exit: mirror the entrance - the panel floats back down while fading. */
+.pr-search-overlay.is-closing {
+  animation: pr-search-overlay-out 0.22s ease both;
+}
+
+.pr-search-overlay.is-closing .pr-search-panel {
+  animation: pr-search-float-down 0.26s var(--ui-ease) both;
+}
+
+@keyframes pr-search-overlay-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes pr-search-float-down {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(22px);
+  }
 }
 
 .pr-search-bar {
@@ -228,6 +281,13 @@
   font-weight: 400;
 }
 
+/* The topic (chapter) crumb reads in light neon blue with a soft glow. */
+.pr-search-crumb.pr-search-crumb--topic {
+  color: var(--neon-blue-light);
+  font-weight: 700;
+  text-shadow: 0 0 10px rgba(var(--neon-blue-light-rgb), 0.45);
+}
+
 .pr-search-snippet {
   grid-column: 2;
   grid-row: 2;
@@ -311,6 +371,16 @@ mark.pr-search-hit {
 @media (prefers-reduced-motion: reduce) {
   .pr-search-trigger {
     transition: none;
+  }
+
+  .pr-search-overlay,
+  .pr-search-panel {
+    animation: none;
+  }
+
+  .pr-search-overlay.is-closing,
+  .pr-search-overlay.is-closing .pr-search-panel {
+    animation: none;
   }
 
   mark.pr-search-hit {

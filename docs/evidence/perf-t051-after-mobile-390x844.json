@@ -1,0 +1,1892 @@
+{
+  "meta": {
+    "tag": "after-mobile",
+    "url": "file:///C:/Users/ruiha/AppData/Local/Temp/pr-perf-t051/after/index.html",
+    "cpu": 4,
+    "gpu": "off",
+    "width": 390,
+    "height": 844,
+    "runs": 3,
+    "scrollSteps": 180,
+    "date": "2026-12-31T03:50:40.941Z",
+    "edge": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"
+  },
+  "summary": {
+    "bootWallMs": 2364,
+    "fcp": 500,
+    "dcl": 244,
+    "load": 460,
+    "bootLtTotal": 905,
+    "bootLtMax": 576,
+    "bootLtTop": null,
+    "idle": {
+      "count": 181,
+      "fps": 60,
+      "meanGapMs": 16.7,
+      "p50GapMs": 16.7,
+      "p95GapMs": 16.8,
+      "p99GapMs": 16.8,
+      "maxGapMs": 16.8,
+      "over16Ms": 48,
+      "over25Ms": 0,
+      "over33Ms": 0,
+      "over50Ms": 0,
+      "over100Ms": 0,
+      "over250Ms": 0,
+      "ltTotal": 0,
+      "ltMax": 0,
+      "ltCount": 0,
+      "TaskDuration": 0.660628,
+      "ScriptDuration": 0.018418,
+      "LayoutDuration": 0,
+      "RecalcStyleDuration": 0.226469,
+      "LayoutCount": 0,
+      "RecalcStyleCount": 182
+    },
+    "scroll": {
+      "count": 435,
+      "fps": 55.2,
+      "meanGapMs": 18.1,
+      "p50GapMs": 16.7,
+      "p95GapMs": 16.8,
+      "p99GapMs": 66.7,
+      "maxGapMs": 133.4,
+      "over16Ms": 143,
+      "over25Ms": 15,
+      "over33Ms": 15,
+      "over50Ms": 6,
+      "over100Ms": 1,
+      "over250Ms": 0,
+      "ltTotal": 573,
+      "ltMax": 138,
+      "ltCount": 6,
+      "TaskDuration": 2.068578,
+      "ScriptDuration": 0.066531,
+      "LayoutDuration": 0.277952,
+      "RecalcStyleDuration": 0.259715,
+      "LayoutCount": 31,
+      "RecalcStyleCount": 454
+    },
+    "collapse": {
+      "count": 46,
+      "fps": 60,
+      "meanGapMs": 16.7,
+      "p50GapMs": 16.7,
+      "p95GapMs": 16.7,
+      "p99GapMs": 16.8,
+      "maxGapMs": 16.8,
+      "over33Ms": 0,
+      "over50Ms": 0,
+      "over100Ms": 0,
+      "ltTotal": 0,
+      "ltMax": 0,
+      "TaskDuration": 0.10624,
+      "ScriptDuration": 0.004024,
+      "LayoutDuration": 0,
+      "RecalcStyleDuration": 0.025813,
+      "LayoutCount": 0,
+      "RecalcStyleCount": 46
+    },
+    "sidebarToggle": {
+      "count": 37,
+      "fps": 60,
+      "meanGapMs": 16.7,
+      "p50GapMs": 16.7,
+      "p95GapMs": 16.7,
+      "p99GapMs": 16.7,
+      "maxGapMs": 16.7,
+      "over33Ms": 0,
+      "over50Ms": 0,
+      "over100Ms": 0,
+      "ltTotal": 0,
+      "ltMax": 0,
+      "TaskDuration": 0.127529,
+      "ScriptDuration": 0.003772,
+      "LayoutDuration": 0.008094,
+      "RecalcStyleDuration": 0.02621,
+      "LayoutCount": 17,
+      "RecalcStyleCount": 37
+    },
+    "search": {
+      "count": 38,
+      "fps": 82.2,
+      "meanGapMs": 12.2,
+      "p50GapMs": 0,
+      "p95GapMs": 50.1,
+      "p99GapMs": 150,
+      "maxGapMs": 150,
+      "over33Ms": 2,
+      "over50Ms": 1,
+      "over100Ms": 1,
+      "ltTotal": 194,
+      "ltMax": 143,
+      "TaskDuration": 0.37965,
+      "ScriptDuration": 0.018168,
+      "LayoutDuration": 0.029891,
+      "RecalcStyleDuration": 0.070425,
+      "LayoutCount": 2,
+      "RecalcStyleCount": 52,
+      "openHandlerMs": 54.9,
+      "queryHandlerMs": 4.3
+    },
+    "anchorJump": {
+      "count": 54,
+      "fps": 33.1,
+      "meanGapMs": 30.2,
+      "p50GapMs": 16.7,
+      "p95GapMs": 116.7,
+      "p99GapMs": 133.3,
+      "maxGapMs": 133.3,
+      "over33Ms": 11,
+      "over50Ms": 8,
+      "over100Ms": 3,
+      "ltTotal": 896,
+      "ltMax": 201,
+      "TaskDuration": 1.294486,
+      "ScriptDuration": 0.018117,
+      "LayoutDuration": 0.296371,
+      "RecalcStyleDuration": 0.198477,
+      "LayoutCount": 42,
+      "RecalcStyleCount": 93
+    },
+    "bootMetrics": {
+      "TaskDuration": 2.455,
+      "ScriptDuration": 1.091,
+      "LayoutDuration": 0.654,
+      "RecalcStyleDuration": 0.265,
+      "LayoutCount": 35,
+      "RecalcStyleCount": 102,
+      "Nodes": 94753,
+      "JSHeapUsedSize": 10666760,
+      "Documents": 4
+    },
+    "dom": {
+      "elements": 67070,
+      "chapters": 26,
+      "subtopics": 80,
+      "katex": 1721,
+      "scrollHeight": 317177,
+      "contentBytes": 2599453
+    },
+    "animations": [
+      {
+        "name": "header-rgb-flow",
+        "state": "running",
+        "target": "HEADER.site-header"
+      },
+      {
+        "name": "landing-title-drift",
+        "state": "running",
+        "target": "H1.landing-title"
+      },
+      {
+        "name": "title-bar-flow",
+        "state": "running",
+        "target": "H1.landing-title"
+      }
+    ],
+    "console": [
+      [],
+      [],
+      []
+    ]
+  },
+  "runs": [
+    {
+      "run": 1,
+      "boot": {
+        "domInteractive": 162,
+        "domContentLoaded": 239,
+        "loadEventEnd": 460,
+        "paints": [
+          {
+            "name": "first-paint",
+            "start": 160
+          },
+          {
+            "name": "first-contentful-paint",
+            "start": 456
+          }
+        ],
+        "longtasks": [
+          {
+            "start": 197,
+            "dur": 65
+          },
+          {
+            "start": 263,
+            "dur": 196
+          },
+          {
+            "start": 1660,
+            "dur": 632
+          }
+        ],
+        "elements": 67070,
+        "chapters": 26,
+        "subtopics": 80,
+        "katex": 1721,
+        "katexErrors": 0,
+        "scrollHeight": 317177,
+        "contentBytes": 2599453,
+        "animations": [
+          {
+            "name": "header-rgb-flow",
+            "state": "running",
+            "target": "HEADER.site-header"
+          },
+          {
+            "name": "landing-title-drift",
+            "state": "running",
+            "target": "H1.landing-title"
+          },
+          {
+            "name": "title-bar-flow",
+            "state": "running",
+            "target": "H1.landing-title"
+          }
+        ],
+        "hasContentVisibility": false,
+        "wallMs": 2364,
+        "bootLongtasks": {
+          "count": 3,
+          "totalMs": 893,
+          "maxMs": 632,
+          "top": [
+            {
+              "start": 1660,
+              "dur": 632
+            },
+            {
+              "start": 263,
+              "dur": 196
+            },
+            {
+              "start": 197,
+              "dur": 65
+            }
+          ]
+        },
+        "paintTimings": [
+          {
+            "name": "first-paint",
+            "start": 160
+          },
+          {
+            "name": "first-contentful-paint",
+            "start": 456
+          }
+        ]
+      },
+      "bootMetrics": {
+        "TaskDuration": 2.455,
+        "ScriptDuration": 1.086,
+        "LayoutDuration": 0.654,
+        "RecalcStyleDuration": 0.288,
+        "LayoutCount": 35,
+        "RecalcStyleCount": 103,
+        "Nodes": 94753,
+        "JSHeapUsedSize": 10531528,
+        "Documents": 4
+      },
+      "idle": {
+        "paintSamples": null,
+        "frames": {
+          "count": 181,
+          "measuredMs": 3000,
+          "meanGapMs": 16.7,
+          "p50GapMs": 16.7,
+          "p95GapMs": 16.7,
+          "p99GapMs": 16.8,
+          "maxGapMs": 16.8,
+          "over16Ms": 48,
+          "over25Ms": 0,
+          "over33Ms": 0,
+          "over50Ms": 0,
+          "over100Ms": 0,
+          "over250Ms": 0,
+          "fps": 60
+        },
+        "longtasks": {
+          "count": 0,
+          "totalMs": 0,
+          "maxMs": 0,
+          "top": []
+        },
+        "delta": {
+          "Timestamp": 3.012815,
+          "AudioHandlers": 0,
+          "AudioWorkletProcessors": 0,
+          "Documents": -3,
+          "Frames": -3,
+          "JSEventListeners": 0,
+          "LayoutObjects": -111,
+          "MediaKeySessions": 0,
+          "MediaKeys": 0,
+          "Nodes": -2151,
+          "Resources": 0,
+          "ContextLifecycleStateObservers": -3,
+          "V8PerContextDatas": -1,
+          "WorkerGlobalScopes": 0,
+          "UACSSResources": 0,
+          "RTCPeerConnections": 0,
+          "ResourceFetchers": -3,
+          "AdSubframes": 0,
+          "DetachedScriptStates": -1,
+          "ArrayBufferContents": 0,
+          "LayoutCount": 0,
+          "RecalcStyleCount": 182,
+          "LayoutDuration": 0,
+          "RecalcStyleDuration": 0.217104,
+          "DevToolsCommandDuration": 0.001763,
+          "ScriptDuration": 0.02138,
+          "V8CompileDuration": 0,
+          "TaskDuration": 0.660628,
+          "TaskOtherDuration": 0.420381,
+          "ThreadTime": 0.155128,
+          "ProcessTime": 3.89168,
+          "JSHeapUsedSize": -2118736,
+          "JSHeapTotalSize": 786432,
+          "FirstMeaningfulPaint": 5359.834053,
+          "DomContentLoaded": 0,
+          "NavigationStart": 0
+        },
+        "traceTop": null
+      },
+      "scroll": {
+        "steps": 180,
+        "stepPixels": 320,
+        "endScrollY": 57600,
+        "frames": {
+          "count": 435,
+          "measuredMs": 7866,
+          "meanGapMs": 18.1,
+          "p50GapMs": 16.7,
+          "p95GapMs": 16.8,
+          "p99GapMs": 66.7,
+          "maxGapMs": 133.4,
+          "over16Ms": 149,
+          "over25Ms": 16,
+          "over33Ms": 16,
+          "over50Ms": 6,
+          "over100Ms": 1,
+          "over250Ms": 0,
+          "fps": 55.2
+        },
+        "longtasks": {
+          "count": 6,
+          "totalMs": 573,
+          "maxMs": 138,
+          "top": [
+            {
+              "start": 7839,
+              "dur": 138
+            },
+            {
+              "start": 6072,
+              "dur": 127
+            },
+            {
+              "start": 11489,
+              "dur": 112
+            },
+            {
+              "start": 6356,
+              "dur": 82
+            },
+            {
+              "start": 8173,
+              "dur": 64
+            },
+            {
+              "start": 12673,
+              "dur": 50
+            }
+          ]
+        },
+        "delta": {
+          "Timestamp": 7.879424,
+          "AudioHandlers": 0,
+          "AudioWorkletProcessors": 0,
+          "Documents": 0,
+          "Frames": 0,
+          "JSEventListeners": 0,
+          "LayoutObjects": 8056,
+          "MediaKeySessions": 0,
+          "MediaKeys": 0,
+          "Nodes": 131,
+          "Resources": 0,
+          "ContextLifecycleStateObservers": 0,
+          "V8PerContextDatas": 0,
+          "WorkerGlobalScopes": 0,
+          "UACSSResources": 0,
+          "RTCPeerConnections": 0,
+          "ResourceFetchers": 0,
+          "AdSubframes": 0,
+          "DetachedScriptStates": 0,
+          "ArrayBufferContents": 0,
+          "LayoutCount": 31,
+          "RecalcStyleCount": 454,
+          "LayoutDuration": 0.277489,
+          "RecalcStyleDuration": 0.258797,
+          "DevToolsCommandDuration": 0.002363,
+          "ScriptDuration": 0.069006,
+          "V8CompileDuration": 0,
+          "TaskDuration": 2.058163,
+          "TaskOtherDuration": 1.450508,
+          "ThreadTime": 0.47239,
+          "ProcessTime": 8.463148,
+          "JSHeapUsedSize": 125252,
+          "JSHeapTotalSize": 0,
+          "FirstMeaningfulPaint": 0,
+          "DomContentLoaded": 0,
+          "NavigationStart": 0
+        },
+        "traceTop": null,
+        "scrollStart": 6031
+      },
+      "interactions": {
+        "collapse": {
+          "frames": {
+            "count": 45,
+            "measuredMs": 733,
+            "meanGapMs": 16.7,
+            "p50GapMs": 16.7,
+            "p95GapMs": 16.8,
+            "p99GapMs": 16.8,
+            "maxGapMs": 16.8,
+            "over16Ms": 20,
+            "over25Ms": 0,
+            "over33Ms": 0,
+            "over50Ms": 0,
+            "over100Ms": 0,
+            "over250Ms": 0,
+            "fps": 60
+          },
+          "longtasks": {
+            "count": 0,
+            "totalMs": 0,
+            "maxMs": 0,
+            "top": []
+          },
+          "delta": {
+            "Timestamp": 0.766862,
+            "AudioHandlers": 0,
+            "AudioWorkletProcessors": 0,
+            "Documents": 0,
+            "Frames": 0,
+            "JSEventListeners": 0,
+            "LayoutObjects": 0,
+            "MediaKeySessions": 0,
+            "MediaKeys": 0,
+            "Nodes": 0,
+            "Resources": 0,
+            "ContextLifecycleStateObservers": 0,
+            "V8PerContextDatas": 0,
+            "WorkerGlobalScopes": 0,
+            "UACSSResources": 0,
+            "RTCPeerConnections": 0,
+            "ResourceFetchers": 0,
+            "AdSubframes": 0,
+            "DetachedScriptStates": 0,
+            "ArrayBufferContents": 0,
+            "LayoutCount": 0,
+            "RecalcStyleCount": 46,
+            "LayoutDuration": 0,
+            "RecalcStyleDuration": 0.025813,
+            "DevToolsCommandDuration": 0.002906,
+            "ScriptDuration": 0.004024,
+            "V8CompileDuration": 0,
+            "TaskDuration": 0.10624,
+            "TaskOtherDuration": 0.073497,
+            "ThreadTime": 0.025507,
+            "ProcessTime": 0.916918,
+            "JSHeapUsedSize": 20856,
+            "JSHeapTotalSize": 0,
+            "FirstMeaningfulPaint": 0,
+            "DomContentLoaded": 0,
+            "NavigationStart": 0
+          },
+          "t0": 14178
+        },
+        "sidebarToggle": {
+          "frames": {
+            "count": 37,
+            "measuredMs": 600,
+            "meanGapMs": 16.7,
+            "p50GapMs": 16.7,
+            "p95GapMs": 16.7,
+            "p99GapMs": 16.7,
+            "maxGapMs": 16.7,
+            "over16Ms": 13,
+            "over25Ms": 0,
+            "over33Ms": 0,
+            "over50Ms": 0,
+            "over100Ms": 0,
+            "over250Ms": 0,
+            "fps": 60
+          },
+          "longtasks": {
+            "count": 0,
+            "totalMs": 0,
+            "maxMs": 0,
+            "top": []
+          },
+          "delta": {
+            "Timestamp": 0.611624,
+            "AudioHandlers": 0,
+            "AudioWorkletProcessors": 0,
+            "Documents": 0,
+            "Frames": 0,
+            "JSEventListeners": 0,
+            "LayoutObjects": 0,
+            "MediaKeySessions": 0,
+            "MediaKeys": 0,
+            "Nodes": 0,
+            "Resources": 0,
+            "ContextLifecycleStateObservers": 0,
+            "V8PerContextDatas": 0,
+            "WorkerGlobalScopes": 0,
+            "UACSSResources": 0,
+            "RTCPeerConnections": 0,
+            "ResourceFetchers": 0,
+            "AdSubframes": 0,
+            "DetachedScriptStates": 0,
+            "ArrayBufferContents": 0,
+            "LayoutCount": 17,
+            "RecalcStyleCount": 37,
+            "LayoutDuration": 0.007758,
+            "RecalcStyleDuration": 0.024502,
+            "DevToolsCommandDuration": 0.001917,
+            "ScriptDuration": 0.003394,
+            "V8CompileDuration": 0,
+            "TaskDuration": 0.118047,
+            "TaskOtherDuration": 0.080476,
+            "ThreadTime": 0.027349,
+            "ProcessTime": 0.732378,
+            "JSHeapUsedSize": 5936,
+            "JSHeapTotalSize": 0,
+            "FirstMeaningfulPaint": 0,
+            "DomContentLoaded": 0,
+            "NavigationStart": 0
+          },
+          "t0": 15865
+        },
+        "search": {
+          "openHandlerMs": 49.6,
+          "queryHandlerMs": 4.3,
+          "results": 4,
+          "frames": {
+            "count": 38,
+            "measuredMs": 450,
+            "meanGapMs": 12.2,
+            "p50GapMs": 0,
+            "p95GapMs": 33.3,
+            "p99GapMs": 150,
+            "maxGapMs": 150,
+            "over16Ms": 7,
+            "over25Ms": 2,
+            "over33Ms": 2,
+            "over50Ms": 1,
+            "over100Ms": 1,
+            "over250Ms": 0,
+            "fps": 82.2
+          },
+          "longtasks": {
+            "count": 1,
+            "totalMs": 143,
+            "maxMs": 143,
+            "top": [
+              {
+                "start": 16529,
+                "dur": 143
+              }
+            ]
+          },
+          "delta": {
+            "Timestamp": 0.887307,
+            "AudioHandlers": 0,
+            "AudioWorkletProcessors": 0,
+            "Documents": 0,
+            "Frames": 0,
+            "JSEventListeners": 4,
+            "LayoutObjects": 116,
+            "MediaKeySessions": 0,
+            "MediaKeys": 0,
+            "Nodes": 125,
+            "Resources": 0,
+            "ContextLifecycleStateObservers": 0,
+            "V8PerContextDatas": 0,
+            "WorkerGlobalScopes": 0,
+            "UACSSResources": 0,
+            "RTCPeerConnections": 0,
+            "ResourceFetchers": 0,
+            "AdSubframes": 0,
+            "DetachedScriptStates": 0,
+            "ArrayBufferContents": 0,
+            "LayoutCount": 2,
+            "RecalcStyleCount": 52,
+            "LayoutDuration": 0.028035,
+            "RecalcStyleDuration": 0.073553,
+            "DevToolsCommandDuration": 0.006087,
+            "ScriptDuration": 0.015871,
+            "V8CompileDuration": 0,
+            "TaskDuration": 0.38777,
+            "TaskOtherDuration": 0.264224,
+            "ThreadTime": 0.088165,
+            "ProcessTime": 1.136243,
+            "JSHeapUsedSize": 37660,
+            "JSHeapTotalSize": 0,
+            "FirstMeaningfulPaint": 0,
+            "DomContentLoaded": 0,
+            "NavigationStart": 0
+          },
+          "t0": 16478
+        },
+        "anchorJump": {
+          "frames": {
+            "count": 54,
+            "measuredMs": 1617,
+            "meanGapMs": 30.5,
+            "p50GapMs": 16.7,
+            "p95GapMs": 116.6,
+            "p99GapMs": 133.4,
+            "maxGapMs": 133.4,
+            "over16Ms": 36,
+            "over25Ms": 14,
+            "over33Ms": 14,
+            "over50Ms": 8,
+            "over100Ms": 3,
+            "over250Ms": 0,
+            "fps": 32.8
+          },
+          "longtasks": {
+            "count": 7,
+            "totalMs": 901,
+            "maxMs": 204,
+            "top": [
+              {
+                "start": 18473,
+                "dur": 204
+              },
+              {
+                "start": 18806,
+                "dur": 161
+              },
+              {
+                "start": 19056,
+                "dur": 148
+              },
+              {
+                "start": 17869,
+                "dur": 132
+              },
+              {
+                "start": 18001,
+                "dur": 95
+              },
+              {
+                "start": 18724,
+                "dur": 82
+              },
+              {
+                "start": 18272,
+                "dur": 79
+              }
+            ]
+          },
+          "delta": {
+            "Timestamp": 1.772767,
+            "AudioHandlers": 0,
+            "AudioWorkletProcessors": 0,
+            "Documents": 0,
+            "Frames": 0,
+            "JSEventListeners": 6,
+            "LayoutObjects": 18210,
+            "MediaKeySessions": 0,
+            "MediaKeys": 0,
+            "Nodes": 148,
+            "Resources": 0,
+            "ContextLifecycleStateObservers": 0,
+            "V8PerContextDatas": 0,
+            "WorkerGlobalScopes": 0,
+            "UACSSResources": 0,
+            "RTCPeerConnections": 0,
+            "ResourceFetchers": 0,
+            "AdSubframes": 0,
+            "DetachedScriptStates": 0,
+            "ArrayBufferContents": 0,
+            "LayoutCount": 41,
+            "RecalcStyleCount": 92,
+            "LayoutDuration": 0.296371,
+            "RecalcStyleDuration": 0.196187,
+            "DevToolsCommandDuration": 0.010949,
+            "ScriptDuration": 0.020758,
+            "V8CompileDuration": 0,
+            "TaskDuration": 1.294486,
+            "TaskOtherDuration": 0.770221,
+            "ThreadTime": 0.295594,
+            "ProcessTime": 2.112176,
+            "JSHeapUsedSize": 47784,
+            "JSHeapTotalSize": 0,
+            "FirstMeaningfulPaint": 0,
+            "DomContentLoaded": 0,
+            "NavigationStart": 0
+          },
+          "scrollY": 128995,
+          "t0": 17868
+        }
+      },
+      "anchorCheck": {
+        "top": 70.41,
+        "margin": 70.4,
+        "dev": 0.01
+      },
+      "console": [],
+      "endMetrics": {
+        "Nodes": 93006,
+        "JSHeapUsedSize": 8737904
+      }
+    },
+    {
+      "run": 2,
+      "boot": {
+        "domInteractive": 172,
+        "domContentLoaded": 244,
+        "loadEventEnd": 560,
+        "paints": [
+          {
+            "name": "first-paint",
+            "start": 164
+          },
+          {
+            "name": "first-contentful-paint",
+            "start": 564
+          }
+        ],
+        "longtasks": [
+          {
+            "start": 203,
+            "dur": 64
+          },
+          {
+            "start": 269,
+            "dur": 290
+          },
+          {
+            "start": 1078,
+            "dur": 56
+          },
+          {
+            "start": 1807,
+            "dur": 558
+          }
+        ],
+        "elements": 67070,
+        "chapters": 26,
+        "subtopics": 80,
+        "katex": 1721,
+        "katexErrors": 0,
+        "scrollHeight": 317177,
+        "contentBytes": 2599453,
+        "animations": [
+          {
+            "name": "header-rgb-flow",
+            "state": "running",
+            "target": "HEADER.site-header"
+          },
+          {
+            "name": "landing-title-drift",
+            "state": "running",
+            "target": "H1.landing-title"
+          },
+          {
+            "name": "title-bar-flow",
+            "state": "running",
+            "target": "H1.landing-title"
+          }
+        ],
+        "hasContentVisibility": false,
+        "wallMs": 2443,
+        "bootLongtasks": {
+          "count": 4,
+          "totalMs": 968,
+          "maxMs": 558,
+          "top": [
+            {
+              "start": 1807,
+              "dur": 558
+            },
+            {
+              "start": 269,
+              "dur": 290
+            },
+            {
+              "start": 203,
+              "dur": 64
+            },
+            {
+              "start": 1078,
+              "dur": 56
+            }
+          ]
+        },
+        "paintTimings": [
+          {
+            "name": "first-paint",
+            "start": 164
+          },
+          {
+            "name": "first-contentful-paint",
+            "start": 564
+          }
+        ]
+      },
+      "bootMetrics": {
+        "TaskDuration": 2.513,
+        "ScriptDuration": 1.133,
+        "LayoutDuration": 0.665,
+        "RecalcStyleDuration": 0.265,
+        "LayoutCount": 35,
+        "RecalcStyleCount": 102,
+        "Nodes": 94753,
+        "JSHeapUsedSize": 12878808,
+        "Documents": 4
+      },
+      "idle": {
+        "paintSamples": null,
+        "frames": {
+          "count": 181,
+          "measuredMs": 3000,
+          "meanGapMs": 16.7,
+          "p50GapMs": 16.7,
+          "p95GapMs": 16.8,
+          "p99GapMs": 16.8,
+          "maxGapMs": 16.8,
+          "over16Ms": 48,
+          "over25Ms": 0,
+          "over33Ms": 0,
+          "over50Ms": 0,
+          "over100Ms": 0,
+          "over250Ms": 0,
+          "fps": 60
+        },
+        "longtasks": {
+          "count": 0,
+          "totalMs": 0,
+          "maxMs": 0,
+          "top": []
+        },
+        "delta": {
+          "Timestamp": 3.020812,
+          "AudioHandlers": 0,
+          "AudioWorkletProcessors": 0,
+          "Documents": -3,
+          "Frames": -3,
+          "JSEventListeners": 0,
+          "LayoutObjects": -111,
+          "MediaKeySessions": 0,
+          "MediaKeys": 0,
+          "Nodes": -2151,
+          "Resources": 0,
+          "ContextLifecycleStateObservers": -3,
+          "V8PerContextDatas": -1,
+          "WorkerGlobalScopes": 0,
+          "UACSSResources": 0,
+          "RTCPeerConnections": 0,
+          "ResourceFetchers": -3,
+          "AdSubframes": 0,
+          "DetachedScriptStates": -1,
+          "ArrayBufferContents": 0,
+          "LayoutCount": 0,
+          "RecalcStyleCount": 182,
+          "LayoutDuration": 0,
+          "RecalcStyleDuration": 0.226469,
+          "DevToolsCommandDuration": 0.003236,
+          "ScriptDuration": 0.017635,
+          "V8CompileDuration": 0,
+          "TaskDuration": 0.639451,
+          "TaskOtherDuration": 0.392111,
+          "ThreadTime": 0.148357,
+          "ProcessTime": 3.834089,
+          "JSHeapUsedSize": -3991888,
+          "JSHeapTotalSize": 2883584,
+          "FirstMeaningfulPaint": 5380.965901,
+          "DomContentLoaded": 0,
+          "NavigationStart": 0
+        },
+        "traceTop": null
+      },
+      "scroll": {
+        "steps": 180,
+        "stepPixels": 320,
+        "endScrollY": 57600,
+        "frames": {
+          "count": 435,
+          "measuredMs": 7833,
+          "meanGapMs": 18,
+          "p50GapMs": 16.7,
+          "p95GapMs": 16.8,
+          "p99GapMs": 66.7,
+          "maxGapMs": 133.3,
+          "over16Ms": 142,
+          "over25Ms": 15,
+          "over33Ms": 15,
+          "over50Ms": 6,
+          "over100Ms": 1,
+          "over250Ms": 0,
+          "fps": 55.4
+        },
+        "longtasks": {
+          "count": 6,
+          "totalMs": 539,
+          "maxMs": 117,
+          "top": [
+            {
+              "start": 6114,
+              "dur": 117
+            },
+            {
+              "start": 12679,
+              "dur": 114
+            },
+            {
+              "start": 7880,
+              "dur": 108
+            },
+            {
+              "start": 8147,
+              "dur": 73
+            },
+            {
+              "start": 11464,
+              "dur": 64
+            },
+            {
+              "start": 6397,
+              "dur": 63
+            }
+          ]
+        },
+        "delta": {
+          "Timestamp": 7.861004,
+          "AudioHandlers": 0,
+          "AudioWorkletProcessors": 0,
+          "Documents": 0,
+          "Frames": 0,
+          "JSEventListeners": 0,
+          "LayoutObjects": 8056,
+          "MediaKeySessions": 0,
+          "MediaKeys": 0,
+          "Nodes": 131,
+          "Resources": 0,
+          "ContextLifecycleStateObservers": 0,
+          "V8PerContextDatas": 0,
+          "WorkerGlobalScopes": 0,
+          "UACSSResources": 0,
+          "RTCPeerConnections": 0,
+          "ResourceFetchers": 0,
+          "AdSubframes": 0,
+          "DetachedScriptStates": 0,
+          "ArrayBufferContents": 0,
+          "LayoutCount": 31,
+          "RecalcStyleCount": 455,
+          "LayoutDuration": 0.277952,
+          "RecalcStyleDuration": 0.259715,
+          "DevToolsCommandDuration": 0.002331,
+          "ScriptDuration": 0.061542,
+          "V8CompileDuration": 0,
+          "TaskDuration": 2.068578,
+          "TaskOtherDuration": 1.467038,
+          "ThreadTime": 0.488292,
+          "ProcessTime": 8.416771,
+          "JSHeapUsedSize": 122528,
+          "JSHeapTotalSize": 0,
+          "FirstMeaningfulPaint": 0,
+          "DomContentLoaded": 0,
+          "NavigationStart": 0
+        },
+        "traceTop": null,
+        "scrollStart": 6070
+      },
+      "interactions": {
+        "collapse": {
+          "frames": {
+            "count": 46,
+            "measuredMs": 750,
+            "meanGapMs": 16.7,
+            "p50GapMs": 16.7,
+            "p95GapMs": 16.7,
+            "p99GapMs": 16.7,
+            "maxGapMs": 16.7,
+            "over16Ms": 21,
+            "over25Ms": 0,
+            "over33Ms": 0,
+            "over50Ms": 0,
+            "over100Ms": 0,
+            "over250Ms": 0,
+            "fps": 60
+          },
+          "longtasks": {
+            "count": 0,
+            "totalMs": 0,
+            "maxMs": 0,
+            "top": []
+          },
+          "delta": {
+            "Timestamp": 0.768473,
+            "AudioHandlers": 0,
+            "AudioWorkletProcessors": 0,
+            "Documents": 0,
+            "Frames": 0,
+            "JSEventListeners": 0,
+            "LayoutObjects": 0,
+            "MediaKeySessions": 0,
+            "MediaKeys": 0,
+            "Nodes": 0,
+            "Resources": 0,
+            "ContextLifecycleStateObservers": 0,
+            "V8PerContextDatas": 0,
+            "WorkerGlobalScopes": 0,
+            "UACSSResources": 0,
+            "RTCPeerConnections": 0,
+            "ResourceFetchers": 0,
+            "AdSubframes": 0,
+            "DetachedScriptStates": 0,
+            "ArrayBufferContents": 0,
+            "LayoutCount": 0,
+            "RecalcStyleCount": 46,
+            "LayoutDuration": 0,
+            "RecalcStyleDuration": 0.024572,
+            "DevToolsCommandDuration": 0.003,
+            "ScriptDuration": 0.002467,
+            "V8CompileDuration": 0,
+            "TaskDuration": 0.095728,
+            "TaskOtherDuration": 0.065689,
+            "ThreadTime": 0.023966,
+            "ProcessTime": 0.902827,
+            "JSHeapUsedSize": 20876,
+            "JSHeapTotalSize": 0,
+            "FirstMeaningfulPaint": 0,
+            "DomContentLoaded": 0,
+            "NavigationStart": 0
+          },
+          "t0": 14191
+        },
+        "sidebarToggle": {
+          "frames": {
+            "count": 36,
+            "measuredMs": 583,
+            "meanGapMs": 16.7,
+            "p50GapMs": 16.7,
+            "p95GapMs": 16.7,
+            "p99GapMs": 16.7,
+            "maxGapMs": 16.7,
+            "over16Ms": 12,
+            "over25Ms": 0,
+            "over33Ms": 0,
+            "over50Ms": 0,
+            "over100Ms": 0,
+            "over250Ms": 0,
+            "fps": 60
+          },
+          "longtasks": {
+            "count": 0,
+            "totalMs": 0,
+            "maxMs": 0,
+            "top": []
+          },
+          "delta": {
+            "Timestamp": 0.610763,
+            "AudioHandlers": 0,
+            "AudioWorkletProcessors": 0,
+            "Documents": 0,
+            "Frames": 0,
+            "JSEventListeners": 0,
+            "LayoutObjects": 0,
+            "MediaKeySessions": 0,
+            "MediaKeys": 0,
+            "Nodes": 0,
+            "Resources": 0,
+            "ContextLifecycleStateObservers": 0,
+            "V8PerContextDatas": 0,
+            "WorkerGlobalScopes": 0,
+            "UACSSResources": 0,
+            "RTCPeerConnections": 0,
+            "ResourceFetchers": 0,
+            "AdSubframes": 0,
+            "DetachedScriptStates": 0,
+            "ArrayBufferContents": 0,
+            "LayoutCount": 17,
+            "RecalcStyleCount": 36,
+            "LayoutDuration": 0.008767,
+            "RecalcStyleDuration": 0.02621,
+            "DevToolsCommandDuration": 0.001892,
+            "ScriptDuration": 0.003772,
+            "V8CompileDuration": 0,
+            "TaskDuration": 0.129717,
+            "TaskOtherDuration": 0.089076,
+            "ThreadTime": 0.030822,
+            "ProcessTime": 0.742645,
+            "JSHeapUsedSize": 5888,
+            "JSHeapTotalSize": 0,
+            "FirstMeaningfulPaint": 0,
+            "DomContentLoaded": 0,
+            "NavigationStart": 0
+          },
+          "t0": 15870
+        },
+        "search": {
+          "openHandlerMs": 54.9,
+          "queryHandlerMs": 5.1,
+          "results": 4,
+          "frames": {
+            "count": 18,
+            "measuredMs": 417,
+            "meanGapMs": 24.5,
+            "p50GapMs": 16.7,
+            "p95GapMs": 150,
+            "p99GapMs": 150,
+            "maxGapMs": 150,
+            "over16Ms": 7,
+            "over25Ms": 1,
+            "over33Ms": 1,
+            "over50Ms": 1,
+            "over100Ms": 1,
+            "over250Ms": 0,
+            "fps": 40.8
+          },
+          "longtasks": {
+            "count": 2,
+            "totalMs": 207,
+            "maxMs": 152,
+            "top": [
+              {
+                "start": 16541,
+                "dur": 152
+              },
+              {
+                "start": 16486,
+                "dur": 55
+              }
+            ]
+          },
+          "delta": {
+            "Timestamp": 0.88363,
+            "AudioHandlers": 0,
+            "AudioWorkletProcessors": 0,
+            "Documents": 0,
+            "Frames": 0,
+            "JSEventListeners": 4,
+            "LayoutObjects": 116,
+            "MediaKeySessions": 0,
+            "MediaKeys": 0,
+            "Nodes": 125,
+            "Resources": 0,
+            "ContextLifecycleStateObservers": 0,
+            "V8PerContextDatas": 0,
+            "WorkerGlobalScopes": 0,
+            "UACSSResources": 0,
+            "RTCPeerConnections": 0,
+            "ResourceFetchers": 0,
+            "AdSubframes": 0,
+            "DetachedScriptStates": 0,
+            "ArrayBufferContents": 0,
+            "LayoutCount": 2,
+            "RecalcStyleCount": 50,
+            "LayoutDuration": 0.032725,
+            "RecalcStyleDuration": 0.061133,
+            "DevToolsCommandDuration": 0.007367,
+            "ScriptDuration": 0.018489,
+            "V8CompileDuration": 0,
+            "TaskDuration": 0.37965,
+            "TaskOtherDuration": 0.259936,
+            "ThreadTime": 0.087103,
+            "ProcessTime": 1.113705,
+            "JSHeapUsedSize": 35756,
+            "JSHeapTotalSize": 0,
+            "FirstMeaningfulPaint": 0,
+            "DomContentLoaded": 0,
+            "NavigationStart": 0
+          },
+          "t0": 16485
+        },
+        "anchorJump": {
+          "frames": {
+            "count": 57,
+            "measuredMs": 1600,
+            "meanGapMs": 28.6,
+            "p50GapMs": 16.7,
+            "p95GapMs": 116.7,
+            "p99GapMs": 133.3,
+            "maxGapMs": 133.3,
+            "over16Ms": 37,
+            "over25Ms": 9,
+            "over33Ms": 9,
+            "over50Ms": 7,
+            "over100Ms": 4,
+            "over250Ms": 0,
+            "fps": 35
+          },
+          "longtasks": {
+            "count": 7,
+            "totalMs": 884,
+            "maxMs": 182,
+            "top": [
+              {
+                "start": 18463,
+                "dur": 182
+              },
+              {
+                "start": 18787,
+                "dur": 161
+              },
+              {
+                "start": 19129,
+                "dur": 150
+              },
+              {
+                "start": 17867,
+                "dur": 131
+              },
+              {
+                "start": 17998,
+                "dur": 91
+              },
+              {
+                "start": 18700,
+                "dur": 86
+              },
+              {
+                "start": 18262,
+                "dur": 83
+              }
+            ]
+          },
+          "delta": {
+            "Timestamp": 1.774687,
+            "AudioHandlers": 0,
+            "AudioWorkletProcessors": 0,
+            "Documents": 0,
+            "Frames": 0,
+            "JSEventListeners": 6,
+            "LayoutObjects": 18210,
+            "MediaKeySessions": 0,
+            "MediaKeys": 0,
+            "Nodes": 148,
+            "Resources": 0,
+            "ContextLifecycleStateObservers": 0,
+            "V8PerContextDatas": 0,
+            "WorkerGlobalScopes": 0,
+            "UACSSResources": 0,
+            "RTCPeerConnections": 0,
+            "ResourceFetchers": 0,
+            "AdSubframes": 0,
+            "DetachedScriptStates": 0,
+            "ArrayBufferContents": 0,
+            "LayoutCount": 42,
+            "RecalcStyleCount": 96,
+            "LayoutDuration": 0.280814,
+            "RecalcStyleDuration": 0.198477,
+            "DevToolsCommandDuration": 0.014204,
+            "ScriptDuration": 0.017634,
+            "V8CompileDuration": 0,
+            "TaskDuration": 1.241292,
+            "TaskOtherDuration": 0.730163,
+            "ThreadTime": 0.301461,
+            "ProcessTime": 2.104952,
+            "JSHeapUsedSize": 56812,
+            "JSHeapTotalSize": 0,
+            "FirstMeaningfulPaint": 0,
+            "DomContentLoaded": 0,
+            "NavigationStart": 0
+          },
+          "scrollY": 128995,
+          "t0": 17866
+        }
+      },
+      "anchorCheck": {
+        "top": 70.41,
+        "margin": 70.4,
+        "dev": 0.01
+      },
+      "console": [],
+      "endMetrics": {
+        "Nodes": 93006,
+        "JSHeapUsedSize": 9216908
+      }
+    },
+    {
+      "run": 3,
+      "boot": {
+        "domInteractive": 203,
+        "domContentLoaded": 278,
+        "loadEventEnd": 302,
+        "paints": [
+          {
+            "name": "first-paint",
+            "start": 204
+          },
+          {
+            "name": "first-contentful-paint",
+            "start": 500
+          }
+        ],
+        "longtasks": [
+          {
+            "start": 238,
+            "dur": 194
+          },
+          {
+            "start": 432,
+            "dur": 69
+          },
+          {
+            "start": 527,
+            "dur": 66
+          },
+          {
+            "start": 1679,
+            "dur": 576
+          }
+        ],
+        "elements": 67070,
+        "chapters": 26,
+        "subtopics": 80,
+        "katex": 1721,
+        "katexErrors": 0,
+        "scrollHeight": 317177,
+        "contentBytes": 2599453,
+        "animations": [
+          {
+            "name": "header-rgb-flow",
+            "state": "running",
+            "target": "HEADER.site-header"
+          },
+          {
+            "name": "landing-title-drift",
+            "state": "running",
+            "target": "H1.landing-title"
+          },
+          {
+            "name": "title-bar-flow",
+            "state": "running",
+            "target": "H1.landing-title"
+          }
+        ],
+        "hasContentVisibility": false,
+        "wallMs": 2345,
+        "bootLongtasks": {
+          "count": 4,
+          "totalMs": 905,
+          "maxMs": 576,
+          "top": [
+            {
+              "start": 1679,
+              "dur": 576
+            },
+            {
+              "start": 238,
+              "dur": 194
+            },
+            {
+              "start": 432,
+              "dur": 69
+            },
+            {
+              "start": 527,
+              "dur": 66
+            }
+          ]
+        },
+        "paintTimings": [
+          {
+            "name": "first-paint",
+            "start": 204
+          },
+          {
+            "name": "first-contentful-paint",
+            "start": 500
+          }
+        ]
+      },
+      "bootMetrics": {
+        "TaskDuration": 2.424,
+        "ScriptDuration": 1.091,
+        "LayoutDuration": 0.615,
+        "RecalcStyleDuration": 0.265,
+        "LayoutCount": 35,
+        "RecalcStyleCount": 100,
+        "Nodes": 94753,
+        "JSHeapUsedSize": 10666760,
+        "Documents": 4
+      },
+      "idle": {
+        "paintSamples": null,
+        "frames": {
+          "count": 180,
+          "measuredMs": 2983,
+          "meanGapMs": 16.7,
+          "p50GapMs": 16.7,
+          "p95GapMs": 16.8,
+          "p99GapMs": 16.8,
+          "maxGapMs": 16.8,
+          "over16Ms": 49,
+          "over25Ms": 0,
+          "over33Ms": 0,
+          "over50Ms": 0,
+          "over100Ms": 0,
+          "over250Ms": 0,
+          "fps": 60
+        },
+        "longtasks": {
+          "count": 0,
+          "totalMs": 0,
+          "maxMs": 0,
+          "top": []
+        },
+        "delta": {
+          "Timestamp": 3.017983,
+          "AudioHandlers": 0,
+          "AudioWorkletProcessors": 0,
+          "Documents": -3,
+          "Frames": -3,
+          "JSEventListeners": 0,
+          "LayoutObjects": -111,
+          "MediaKeySessions": 0,
+          "MediaKeys": 0,
+          "Nodes": -2151,
+          "Resources": 0,
+          "ContextLifecycleStateObservers": -3,
+          "V8PerContextDatas": -1,
+          "WorkerGlobalScopes": 0,
+          "UACSSResources": 0,
+          "RTCPeerConnections": 0,
+          "ResourceFetchers": -3,
+          "AdSubframes": 0,
+          "DetachedScriptStates": -1,
+          "ArrayBufferContents": 0,
+          "LayoutCount": 0,
+          "RecalcStyleCount": 182,
+          "LayoutDuration": 0,
+          "RecalcStyleDuration": 0.229033,
+          "DevToolsCommandDuration": 0.002614,
+          "ScriptDuration": 0.018418,
+          "V8CompileDuration": 0,
+          "TaskDuration": 0.664434,
+          "TaskOtherDuration": 0.414369,
+          "ThreadTime": 0.149786,
+          "ProcessTime": 3.890107,
+          "JSHeapUsedSize": -2332436,
+          "JSHeapTotalSize": 786432,
+          "FirstMeaningfulPaint": 5401.932199,
+          "DomContentLoaded": 0,
+          "NavigationStart": 0
+        },
+        "traceTop": null
+      },
+      "scroll": {
+        "steps": 180,
+        "stepPixels": 320,
+        "endScrollY": 57600,
+        "frames": {
+          "count": 431,
+          "measuredMs": 7883,
+          "meanGapMs": 18.3,
+          "p50GapMs": 16.7,
+          "p95GapMs": 16.8,
+          "p99GapMs": 66.7,
+          "maxGapMs": 166.6,
+          "over16Ms": 143,
+          "over25Ms": 15,
+          "over33Ms": 15,
+          "over50Ms": 7,
+          "over100Ms": 2,
+          "over250Ms": 0,
+          "fps": 54.5
+        },
+        "longtasks": {
+          "count": 7,
+          "totalMs": 688,
+          "maxMs": 160,
+          "top": [
+            {
+              "start": 6068,
+              "dur": 160
+            },
+            {
+              "start": 11435,
+              "dur": 152
+            },
+            {
+              "start": 12701,
+              "dur": 107
+            },
+            {
+              "start": 7819,
+              "dur": 82
+            },
+            {
+              "start": 6384,
+              "dur": 76
+            },
+            {
+              "start": 8151,
+              "dur": 59
+            },
+            {
+              "start": 7935,
+              "dur": 52
+            }
+          ]
+        },
+        "delta": {
+          "Timestamp": 7.90289,
+          "AudioHandlers": 0,
+          "AudioWorkletProcessors": 0,
+          "Documents": 0,
+          "Frames": 0,
+          "JSEventListeners": 0,
+          "LayoutObjects": 8056,
+          "MediaKeySessions": 0,
+          "MediaKeys": 0,
+          "Nodes": 131,
+          "Resources": 0,
+          "ContextLifecycleStateObservers": 0,
+          "V8PerContextDatas": 0,
+          "WorkerGlobalScopes": 0,
+          "UACSSResources": 0,
+          "RTCPeerConnections": 0,
+          "ResourceFetchers": 0,
+          "AdSubframes": 0,
+          "DetachedScriptStates": 0,
+          "ArrayBufferContents": 0,
+          "LayoutCount": 31,
+          "RecalcStyleCount": 450,
+          "LayoutDuration": 0.33178,
+          "RecalcStyleDuration": 0.286336,
+          "DevToolsCommandDuration": 0.002875,
+          "ScriptDuration": 0.066531,
+          "V8CompileDuration": 0,
+          "TaskDuration": 2.204902,
+          "TaskOtherDuration": 1.51738,
+          "ThreadTime": 0.501304,
+          "ProcessTime": 8.545558,
+          "JSHeapUsedSize": 123720,
+          "JSHeapTotalSize": 0,
+          "FirstMeaningfulPaint": 0,
+          "DomContentLoaded": 0,
+          "NavigationStart": 0
+        },
+        "traceTop": null,
+        "scrollStart": 6033
+      },
+      "interactions": {
+        "collapse": {
+          "frames": {
+            "count": 46,
+            "measuredMs": 750,
+            "meanGapMs": 16.7,
+            "p50GapMs": 16.7,
+            "p95GapMs": 16.7,
+            "p99GapMs": 16.8,
+            "maxGapMs": 16.8,
+            "over16Ms": 22,
+            "over25Ms": 0,
+            "over33Ms": 0,
+            "over50Ms": 0,
+            "over100Ms": 0,
+            "over250Ms": 0,
+            "fps": 60
+          },
+          "longtasks": {
+            "count": 0,
+            "totalMs": 0,
+            "maxMs": 0,
+            "top": []
+          },
+          "delta": {
+            "Timestamp": 0.774807,
+            "AudioHandlers": 0,
+            "AudioWorkletProcessors": 0,
+            "Documents": 0,
+            "Frames": 0,
+            "JSEventListeners": 0,
+            "LayoutObjects": 0,
+            "MediaKeySessions": 0,
+            "MediaKeys": 0,
+            "Nodes": 0,
+            "Resources": 0,
+            "ContextLifecycleStateObservers": 0,
+            "V8PerContextDatas": 0,
+            "WorkerGlobalScopes": 0,
+            "UACSSResources": 0,
+            "RTCPeerConnections": 0,
+            "ResourceFetchers": 0,
+            "AdSubframes": 0,
+            "DetachedScriptStates": 0,
+            "ArrayBufferContents": 0,
+            "LayoutCount": 0,
+            "RecalcStyleCount": 47,
+            "LayoutDuration": 0,
+            "RecalcStyleDuration": 0.032574,
+            "DevToolsCommandDuration": 0.002959,
+            "ScriptDuration": 0.005886,
+            "V8CompileDuration": 0,
+            "TaskDuration": 0.140967,
+            "TaskOtherDuration": 0.099548,
+            "ThreadTime": 0.033443,
+            "ProcessTime": 0.966766,
+            "JSHeapUsedSize": 20876,
+            "JSHeapTotalSize": 0,
+            "FirstMeaningfulPaint": 0,
+            "DomContentLoaded": 0,
+            "NavigationStart": 0
+          },
+          "t0": 14205
+        },
+        "sidebarToggle": {
+          "frames": {
+            "count": 37,
+            "measuredMs": 600,
+            "meanGapMs": 16.7,
+            "p50GapMs": 16.7,
+            "p95GapMs": 16.7,
+            "p99GapMs": 16.7,
+            "maxGapMs": 16.7,
+            "over16Ms": 16,
+            "over25Ms": 0,
+            "over33Ms": 0,
+            "over50Ms": 0,
+            "over100Ms": 0,
+            "over250Ms": 0,
+            "fps": 60
+          },
+          "longtasks": {
+            "count": 0,
+            "totalMs": 0,
+            "maxMs": 0,
+            "top": []
+          },
+          "delta": {
+            "Timestamp": 0.608871,
+            "AudioHandlers": 0,
+            "AudioWorkletProcessors": 0,
+            "Documents": 0,
+            "Frames": 0,
+            "JSEventListeners": 0,
+            "LayoutObjects": 0,
+            "MediaKeySessions": 0,
+            "MediaKeys": 0,
+            "Nodes": 0,
+            "Resources": 0,
+            "ContextLifecycleStateObservers": 0,
+            "V8PerContextDatas": 0,
+            "WorkerGlobalScopes": 0,
+            "UACSSResources": 0,
+            "RTCPeerConnections": 0,
+            "ResourceFetchers": 0,
+            "AdSubframes": 0,
+            "DetachedScriptStates": 0,
+            "ArrayBufferContents": 0,
+            "LayoutCount": 17,
+            "RecalcStyleCount": 37,
+            "LayoutDuration": 0.008094,
+            "RecalcStyleDuration": 0.028265,
+            "DevToolsCommandDuration": 0.00168,
+            "ScriptDuration": 0.004082,
+            "V8CompileDuration": 0,
+            "TaskDuration": 0.127529,
+            "TaskOtherDuration": 0.085408,
+            "ThreadTime": 0.02842,
+            "ProcessTime": 0.736936,
+            "JSHeapUsedSize": 6032,
+            "JSHeapTotalSize": 0,
+            "FirstMeaningfulPaint": 0,
+            "DomContentLoaded": 0,
+            "NavigationStart": 0
+          },
+          "t0": 15898
+        },
+        "search": {
+          "openHandlerMs": 59.1,
+          "queryHandlerMs": 4.2,
+          "results": 4,
+          "frames": {
+            "count": 38,
+            "measuredMs": 450,
+            "meanGapMs": 12.2,
+            "p50GapMs": 0,
+            "p95GapMs": 50.1,
+            "p99GapMs": 133.3,
+            "maxGapMs": 133.3,
+            "over16Ms": 7,
+            "over25Ms": 2,
+            "over33Ms": 2,
+            "over50Ms": 2,
+            "over100Ms": 1,
+            "over250Ms": 0,
+            "fps": 82.2
+          },
+          "longtasks": {
+            "count": 2,
+            "totalMs": 194,
+            "maxMs": 135,
+            "top": [
+              {
+                "start": 16569,
+                "dur": 135
+              },
+              {
+                "start": 16509,
+                "dur": 59
+              }
+            ]
+          },
+          "delta": {
+            "Timestamp": 0.887252,
+            "AudioHandlers": 0,
+            "AudioWorkletProcessors": 0,
+            "Documents": 0,
+            "Frames": 0,
+            "JSEventListeners": 4,
+            "LayoutObjects": 116,
+            "MediaKeySessions": 0,
+            "MediaKeys": 0,
+            "Nodes": 125,
+            "Resources": 0,
+            "ContextLifecycleStateObservers": 0,
+            "V8PerContextDatas": 0,
+            "WorkerGlobalScopes": 0,
+            "UACSSResources": 0,
+            "RTCPeerConnections": 0,
+            "ResourceFetchers": 0,
+            "AdSubframes": 0,
+            "DetachedScriptStates": 0,
+            "ArrayBufferContents": 0,
+            "LayoutCount": 2,
+            "RecalcStyleCount": 53,
+            "LayoutDuration": 0.029891,
+            "RecalcStyleDuration": 0.070425,
+            "DevToolsCommandDuration": 0.008235,
+            "ScriptDuration": 0.018168,
+            "V8CompileDuration": 0,
+            "TaskDuration": 0.371227,
+            "TaskOtherDuration": 0.244508,
+            "ThreadTime": 0.08858,
+            "ProcessTime": 1.124945,
+            "JSHeapUsedSize": 36652,
+            "JSHeapTotalSize": 0,
+            "FirstMeaningfulPaint": 0,
+            "DomContentLoaded": 0,
+            "NavigationStart": 0
+          },
+          "t0": 16509
+        },
+        "anchorJump": {
+          "frames": {
+            "count": 54,
+            "measuredMs": 1600,
+            "meanGapMs": 30.2,
+            "p50GapMs": 16.7,
+            "p95GapMs": 116.7,
+            "p99GapMs": 133.3,
+            "maxGapMs": 133.3,
+            "over16Ms": 35,
+            "over25Ms": 11,
+            "over33Ms": 11,
+            "over50Ms": 8,
+            "over100Ms": 3,
+            "over250Ms": 0,
+            "fps": 33.1
+          },
+          "longtasks": {
+            "count": 7,
+            "totalMs": 896,
+            "maxMs": 201,
+            "top": [
+              {
+                "start": 18467,
+                "dur": 201
+              },
+              {
+                "start": 18795,
+                "dur": 173
+              },
+              {
+                "start": 19067,
+                "dur": 141
+              },
+              {
+                "start": 17877,
+                "dur": 131
+              },
+              {
+                "start": 18009,
+                "dur": 87
+              },
+              {
+                "start": 18267,
+                "dur": 84
+              },
+              {
+                "start": 18715,
+                "dur": 79
+              }
+            ]
+          },
+          "delta": {
+            "Timestamp": 1.768897,
+            "AudioHandlers": 0,
+            "AudioWorkletProcessors": 0,
+            "Documents": 0,
+            "Frames": 0,
+            "JSEventListeners": 6,
+            "LayoutObjects": 18210,
+            "MediaKeySessions": 0,
+            "MediaKeys": 0,
+            "Nodes": 148,
+            "Resources": 0,
+            "ContextLifecycleStateObservers": 0,
+            "V8PerContextDatas": 0,
+            "WorkerGlobalScopes": 0,
+            "UACSSResources": 0,
+            "RTCPeerConnections": 0,
+            "ResourceFetchers": 0,
+            "AdSubframes": 0,
+            "DetachedScriptStates": 0,
+            "ArrayBufferContents": 0,
+            "LayoutCount": 43,
+            "RecalcStyleCount": 93,
+            "LayoutDuration": 0.299358,
+            "RecalcStyleDuration": 0.19888,
+            "DevToolsCommandDuration": 0.012781,
+            "ScriptDuration": 0.018117,
+            "V8CompileDuration": 0,
+            "TaskDuration": 1.300602,
+            "TaskOtherDuration": 0.771466,
+            "ThreadTime": 0.299551,
+            "ProcessTime": 2.119913,
+            "JSHeapUsedSize": 50072,
+            "JSHeapTotalSize": 0,
+            "FirstMeaningfulPaint": 0,
+            "DomContentLoaded": 0,
+            "NavigationStart": 0
+          },
+          "scrollY": 128995,
+          "t0": 17876
+        }
+      },
+      "anchorCheck": {
+        "top": 70.41,
+        "margin": 70.4,
+        "dev": 0.01
+      },
+      "console": [],
+      "endMetrics": {
+        "Nodes": 93006,
+        "JSHeapUsedSize": 8660008
+      }
+    }
+  ]
+}

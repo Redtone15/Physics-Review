@@ -62,34 +62,34 @@ window.PR_TOPICS["topic-12"] = {
           ],
           "rows": [
             [
-              "\\theta",
+              "$\\theta$",
               "Angular displacement",
-              "\\mathrm{rad}"
+              "$\\mathrm{rad}$"
             ],
             [
-              "\\omega",
+              "$\\omega$",
               "Angular velocity",
-              "\\mathrm{rad\\,s^{-1}}"
+              "$\\mathrm{rad\\,s^{-1}}$"
             ],
             [
               "v",
               "Tangential speed",
-              "\\mathrm{m\\,s^{-1}}"
+              "$\\mathrm{m\\,s^{-1}}$"
             ],
             [
               "T",
               "Period",
-              "\\mathrm{s}"
+              "$\\mathrm{s}$"
             ],
             [
               "f",
               "Frequency",
-              "\\mathrm{Hz}"
+              "$\\mathrm{Hz}$"
             ],
             [
               "r",
               "Radius of the circular path",
-              "\\mathrm{m}"
+              "$\\mathrm{m}$"
             ]
           ]
         },
@@ -234,27 +234,27 @@ window.PR_TOPICS["topic-12"] = {
             [
               "Satellite in orbit",
               "Gravitational attraction",
-              "\\frac{GMm}{r^2}=\\frac{mv^2}{r}"
+              "$\\frac{GMm}{r^2}=\\frac{mv^2}{r}$"
             ],
             [
               "Mass on string (horizontal)",
               "Tension (horizontal component)",
-              "T=\\frac{mv^2}{r}"
+              "$T=\\frac{mv^2}{r}$"
             ],
             [
               "Car on flat bend",
               "Static friction",
-              "\\mu mg=\\frac{mv^2}{r}"
+              "$\\mu mg=\\frac{mv^2}{r}$"
             ],
             [
               "Wall of death (rotor)",
               "Normal reaction",
-              "N=\\frac{mv^2}{r}"
+              "$N=\\frac{mv^2}{r}$"
             ],
             [
               "Vertical circle, top",
               "Gravity plus contact force",
-              "mg+N=\\frac{mv^2}{r}"
+              "$mg+N=\\frac{mv^2}{r}$"
             ]
           ]
         }

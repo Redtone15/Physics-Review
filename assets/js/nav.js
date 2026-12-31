@@ -495,20 +495,53 @@
       }
     }
 
+    var SHIFT_ANIMATION_CLASS = "is-shift-animating";
+    var shiftAnimationTimer = 0;
+
+    function clearShiftAnimation() {
+      shiftAnimationTimer = 0;
+      for (var i = 0; i < shiftTargets.length; i += 1) {
+        shiftTargets[i].classList.remove(SHIFT_ANIMATION_CLASS);
+      }
+    }
+
+    // Only the shift targets that are on screen during a toggle need the slide
+    // transition. Offscreen chapters are skipped by content-visibility, so
+    // moving them in one step is invisible and avoids promoting every chapter
+    // to a layer and repainting it for the length of the transition.
+    function markVisibleShiftTargets() {
+      var margin = 160;
+      for (var i = 0; i < shiftTargets.length; i += 1) {
+        var rect = shiftTargets[i].getBoundingClientRect();
+        if (rect.bottom > -margin && rect.top < window.innerHeight + margin) {
+          shiftTargets[i].classList.add(SHIFT_ANIMATION_CLASS);
+        }
+      }
+    }
+
     // The desktop collapse is expressed as inline transforms on the reading
     // column plus element-level state classes. Keeping it off <body> means
     // only these elements are restyled when the state changes, instead of
     // the whole document.
-    function syncShellShift() {
+    function syncShellShift(animate) {
       var shifted = !media.matches && collapsed;
       sidebar.classList.toggle("is-collapsed", shifted);
       if (expand) expand.classList.toggle("is-visible", shifted);
+      var slide = Boolean(animate) && !media.matches && !reducedMotion.matches;
+      if (slide) markVisibleShiftTargets();
       for (var i = 0; i < shiftTargets.length; i += 1) {
         shiftTargets[i].style.transform = shifted ? "translateX(0px)" : "";
       }
+      if (slide) {
+        if (shiftAnimationTimer) window.clearTimeout(shiftAnimationTimer);
+        shiftAnimationTimer = window.setTimeout(clearShiftAnimation, 420);
+      } else if (shiftAnimationTimer) {
+        window.clearTimeout(shiftAnimationTimer);
+        clearShiftAnimation();
+      }
     }
 
-    function applyCollapsed(value) {
+    function applyCollapsed(value, animate) {
       var next = Boolean(value);
       var changed = next !== collapsed;
       collapsed = next;
@@ -523,7 +556,7 @@
         if (sidebar.contains(focused) && typeof focused.blur === "function") focused.blur();
       }
       syncSidebarHidden();
-      syncShellShift();
+      syncShellShift(animate);
       syncToggle();
     }
 
@@ -727,28 +760,49 @@
       });
     }
 
+    var jumpSequence = 0;
+
     function scrollToAnchor(anchorId) {
       var target = document.getElementById(anchorId);
       if (!target) return false;
+      jumpSequence += 1;
       beginAnchorJump();
       try {
         history.replaceState(null, "", "#" + encodeURIComponent(anchorId));
       } catch (error) {
         // Deep links keep working even when the history API is restricted.
       }
-      target.scrollIntoView({
-        behavior: reducedMotion.matches ? "auto" : "smooth",
-        block: "start",
-      });
       if (reducedMotion.matches) {
+        target.scrollIntoView({ behavior: "auto", block: "start" });
         requestAnimationFrame(function () {
           requestAnimationFrame(function () {
-            endAnchorJump(target);
+            endAnchorJump(target, false);
           });
         });
-      } else {
-        endAnchorJumpWhenSettled(target);
+        return true;
       }
+      // Dynamic smooth scroll: the destination is re-measured every frame so
+      // chapters that settle from estimates while the page flies past cannot
+      // pull the landing off target the way a one-shot native smooth scroll
+      // does under content-visibility.
+      var sequence = jumpSequence;
+      var margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+      window.PR_SCROLL.smoothScrollTo(function () {
+        if (!target.isConnected) return window.scrollY;
+        return target.getBoundingClientRect().top + window.scrollY - margin;
+      }, {
+        onDone: function (completed) {
+          if (sequence !== jumpSequence) return;
+          if (!completed) {
+            document.documentElement.classList.remove(ANCHOR_JUMP_CLASS);
+            programmaticJump = false;
+            refreshDocumentHeight();
+            updateFromScroll(true);
+            return;
+          }
+          endAnchorJump(target, true);
+        },
+      });
       return true;
     }
 
@@ -757,15 +811,15 @@
     function beginAnchorJump() {
       programmaticJump = true;
       document.documentElement.classList.add(ANCHOR_JUMP_CLASS);
-      // Force one synchronous layout so estimated chapter heights are replaced
-      // by their real heights before scrollIntoView reads positions.
+      // Settle pending layout before scrollIntoView reads positions.
       void document.documentElement.offsetHeight;
     }
 
-    function endAnchorJump(target) {
+    // animate=true lets a residual realign glide; false snaps (initial load,
+    // reduced motion).
+    function endAnchorJump(target, animate) {
       document.documentElement.classList.remove(ANCHOR_JUMP_CLASS);
-      realignToAnchor(target);
-      finalizeAnchorJump(target);
+      settleAnchorJump(target, animate ? 2 : 0, Boolean(animate));
     }
 
     function finalizeAnchorJump(target) {
@@ -783,16 +837,51 @@
       setActive(target.id);
     }
 
-    function realignToAnchor(target) {
-      if (!target || !target.isConnected) return;
+    function anchorDelta(target) {
+      if (!target || !target.isConnected) return 0;
       var expected = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
-      var delta = target.getBoundingClientRect().top - expected;
-      if (Math.abs(delta) > 0.5) {
-        window.scrollTo({ top: window.scrollY + delta, behavior: "instant" });
-      }
+      return target.getBoundingClientRect().top - expected;
     }
 
-    function endAnchorJumpWhenSettled(target) {
+    // A long smooth jump flies past chapters whose heights were still
+    // content-visibility estimates, so the browser can come to rest a little
+    // short of (or past) the destination once those chapters lay out for real.
+    // Settle the remaining distance with a short glide and finish the jump
+    // when nothing is left to correct.
+    function settleAnchorJump(target, attempts, animate) {
+      if (!target || !target.isConnected) {
+        finalizeAnchorJump(null);
+        return;
+      }
+      var delta = anchorDelta(target);
+      if (Math.abs(delta) <= 0.5) {
+        finalizeAnchorJump(target);
+        return;
+      }
+      // Sub-pixel and rounding residuals snap: a smooth scroll cannot move by
+      // less than a pixel, and waiting on one would delay the jump.
+      if (!animate || attempts <= 0 || reducedMotion.matches || Math.abs(delta) <= 1.5) {
+        window.scrollTo({ top: window.scrollY + delta, behavior: "instant" });
+        finalizeAnchorJump(target);
+        return;
+      }
+      var destination = window.scrollY + delta;
+      window.scrollTo({ top: destination, behavior: "smooth" });
+      whenScrollSettled(function () {
+        if (Math.abs(window.scrollY - destination) > 2) {
+          // The reader scrolled away while the correction was running.
+          finalizeAnchorJump(null);
+          refreshDocumentHeight();
+          updateFromScroll(true);
+          return;
+        }
+        settleAnchorJump(target, attempts - 1, true);
+      });
+    }
+
+    // Run the callback once the scroll position rests: either the browser
+    // fires scrollend or the offset stays within half a pixel for three frames.
+    function whenScrollSettled(callback) {
       var finished = false;
       var last = window.scrollY;
       var stable = 0;
@@ -803,7 +892,7 @@
         if (finished) return;
         finished = true;
         window.removeEventListener("scrollend", finish);
-        endAnchorJump(target);
+        callback();
       }
 
       window.addEventListener("scrollend", finish, { once: true });
@@ -835,7 +924,7 @@
     if (expand) {
       expand.addEventListener("click", function () {
         if (media.matches) return;
-        applyCollapsed(false);
+        applyCollapsed(false, true);
         // Let the slide finish, then bring the current entry into the
         // sidebar's own scroll view.
         window.setTimeout(function () {
@@ -848,7 +937,7 @@
       collapse.addEventListener("click", function () {
         if (media.matches) return;
         var next = !collapsed;
-        applyCollapsed(next);
+        applyCollapsed(next, true);
         // The collapse control slides off-screen; hand focus to the button
         // that replaced it without letting the browser scroll the page.
         if (next && expand) expand.focus({ preventScroll: true });
@@ -943,6 +1032,7 @@
 
     function jumpToElement(target) {
       if (!target) return;
+      jumpSequence += 1;
       // Deep links should land immediately, not animate across the whole document.
       var root = document.documentElement;
       var previousBehavior = root.style.scrollBehavior;

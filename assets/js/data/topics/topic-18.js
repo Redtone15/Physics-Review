@@ -70,27 +70,27 @@ window.PR_TOPICS["topic-18"] = {
             [
               "E",
               "Electric field strength",
-              "\\mathrm{N\\,C^{-1}}"
+              "$\\mathrm{N\\,C^{-1}}$"
             ],
             [
               "F",
               "Electric force",
-              "\\mathrm{N}"
+              "$\\mathrm{N}$"
             ],
             [
               "q",
               "Charge on the test charge",
-              "\\mathrm{C}"
+              "$\\mathrm{C}$"
             ],
             [
               "m",
               "Mass of the charged particle",
-              "\\mathrm{kg}"
+              "$\\mathrm{kg}$"
             ],
             [
               "a",
               "Acceleration of the particle",
-              "\\mathrm{m\\,s^{-2}}"
+              "$\\mathrm{m\\,s^{-2}}$"
             ]
           ]
         }
@@ -154,23 +154,23 @@ window.PR_TOPICS["topic-18"] = {
           "rows": [
             [
               "Field strength",
-              "E=\\frac{V}{d}",
-              "\\mathrm{V\\,m^{-1}}"
+              "$E=\\frac{V}{d}$",
+              "$\\mathrm{V\\,m^{-1}}$"
             ],
             [
               "Force on a charge",
               "F=Eq",
-              "\\mathrm{N}"
+              "$\\mathrm{N}$"
             ],
             [
               "Work done on a charge",
-              "W=q\\Delta V",
-              "\\mathrm{J}"
+              "$W=q\\Delta V$",
+              "$\\mathrm{J}$"
             ],
             [
               "Kinetic energy gained by an electron",
-              "E_k=eV",
-              "\\mathrm{J}"
+              "$E_k=eV$",
+              "$\\mathrm{J}$"
             ]
           ]
         }
@@ -224,27 +224,27 @@ window.PR_TOPICS["topic-18"] = {
             [
               "F",
               "Electric force between the charges",
-              "\\mathrm{N}"
+              "$\\mathrm{N}$"
             ],
             [
-              "Q_1,\\ Q_2",
+              "$Q_1,\\ Q_2$",
               "Magnitudes of the charges",
-              "\\mathrm{C}"
+              "$\\mathrm{C}$"
             ],
             [
               "r",
               "Distance between the charges",
-              "\\mathrm{m}"
+              "$\\mathrm{m}$"
             ],
             [
-              "\\varepsilon_0",
+              "$\\varepsilon_0$",
               "Permittivity of free space",
-              "\\mathrm{F\\,m^{-1}}"
+              "$\\mathrm{F\\,m^{-1}}$"
             ],
             [
-              "\\varepsilon_r",
+              "$\\varepsilon_r$",
               "Relative permittivity of the medium",
-              "\\text{dimensionless}"
+              "$\\text{dimensionless}$"
             ]
           ]
         }
@@ -364,27 +364,27 @@ window.PR_TOPICS["topic-18"] = {
             [
               "V",
               "Electric potential or potential difference",
-              "\\mathrm{V}"
+              "$\\mathrm{V}$"
             ],
             [
               "W",
               "Work done moving a charge",
-              "\\mathrm{J}"
+              "$\\mathrm{J}$"
             ],
             [
               "q",
               "Charge moved",
-              "\\mathrm{C}"
+              "$\\mathrm{C}$"
             ],
             [
-              "E_p",
+              "$E_p$",
               "Electric potential energy",
-              "\\mathrm{J}"
+              "$\\mathrm{J}$"
             ],
             [
               "d",
               "Separation of the parallel plates",
-              "\\mathrm{m}"
+              "$\\mathrm{m}$"
             ]
           ]
         }

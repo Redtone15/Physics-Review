@@ -88,8 +88,8 @@ window.PR_TOPICS["topic-19"] = {
             ],
             [
               "Capacitance",
-              "C_1+C_2+\\ldots",
-              "\\left(\\frac{1}{C_1}+\\frac{1}{C_2}+\\ldots\\right)^{-1}"
+              "$C_1+C_2+\\ldots$",
+              "$\\left(\\frac{1}{C_1}+\\frac{1}{C_2}+\\ldots\\right)^{-1}$"
             ],
             [
               "Equivalent capacitor",
@@ -120,32 +120,32 @@ window.PR_TOPICS["topic-19"] = {
             [
               "C",
               "Capacitance",
-              "\\mathrm{F}"
+              "$\\mathrm{F}$"
             ],
             [
               "Q",
               "Charge stored on one plate",
-              "\\mathrm{C}"
+              "$\\mathrm{C}$"
             ],
             [
               "V",
               "Potential difference between the plates",
-              "\\mathrm{V}"
+              "$\\mathrm{V}$"
             ],
             [
               "A",
               "Area of overlap of the plates",
-              "\\mathrm{m^2}"
+              "$\\mathrm{m^2}$"
             ],
             [
               "d",
               "Separation of the plates",
-              "\\mathrm{m}"
+              "$\\mathrm{m}$"
             ],
             [
-              "\\varepsilon_r",
+              "$\\varepsilon_r$",
               "Relative permittivity of the dielectric",
-              "\\text{dimensionless}"
+              "$\\text{dimensionless}$"
             ]
           ]
         }
@@ -191,17 +191,17 @@ window.PR_TOPICS["topic-19"] = {
           ],
           "rows": [
             [
-              "W=\\frac{1}{2}QV",
+              "$W=\\frac{1}{2}QV$",
               "charge and potential difference both known",
               "Q and V"
             ],
             [
-              "W=\\frac{1}{2}CV^2",
+              "$W=\\frac{1}{2}CV^2$",
               "capacitance and potential difference known",
               "C and V"
             ],
             [
-              "W=\\frac{Q^2}{2C}",
+              "$W=\\frac{Q^2}{2C}$",
               "charge and capacitance known",
               "Q and C"
             ]
