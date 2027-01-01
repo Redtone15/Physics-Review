@@ -171,6 +171,13 @@
         '" data-anchor="' +
         escapeHtml(item.id) +
         '"' +
+        (subtopics.length
+          ? ' aria-controls="' +
+            escapeHtml(listId) +
+            '" aria-expanded="' +
+            (open ? "true" : "false") +
+            '"'
+          : "") +
         (topicActive && !activeSubtopicId ? ' aria-current="location"' : "") +
         '>\n        <span class="nav-topic-link__number">' +
         escapeHtml(topicNumberLabel(topic)) +
@@ -302,6 +309,7 @@
         item: item,
         list: item.querySelector(".nav-subtopics"),
         toggle: item.querySelector(".nav-topic__toggle"),
+        link: item.querySelector(".nav-topic-link"),
         showLabel: "Show subtopics for " + title,
         hideLabel: "Hide subtopics for " + title,
       });
@@ -434,6 +442,9 @@
       if (button) {
         setAttributeIfChanged(button, "aria-expanded", String(open));
         setAttributeIfChanged(button, "aria-label", open ? entry.hideLabel : entry.showLabel);
+      }
+      if (entry.link && button) {
+        setAttributeIfChanged(entry.link, "aria-expanded", String(open));
       }
     }
 
@@ -897,19 +908,39 @@
       scrollToAnchor(anchorId);
     });
 
+    function toggleChapter(topicId) {
+      var entry = topicIndex.get(topicId);
+      if (!entry || !entry.list) return;
+      setTopicOpen(topicId, !entry.list.classList.contains("is-open"), {
+        exclusive: true,
+        persist: true,
+      });
+    }
+
     sidebar.addEventListener("click", function (event) {
       var toggleButton = event.target.closest("[data-toggle]");
       if (toggleButton && sidebar.contains(toggleButton)) {
         event.preventDefault();
-        var topicId = toggleButton.dataset.toggle;
-        var entry = topicIndex.get(topicId);
-        if (entry && entry.list) {
-          setTopicOpen(topicId, !entry.list.classList.contains("is-open"), {
-            exclusive: true,
-            persist: true,
-          });
-        }
+        toggleChapter(toggleButton.dataset.toggle);
         return;
+      }
+
+      // Anywhere on a chapter row (number, title, chevron or the row padding)
+      // expands or collapses that chapter's subtopic list in place. A chapter
+      // click never scrolls the page to the chapter's first subtopic; only
+      // subtopic links and the landing cards jump.
+      var row = event.target.closest(".nav-topic__row");
+      if (row && sidebar.contains(row)) {
+        var rowItem = row.closest("[data-nav-topic]");
+        var rowTopicId = rowItem ? rowItem.dataset.navTopic : "";
+        var rowEntry = rowTopicId ? topicIndex.get(rowTopicId) : null;
+        if (rowEntry && rowEntry.list) {
+          event.preventDefault();
+          toggleChapter(rowTopicId);
+          return;
+        }
+        // A chapter with no subtopics has no list to expand, so its link
+        // keeps the normal anchor behaviour below.
       }
 
       var link = event.target.closest("a[href]");

@@ -6,42 +6,38 @@
   // heights to real heights while the page flies past cannot leave the landing
   // off target (native smooth scrolling computes its destination only once).
   //
-  // The speed over time follows a normal-distribution bell: raw speed is
-  // exp(-z^2/2) across -BELL_SIGMA..+BELL_SIGMA, so it starts and ends near
-  // zero and rises through Gaussian shoulders. The crest is capped at
-  // BELL_CREST so the midpoint cannot outrun layout work; position follows the
-  // normalized integral of that capped speed.
-  var BELL_SIGMA = 3.5;
-  var BELL_CREST = 0.45;
-  var BELL_STEPS = 256;
+  // Speed over time is a quick-start, fast-cruise, linear-deceleration profile:
+  // it ramps up over the first ACCEL_END of the flight, holds its top speed
+  // through the middle, then slows along a straight line (constant
+  // deceleration) over the final 42% of the time (BUFFER_START..1) so the jump eases
+  // into the destination instead of stopping dead. Position follows the
+  // normalized integral of that speed; the buffer covers about 29% of the
+  // distance.
+  var ACCEL_END = 0.12;     // share of the flight spent ramping up to cruise
+  var BUFFER_START = 0.58;  // linear deceleration runs from here to arrival
   var MIN_DURATION_MS = 260;
   var MAX_DURATION_MS = 1100;
   var DURATION_GAIN = 0.0035;
-  var MAX_STEP_MS = 64;     // a slow frame advances the bell by at most this much
+  var MAX_STEP_MS = 64;     // a slow frame advances the clock by at most this much
   var EPSILON_PX = 1;       // within one device pixel the jump has arrived
 
-  // Cumulative integral of the capped bell, sampled once at load. The crest
-  // cap keeps the peak-to-average speed near 1.9 instead of the 2.8 an
-  // uncapped Gaussian needs, so the flight stays smooth without a flat cruise.
-  var BELL_CURVE = (function () {
-    var table = [0];
-    var total = 0;
-    for (var i = 0; i < BELL_STEPS; i += 1) {
-      var u = (i + 0.5) / BELL_STEPS;
-      var z = (2 * u - 1) * BELL_SIGMA;
-      total += Math.min(Math.exp(-0.5 * z * z), BELL_CREST);
-      table.push(total);
-    }
-    for (var j = 0; j <= BELL_STEPS; j += 1) table[j] /= total;
-    return table;
-  })();
+  // Area under the speed profile at cruise speed 1; dividing by it keeps the
+  // total travelled distance equal to the remaining distance.
+  var PROFILE_AREA =
+    0.5 * ACCEL_END + (BUFFER_START - ACCEL_END) + 0.5 * (1 - BUFFER_START);
 
-  function bellProgress(u) {
+  function travelProgress(u) {
     if (u <= 0) return 0;
     if (u >= 1) return 1;
-    var x = u * BELL_STEPS;
-    var i = Math.floor(x);
-    return BELL_CURVE[i] + (BELL_CURVE[i + 1] - BELL_CURVE[i]) * (x - i);
+    if (u < ACCEL_END) return (u * u) / (2 * ACCEL_END * PROFILE_AREA);
+    if (u <= BUFFER_START) {
+      return (0.5 * ACCEL_END + (u - ACCEL_END)) / PROFILE_AREA;
+    }
+    // Constant deceleration: speed falls linearly from cruise to zero, so the
+    // remaining share of the distance shrinks with the square of the time left
+    // and the final approach has no abrupt stop.
+    var remainingSpeed = (1 - u) / (1 - BUFFER_START);
+    return 1 - ((1 - BUFFER_START) * remainingSpeed * remainingSpeed) / (2 * PROFILE_AREA);
   }
 
   var active = null;
@@ -147,8 +143,8 @@
         started = now;
         last = now;
       }
-      // Advance the bell on a clamped clock: a layout hitch pauses the flight
-      // instead of turning into one huge catch-up jump on the next frame.
+      // Advance the speed profile on a clamped clock: a layout hitch pauses the
+      // flight instead of turning into one huge catch-up jump on the next frame.
       clock += Math.max(0, Math.min(MAX_STEP_MS, now - last));
       last = now;
       var elapsed = clock;
@@ -163,20 +159,20 @@
         return;
       }
       var remaining = targetTop() - y;
-      // Land directly when the bell has run its course, when only a pixel is
-      // left, or when the target has moved past us (a chapter near the
-      // destination settled while we arrived): creeping back through the thin
-      // tail of the bell would only add a visible drift.
+      // Land directly when the profile has run its course, when only a pixel
+      // is left, or when the target has moved past us (a chapter near the
+      // destination settled while we arrived): creeping back through the
+      // tail would only add a visible drift.
       if (Math.abs(remaining) <= EPSILON_PX || remaining * direction < 0 || elapsed >= nominal) {
         window.scrollTo({ top: y + remaining, behavior: "instant" });
         settle(true);
         return;
       }
-      // Move the same fraction of what is left that the bell curve still has
-      // to cover. With a steady target this is exactly the normal CDF; if a
-      // chapter above settles mid-flight the remaining distance is absorbed
-      // without jumping.
-      var next = bellProgress(elapsed / nominal);
+      // Move the same fraction of what is left that the speed profile still
+      // has to cover. With a steady target this is exactly the integrated
+      // curve; if a chapter above settles mid-flight the remaining distance is
+      // absorbed without jumping.
+      var next = travelProgress(elapsed / nominal);
       var fraction = (next - progress) / (1 - progress);
       progress = next;
       var stepPx = remaining * fraction;

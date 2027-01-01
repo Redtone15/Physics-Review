@@ -214,29 +214,6 @@
   var scheduledKind = "";
   var scheduledHandle = null;
 
-  function readHash() {
-    try {
-      return decodeURIComponent(location.hash.slice(1));
-    } catch (error) {
-      return "";
-    }
-  }
-
-  function chapterForAnchor(topics) {
-    var anchorId = readHash();
-    if (!anchorId) return null;
-    for (var i = 0; i < topics.length; i += 1) {
-      var topic = topics[i];
-      if (!topic || typeof topic !== "object") continue;
-      if (topic.id === anchorId) return topic;
-      var subtopics = Array.isArray(topic.subtopics) ? topic.subtopics : [];
-      for (var j = 0; j < subtopics.length; j += 1) {
-        if (subtopics[j] && subtopics[j].id === anchorId) return topic;
-      }
-    }
-    return null;
-  }
-
   // A chapter is built in three steps so no single task has to build, parse and
   // typeset a whole chapter: the shell, one subtopic per unit of work, then the
   // summary. Appending those pieces one after another produces the same DOM as
@@ -477,14 +454,9 @@
     container = document.getElementById("content");
     if (!container) return;
     var list = Array.isArray(topics) ? topics : [];
-    var anchorTopic = chapterForAnchor(list);
-    var firstTopic = list.length ? list[0] : null;
-    var remaining = list.filter(function (topic) {
-      return topic !== firstTopic && topic !== anchorTopic;
-    });
-    queue = firstTopic ? [firstTopic] : [];
-    if (anchorTopic && anchorTopic !== firstTopic) queue.push(anchorTopic);
-    queue = queue.concat(remaining);
+    // Document order is always the fixed manifest order, whatever the URL
+    // hash is: a deep link only positions the viewport after completion.
+    queue = list.slice();
     container.textContent = "";
     container.insertAdjacentHTML("beforeend", buildLanding(list));
     if (!queue.length) {

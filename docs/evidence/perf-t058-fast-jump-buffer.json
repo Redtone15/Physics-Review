@@ -1,0 +1,514 @@
+{
+  "task": "T058",
+  "date": "2027-01-01",
+  "title": "Fast-jump buffer with linear deceleration and chapter-row disclosure clicks",
+  "supersedes": "T057 (scroll curve only)",
+  "profile": {
+    "formula": "speed(u): u/0.12 for u<0.12; 1 for 0.12<=u<=0.58; (1-u)/0.42 for u>0.58; position = normalized integral over area 0.73",
+    "accelEnd": 0.12,
+    "bufferStart": 0.58,
+    "bufferShareOfTime": 0.42,
+    "bufferShareOfDistance": 0.2877,
+    "peakToAverage": 1.37,
+    "duration": "clamp(260ms, 260ms + 0.0035*distance, 1100ms)",
+    "maxStepMs": 64
+  },
+  "deterministicSimulation": {
+    "method": "scroll.js loaded in a Node VM with a fake DOM and fixed 60 Hz rAF clock",
+    "allOk": true,
+    "report": [
+      {
+        "name": "near",
+        "distance": 1200,
+        "nominalMs": 264.2,
+        "finishedAtMs": 283.3,
+        "framesTotal": 17,
+        "residual": 0,
+        "onDone": [
+          true
+        ],
+        "cruiseTheoPxPerFrame": 103.7,
+        "peakDyPxPerFrame": 103.7,
+        "cruiseFrames": 6,
+        "decelFrames": 6,
+        "decelSlopePxPerFrame2": -840.34,
+        "decelR2": 0.98471,
+        "firstFrameShareOfPeak": 0.263,
+        "lastFrameShareOfPeak": 0.0545,
+        "lastDeltas": [
+          52.2,
+          36.6,
+          21.1,
+          5.7
+        ],
+        "peakToAverage": 1.383,
+        "ok": true
+      },
+      {
+        "name": "mid",
+        "distance": 49482,
+        "nominalMs": 433.2,
+        "finishedAtMs": 450,
+        "framesTotal": 27,
+        "residual": 0,
+        "onDone": [
+          true
+        ],
+        "cruiseTheoPxPerFrame": 2607.9,
+        "peakDyPxPerFrame": 2607.9,
+        "cruiseFrames": 11,
+        "decelFrames": 10,
+        "decelSlopePxPerFrame2": -13882.98,
+        "decelR2": 0.99722,
+        "firstFrameShareOfPeak": 0.16,
+        "lastFrameShareOfPeak": 0.045,
+        "lastDeltas": [
+          834.1,
+          595.2,
+          356.3,
+          117.4
+        ],
+        "peakToAverage": 1.37,
+        "ok": true
+      },
+      {
+        "name": "far",
+        "distance": 186406,
+        "nominalMs": 912.4,
+        "finishedAtMs": 933.3,
+        "framesTotal": 56,
+        "residual": 0,
+        "onDone": [
+          true
+        ],
+        "cruiseTheoPxPerFrame": 4664.3,
+        "peakDyPxPerFrame": 4664.3,
+        "cruiseFrames": 23,
+        "decelFrames": 23,
+        "decelSlopePxPerFrame2": -11971.85,
+        "decelR2": 0.9987,
+        "firstFrameShareOfPeak": 0.076,
+        "lastFrameShareOfPeak": 0.0121,
+        "lastDeltas": [
+          658.3,
+          455.5,
+          252.6,
+          56.3
+        ],
+        "peakToAverage": 1.376,
+        "ok": true
+      },
+      {
+        "name": "up",
+        "distance": -90000,
+        "nominalMs": 575,
+        "finishedAtMs": 600,
+        "framesTotal": 36,
+        "residual": 0,
+        "onDone": [
+          true
+        ],
+        "cruiseTheoPxPerFrame": 3573.6,
+        "peakDyPxPerFrame": 3573.6,
+        "cruiseFrames": 15,
+        "decelFrames": 14,
+        "decelSlopePxPerFrame2": -14581.7,
+        "decelR2": 0.99913,
+        "firstFrameShareOfPeak": 0.121,
+        "lastFrameShareOfPeak": 0.0086,
+        "lastDeltas": [
+          739.9,
+          493.2,
+          246.6,
+          30.8
+        ],
+        "peakToAverage": 1.39,
+        "ok": true
+      },
+      {
+        "name": "moving-target-shift",
+        "done": true,
+        "finalY": 83000,
+        "target": 83000,
+        "residual": 0,
+        "maxStepPx": 3641.1,
+        "ok": true
+      }
+    ]
+  },
+  "browser": {
+    "method": "Headless Edge CDP, file://, fresh temp profile, 1440x900 + 390x844",
+    "counts": {
+      "chapters": 26,
+      "subtopics": 80,
+      "katex": 1819,
+      "katexErrors": 0,
+      "overflow": 0,
+      "topicLinks": 26,
+      "toggleButtons": 26,
+      "linkExpandedAttrs": 26,
+      "linkControlsAttrs": 26
+    },
+    "farJumpProfile": {
+      "dist": 183578,
+      "nominalMs": 903,
+      "wallDurationMs": 1292,
+      "frames": 47,
+      "cleanFrames": 36,
+      "cruisePlateauFrames": 6,
+      "peakMeasuredPxPerMs": 306.5,
+      "peakTheoryPxPerMs": 278.6,
+      "peakRatio": 1.1,
+      "peakToAverageTheory": 1.37,
+      "lastFrameDy": 57,
+      "tailFrames": [
+        {
+          "dt": 17,
+          "dy": 428,
+          "speed": 25.6
+        },
+        {
+          "dt": 17,
+          "dy": 241,
+          "speed": 14
+        },
+        {
+          "dt": 17,
+          "dy": 57,
+          "speed": 3.4
+        }
+      ],
+      "residual": 0.2874999999999943,
+      "anchorJumpCleared": true,
+      "activeTopic": "topic-24",
+      "open": [
+        "topic-24"
+      ]
+    },
+    "decelerationFit": {
+      "frames": 17,
+      "slopePxPerMs2": -769.67,
+      "r2": 0.9771,
+      "first": 233.02,
+      "last": 3.43
+    },
+    "results": [
+      {
+        "name": "boot counts 26/80/1819, 0 KaTeX errors",
+        "ok": true,
+        "detail": {
+          "chapters": 26,
+          "subtopics": 80,
+          "katex": 1819,
+          "katexErrors": 0,
+          "overflow": 0,
+          "topicLinks": 26,
+          "toggleButtons": 26,
+          "linkExpandedAttrs": 26,
+          "linkControlsAttrs": 26
+        }
+      },
+      {
+        "name": "no horizontal overflow",
+        "ok": true,
+        "detail": 0
+      },
+      {
+        "name": "chapter links expose aria-expanded/aria-controls",
+        "ok": true,
+        "detail": {
+          "chapters": 26,
+          "subtopics": 80,
+          "katex": 1819,
+          "katexErrors": 0,
+          "overflow": 0,
+          "topicLinks": 26,
+          "toggleButtons": 26,
+          "linkExpandedAttrs": 26,
+          "linkControlsAttrs": 26
+        }
+      },
+      {
+        "name": "sidebar structure 26 links + 26 toggles",
+        "ok": true,
+        "detail": {
+          "chapters": 26,
+          "subtopics": 80,
+          "katex": 1819,
+          "katexErrors": 0,
+          "overflow": 0,
+          "topicLinks": 26,
+          "toggleButtons": 26,
+          "linkExpandedAttrs": 26,
+          "linkControlsAttrs": 26
+        }
+      },
+      {
+        "name": "chapter link click opens chapter-05 in place, no scroll/hash/active change",
+        "ok": true,
+        "detail": {
+          "scrollY": 0,
+          "hash": "",
+          "open": [
+            "topic-05"
+          ],
+          "openList": true,
+          "ariaLink": "true",
+          "ariaToggle": "true",
+          "stored": "topic-05",
+          "anchorClassSeen": false,
+          "activeTopic": "topic-01"
+        }
+      },
+      {
+        "name": "second chapter click collapses (accordion toggle)",
+        "ok": true,
+        "detail": {
+          "scrollY": 0,
+          "open": [],
+          "openList": false,
+          "ariaLink": "false",
+          "stored": null
+        }
+      },
+      {
+        "name": "clicking number/title spans opens exclusively with no scroll",
+        "ok": true,
+        "detail": {
+          "scrollY": 0,
+          "open": [
+            "topic-07"
+          ],
+          "hash": ""
+        }
+      },
+      {
+        "name": "clicking the row container toggles chapter",
+        "ok": true,
+        "detail": {
+          "open": [],
+          "scrollY": 0
+        }
+      },
+      {
+        "name": "chevron toggle button still opens chapter",
+        "ok": true,
+        "detail": {
+          "open": [
+            "topic-07"
+          ],
+          "scrollY": 0
+        }
+      },
+      {
+        "name": "no anchor-jump class ever set by chapter clicks",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "name": "far jump lands on #topic-24 cleanly (residual <= 0.6 px)",
+        "ok": true,
+        "detail": {
+          "dist": 183578,
+          "nominalMs": 903,
+          "wallDurationMs": 1292,
+          "frames": 47,
+          "cleanFrames": 36,
+          "cruisePlateauFrames": 6,
+          "peakMeasuredPxPerMs": 306.5,
+          "peakTheoryPxPerMs": 278.6,
+          "peakRatio": 1.1,
+          "peakToAverageTheory": 1.37,
+          "lastFrameDy": 57,
+          "tailFrames": [
+            {
+              "dt": 17,
+              "dy": 428,
+              "speed": 25.6
+            },
+            {
+              "dt": 17,
+              "dy": 241,
+              "speed": 14
+            },
+            {
+              "dt": 17,
+              "dy": 57,
+              "speed": 3.4
+            }
+          ],
+          "residual": 0.2874999999999943,
+          "anchorJumpCleared": true,
+          "activeTopic": "topic-24",
+          "open": [
+            "topic-24"
+          ]
+        }
+      },
+      {
+        "name": "fast cruise plateau matches theoretical peak speed",
+        "ok": true,
+        "detail": {
+          "dist": 183578,
+          "nominalMs": 903,
+          "wallDurationMs": 1292,
+          "frames": 47,
+          "cleanFrames": 36,
+          "cruisePlateauFrames": 6,
+          "peakMeasuredPxPerMs": 306.5,
+          "peakTheoryPxPerMs": 278.6,
+          "peakRatio": 1.1,
+          "peakToAverageTheory": 1.37,
+          "lastFrameDy": 57,
+          "tailFrames": [
+            {
+              "dt": 17,
+              "dy": 428,
+              "speed": 25.6
+            },
+            {
+              "dt": 17,
+              "dy": 241,
+              "speed": 14
+            },
+            {
+              "dt": 17,
+              "dy": 57,
+              "speed": 3.4
+            }
+          ],
+          "residual": 0.2874999999999943,
+          "anchorJumpCleared": true,
+          "activeTopic": "topic-24",
+          "open": [
+            "topic-24"
+          ]
+        }
+      },
+      {
+        "name": "no abrupt stop: final clean frames slow steadily and end below 25% of cruise",
+        "ok": true,
+        "detail": {
+          "dist": 183578,
+          "nominalMs": 903,
+          "wallDurationMs": 1292,
+          "frames": 47,
+          "cleanFrames": 36,
+          "cruisePlateauFrames": 6,
+          "peakMeasuredPxPerMs": 306.5,
+          "peakTheoryPxPerMs": 278.6,
+          "peakRatio": 1.1,
+          "peakToAverageTheory": 1.37,
+          "lastFrameDy": 57,
+          "tailFrames": [
+            {
+              "dt": 17,
+              "dy": 428,
+              "speed": 25.6
+            },
+            {
+              "dt": 17,
+              "dy": 241,
+              "speed": 14
+            },
+            {
+              "dt": 17,
+              "dy": 57,
+              "speed": 3.4
+            }
+          ],
+          "residual": 0.2874999999999943,
+          "anchorJumpCleared": true,
+          "activeTopic": "topic-24",
+          "open": [
+            "topic-24"
+          ]
+        }
+      },
+      {
+        "name": "deceleration buffer: speed decreases linearly with time (R^2 > 0.9)",
+        "ok": true,
+        "detail": {
+          "frames": 17,
+          "slopePxPerMs2": -769.67,
+          "r2": 0.9771,
+          "first": 233.02,
+          "last": 3.43
+        }
+      },
+      {
+        "name": "subtopic link scrolls, lands within 0.6 px, updates hash/active",
+        "ok": true,
+        "detail": {
+          "scrollY": 49482,
+          "hash": "#t07-2",
+          "residual": -0.4000000000000057,
+          "activeSubtopic": "t07-2",
+          "open": [
+            "topic-07"
+          ],
+          "jumpDoneMs": 1041
+        }
+      },
+      {
+        "name": "mobile drawer opens at top",
+        "ok": true,
+        "detail": {
+          "drawerOpen": true,
+          "sidebarOpen": true,
+          "scrollY": 0
+        }
+      },
+      {
+        "name": "mobile chapter click expands inside open drawer without scroll/close",
+        "ok": true,
+        "detail": {
+          "drawerOpen": true,
+          "sidebarOpen": true,
+          "scrollY": 0,
+          "open": [
+            "topic-09"
+          ],
+          "hash": ""
+        }
+      },
+      {
+        "name": "mobile subtopic click closes drawer immediately and scrolls to target",
+        "ok": true,
+        "detail": {
+          "drawerOpen": false,
+          "scrollY": 95014,
+          "hash": "#t09-1",
+          "id": "t09-1",
+          "residual": -0.3375000000000057,
+          "active": "t09-1",
+          "overflow": 0,
+          "mobileDone": 939,
+          "drawerClosedFast": true
+        }
+      },
+      {
+        "name": "reduced motion lands instantly",
+        "ok": true,
+        "detail": {
+          "y": 108503,
+          "residual": 0.2718749999999943,
+          "hash": "#topic-12",
+          "jump": false
+        }
+      },
+      {
+        "name": "zero console warnings/errors",
+        "ok": true,
+        "detail": []
+      },
+      {
+        "name": "zero exceptions",
+        "ok": true,
+        "detail": []
+      }
+    ],
+    "consoleEvents": [],
+    "exceptions": []
+  }
+}

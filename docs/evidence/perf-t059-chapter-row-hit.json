@@ -1,0 +1,302 @@
+{
+  "task": "T059",
+  "date": "2027-01-01",
+  "title": "Merge sidebar chapter title and chevron dropdown into one full-row touch target",
+  "method": "Headless Edge CDP, file://, fresh temp profile, 1440x900 + 390x844",
+  "change": "sidebar.css: .nav-topic__row gap 0 and align-items stretch; .nav-topic__toggle flex-basis var(--s5) with align-self stretch (full row height); row-level hover highlights link, chevron and toggle together.",
+  "results": [
+    {
+      "name": "desktop topic-01: chapter row is one continuous hit area",
+      "ok": true,
+      "detail": {
+        "row": {
+          "l": 15.19,
+          "r": 294.81,
+          "t": 196.98,
+          "b": 238.3,
+          "w": 279.63,
+          "h": 41.31
+        },
+        "link": {
+          "l": 15.19,
+          "r": 270.81,
+          "t": 196.98,
+          "b": 238.3,
+          "w": 255.63,
+          "h": 41.31
+        },
+        "toggle": {
+          "l": 270.81,
+          "r": 294.81,
+          "t": 196.98,
+          "b": 238.3,
+          "w": 24,
+          "h": 41.31
+        },
+        "gapPx": 0,
+        "linkFlushLeft": true,
+        "toggleFlushRight": true,
+        "toggleFullHeight": true,
+        "linkFullHeight": true,
+        "rowFullyCovered": true,
+        "sampleCount": 50
+      }
+    },
+    {
+      "name": "desktop topic-05: chapter row is one continuous hit area",
+      "ok": true,
+      "detail": {
+        "row": {
+          "l": 15.19,
+          "r": 294.81,
+          "t": 519.61,
+          "b": 560.92,
+          "w": 279.63,
+          "h": 41.31
+        },
+        "link": {
+          "l": 15.19,
+          "r": 270.81,
+          "t": 519.61,
+          "b": 560.92,
+          "w": 255.63,
+          "h": 41.31
+        },
+        "toggle": {
+          "l": 270.81,
+          "r": 294.81,
+          "t": 519.61,
+          "b": 560.92,
+          "w": 24,
+          "h": 41.31
+        },
+        "gapPx": 0,
+        "linkFlushLeft": true,
+        "toggleFlushRight": true,
+        "toggleFullHeight": true,
+        "linkFullHeight": true,
+        "rowFullyCovered": true,
+        "sampleCount": 50
+      }
+    },
+    {
+      "name": "desktop topic-09: chapter row is one continuous hit area",
+      "ok": true,
+      "detail": {
+        "row": {
+          "l": 15.19,
+          "r": 294.81,
+          "t": 716.86,
+          "b": 758.17,
+          "w": 279.63,
+          "h": 41.31
+        },
+        "link": {
+          "l": 15.19,
+          "r": 270.81,
+          "t": 716.86,
+          "b": 758.17,
+          "w": 255.63,
+          "h": 41.31
+        },
+        "toggle": {
+          "l": 270.81,
+          "r": 294.81,
+          "t": 716.86,
+          "b": 758.17,
+          "w": 24,
+          "h": 41.31
+        },
+        "gapPx": 0,
+        "linkFlushLeft": true,
+        "toggleFlushRight": true,
+        "toggleFullHeight": true,
+        "linkFullHeight": true,
+        "rowFullyCovered": true,
+        "sampleCount": 50
+      }
+    },
+    {
+      "name": "real click toggles at oldTopDeadZone (283,522)",
+      "ok": true,
+      "detail": {
+        "before": false,
+        "after": true,
+        "scrollY": 0,
+        "hash": "",
+        "probe": {
+          "tag": "BUTTON",
+          "cls": "nav-topic__toggle",
+          "topic": "topic-05"
+        }
+      }
+    },
+    {
+      "name": "real click toggles at oldBottomDeadZone (283,434)",
+      "ok": true,
+      "detail": {
+        "before": true,
+        "after": false,
+        "scrollY": 0,
+        "hash": "",
+        "probe": {
+          "tag": "BUTTON",
+          "cls": "nav-topic__toggle",
+          "topic": "topic-05"
+        }
+      }
+    },
+    {
+      "name": "real click toggles at rightEdge (293,415)",
+      "ok": true,
+      "detail": {
+        "before": false,
+        "after": true,
+        "scrollY": 0,
+        "hash": "",
+        "probe": {
+          "tag": "BUTTON",
+          "cls": "nav-topic__toggle",
+          "topic": "topic-05"
+        }
+      }
+    },
+    {
+      "name": "real click toggles at leftEdge (17,415)",
+      "ok": true,
+      "detail": {
+        "before": true,
+        "after": false,
+        "scrollY": 0,
+        "hash": "",
+        "probe": {
+          "tag": "A",
+          "cls": "nav-topic-link",
+          "topic": "topic-05"
+        }
+      }
+    },
+    {
+      "name": "real click toggles at junction (270,415)",
+      "ok": true,
+      "detail": {
+        "before": false,
+        "after": true,
+        "scrollY": 0,
+        "hash": "",
+        "probe": {
+          "tag": "A",
+          "cls": "nav-topic-link",
+          "topic": "topic-05"
+        }
+      }
+    },
+    {
+      "name": "real click toggles at rowMid (183,415)",
+      "ok": true,
+      "detail": {
+        "before": true,
+        "after": false,
+        "scrollY": 0,
+        "hash": "",
+        "probe": {
+          "tag": "SPAN",
+          "cls": "nav-topic-link__title",
+          "topic": "topic-05"
+        }
+      }
+    },
+    {
+      "name": "chapter row clicks never scroll page",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "hovering the chevron column highlights the whole chapter row",
+      "ok": true,
+      "detail": {
+        "linkBg": "rgba(59, 140, 255, 0.06)",
+        "linkLeftBorder": "rgb(59, 140, 255)",
+        "linkText": "rgb(255, 255, 255)",
+        "toggleColor": "rgb(59, 140, 255)",
+        "rowHover": true,
+        "chevronBg": "rgb(59, 140, 255)"
+      }
+    },
+    {
+      "name": "active chapter styling intact",
+      "ok": true,
+      "detail": {
+        "anchor": "topic-01",
+        "bg": "linear-gradient(90deg, rgba(59, 140, 255, 0.2) 0%, rgba(255, 51, 77, 0.09) 100%)"
+      }
+    },
+    {
+      "name": "mobile chapter row is one continuous hit area",
+      "ok": true,
+      "detail": {
+        "row": {
+          "l": 15.19,
+          "r": 322.81,
+          "t": 287.61,
+          "b": 328.92,
+          "w": 307.63,
+          "h": 41.31
+        },
+        "link": {
+          "l": 15.19,
+          "r": 298.81,
+          "t": 287.61,
+          "b": 328.92,
+          "w": 283.63,
+          "h": 41.31
+        },
+        "toggle": {
+          "l": 298.81,
+          "r": 322.81,
+          "t": 287.61,
+          "b": 328.92,
+          "w": 24,
+          "h": 41.31
+        },
+        "gapPx": 0,
+        "linkFlushLeft": true,
+        "toggleFlushRight": true,
+        "toggleFullHeight": true,
+        "linkFullHeight": true,
+        "rowFullyCovered": true,
+        "sampleCount": 50
+      }
+    },
+    {
+      "name": "mobile tap at chevron top corner toggles and keeps drawer open",
+      "ok": true,
+      "detail": {
+        "open": true,
+        "drawerOpen": true,
+        "scrollY": 0
+      }
+    },
+    {
+      "name": "counts/overflow intact",
+      "ok": true,
+      "detail": {
+        "chapters": 26,
+        "subtopics": 80,
+        "katex": 1819,
+        "katexErrors": 0,
+        "overflow": 0
+      }
+    },
+    {
+      "name": "zero console warnings/errors/exceptions",
+      "ok": true,
+      "detail": {
+        "consoleEvents": [],
+        "exceptions": []
+      }
+    }
+  ],
+  "consoleEvents": [],
+  "exceptions": []
+}

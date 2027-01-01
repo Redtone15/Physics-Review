@@ -159,10 +159,12 @@
   gap: var(--s1);
 }
 
+/* The chapter title and its chevron form one full-row touch target: no gap
+   between them and the chevron stretches to the row's full height. */
 .nav-topic__row {
   display: flex;
-  align-items: center;
-  gap: var(--s1);
+  align-items: stretch;
+  gap: 0;
 }
 
 .nav-topic-link {
@@ -183,6 +185,7 @@
   transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
 }
 
+.nav-topic__row:hover .nav-topic-link,
 .nav-topic-link:hover {
   border-color: rgba(59, 140, 255, 0.3);
   border-left-color: var(--neon-blue);
@@ -219,16 +222,18 @@
 
 .nav-topic__toggle {
   display: grid;
-  flex: 0 0 auto;
+  flex: 0 0 var(--s5);
+  align-self: stretch;
   place-items: center;
   width: var(--s5);
-  height: var(--s5);
   border: 0;
   background: transparent;
   color: var(--text-faint);
+  cursor: pointer;
 }
 
-.nav-topic__toggle:hover {
+.nav-topic__toggle:hover,
+.nav-topic__row:hover .nav-topic__toggle {
   color: var(--neon-blue);
 }
 
@@ -264,6 +269,8 @@
 
 .nav-topic__toggle:hover .nav-topic__chevron::before,
 .nav-topic__toggle:hover .nav-topic__chevron::after,
+.nav-topic__row:hover .nav-topic__chevron::before,
+.nav-topic__row:hover .nav-topic__chevron::after,
 .nav-topic.is-open .nav-topic__chevron::before,
 .nav-topic.is-open .nav-topic__chevron::after {
   background-color: var(--neon-blue);
