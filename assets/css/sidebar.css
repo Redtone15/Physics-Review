@@ -125,7 +125,6 @@
 .sidebar-collapse:focus-visible,
 .nav-topic-link:focus-visible,
 .nav-subtopic-link:focus-visible,
-.nav-topic__toggle:focus-visible,
 .sidebar__brand:focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: -2px;
@@ -159,8 +158,8 @@
   gap: var(--s1);
 }
 
-/* The chapter title and its chevron form one full-row touch target: no gap
-   between them and the chevron stretches to the row's full height. */
+/* One full-width bordered chapter row: the box spans the whole sidebar
+   column, with the number and title sitting inside it and no chevron. */
 .nav-topic__row {
   display: flex;
   align-items: stretch;
@@ -218,66 +217,6 @@
 .nav-topic-link__title {
   min-width: 0;
   font-weight: 600;
-}
-
-.nav-topic__toggle {
-  display: grid;
-  flex: 0 0 var(--s5);
-  align-self: stretch;
-  place-items: center;
-  width: var(--s5);
-  border: 0;
-  background: transparent;
-  color: var(--text-faint);
-  cursor: pointer;
-}
-
-.nav-topic__toggle:hover,
-.nav-topic__row:hover .nav-topic__toggle {
-  color: var(--neon-blue);
-}
-
-.nav-topic__chevron {
-  position: relative;
-  width: var(--s2);
-  height: var(--s2);
-  transform: rotate(-45deg);
-  transition: transform 0.28s ease;
-}
-
-.nav-topic__chevron::before,
-.nav-topic__chevron::after {
-  position: absolute;
-  background-color: var(--text-faint);
-  content: "";
-  pointer-events: none;
-}
-
-.nav-topic__chevron::before {
-  right: 0;
-  bottom: 0;
-  left: 0;
-  height: 1px;
-}
-
-.nav-topic__chevron::after {
-  right: 0;
-  bottom: 0;
-  width: 1px;
-  height: 100%;
-}
-
-.nav-topic__toggle:hover .nav-topic__chevron::before,
-.nav-topic__toggle:hover .nav-topic__chevron::after,
-.nav-topic__row:hover .nav-topic__chevron::before,
-.nav-topic__row:hover .nav-topic__chevron::after,
-.nav-topic.is-open .nav-topic__chevron::before,
-.nav-topic.is-open .nav-topic__chevron::after {
-  background-color: var(--neon-blue);
-}
-
-.nav-topic.is-open .nav-topic__chevron {
-  transform: rotate(45deg);
 }
 
 /* Height and opacity only: the list collapses in place without moving the row. */
@@ -533,9 +472,7 @@
   .sidebar-backdrop,
   .nav-topic-link,
   .nav-subtopic-link,
-  .nav-topic__toggle,
   .nav-subtopics,
-  .nav-topic__chevron,
   .sidebar-collapse,
   .sidebar-toggle,
   .sidebar__nav,

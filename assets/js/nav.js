@@ -148,17 +148,6 @@
       // document has rendered.
       var open = subtopics.length > 0 && item.id === openTopicId;
       var topicActive = item.id === openTopicId;
-      var toggleButton = subtopics.length
-        ? '<button class="nav-topic__toggle" type="button" data-toggle="' +
-          escapeHtml(item.id) +
-          '" aria-expanded="' +
-          (open ? "true" : "false") +
-          '" aria-controls="' +
-          escapeHtml(listId) +
-          '" aria-label="' +
-          escapeHtml((open ? "Hide" : "Show") + " subtopics for " + item.title) +
-          '"><span class="nav-topic__chevron" aria-hidden="true"></span></button>'
-        : "";
       return (
         '<li class="nav-topic' +
         (open ? " is-open" : "") +
@@ -183,9 +172,7 @@
         escapeHtml(topicNumberLabel(topic)) +
         '</span>\n        <span class="nav-topic-link__title">' +
         escapeHtml(item.title) +
-        "</span>\n      </a>\n      " +
-        toggleButton +
-        "\n    </div>\n    " +
+        "</span>\n      </a>\n    </div>\n    " +
         buildSubtopicList(topic, listId, open, activeSubtopicId) +
         "\n  </li>"
       );
@@ -303,15 +290,10 @@
     [].slice.call(nav.querySelectorAll("[data-nav-topic]")).forEach(function (item) {
       var id = item.dataset.navTopic;
       if (!id || topicIndex.has(id)) return;
-      var topic = topicById.get(id);
-      var title = topic ? topic.title : id;
       topicIndex.set(id, {
         item: item,
         list: item.querySelector(".nav-subtopics"),
-        toggle: item.querySelector(".nav-topic__toggle"),
         link: item.querySelector(".nav-topic-link"),
-        showLabel: "Show subtopics for " + title,
-        hideLabel: "Hide subtopics for " + title,
       });
     });
 
@@ -438,12 +420,7 @@
       if (open) openTopicIds.add(topicId);
       else openTopicIds.delete(topicId);
       if (persist) saveOpenTopic(open ? topicId : "");
-      var button = entry.toggle;
-      if (button) {
-        setAttributeIfChanged(button, "aria-expanded", String(open));
-        setAttributeIfChanged(button, "aria-label", open ? entry.hideLabel : entry.showLabel);
-      }
-      if (entry.link && button) {
+      if (entry.link) {
         setAttributeIfChanged(entry.link, "aria-expanded", String(open));
       }
     }
@@ -918,17 +895,10 @@
     }
 
     sidebar.addEventListener("click", function (event) {
-      var toggleButton = event.target.closest("[data-toggle]");
-      if (toggleButton && sidebar.contains(toggleButton)) {
-        event.preventDefault();
-        toggleChapter(toggleButton.dataset.toggle);
-        return;
-      }
-
-      // Anywhere on a chapter row (number, title, chevron or the row padding)
-      // expands or collapses that chapter's subtopic list in place. A chapter
-      // click never scrolls the page to the chapter's first subtopic; only
-      // subtopic links and the landing cards jump.
+      // Anywhere on a chapter row (number, title or the row padding) expands
+      // or collapses that chapter's subtopic list in place. A chapter click
+      // never scrolls the page to the chapter's first subtopic; only subtopic
+      // links and the landing cards jump.
       var row = event.target.closest(".nav-topic__row");
       if (row && sidebar.contains(row)) {
         var rowItem = row.closest("[data-nav-topic]");
