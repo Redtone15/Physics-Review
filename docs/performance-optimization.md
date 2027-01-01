@@ -651,6 +651,46 @@ Interpretation:
 - Mobile FCP median went 284 -> 500 ms at 4x, inside the before range (280-580 ms) and not improved; boot wall improved 73.5%.
 - The document height uses chapter estimates until a chapter has been visited (`auto` remembers real heights afterwards); the scrollbar thumb settles as chapters are passed and deep links land aligned to the target's current layout position.
 
+## T056 chapter-switch bell transition (2026-12-31)
+
+> Superseded later the same day by T057: feedback was that the 180-760 ms uncapped bell was too fast and felt laggy. The T056 section is kept as history; the current constants and measurements are in T057 below.
+
+**Change.** `assets/js/scroll.js` now drives anchor and search jumps with a normal-distribution speed curve instead of the T051 ease-in ramp, flat cruise and proportional ease-out. Position follows the normal CDF from -3.5 sigma to +3.5 sigma (Abramowitz and Stegun erf approximation), so speed starts near zero, peaks once at the midpoint and falls back near zero. The nominal flight is `clamp(180 ms, 180 ms + 0.0028 * distance, 760 ms)`, down from `clamp(300 ms, 300 ms + 0.0042 * distance, 1350 ms)`. Each frame moves the fraction of the remaining distance that the bell still has to cover, so a target that shifts while chapters settle is absorbed without a jump; if the target moves past the current offset, the flight snaps directly instead of drifting back through the thin tail. `assets/js/nav.js` `settleAnchorJump` now snaps any residual above 0.5 px in one instant step and the old second native smooth glide plus `whenScrollSettled` wait were removed. Reduced motion, wheel/touch/scroll-key interruption, scroll-anchor restore and the 1 px arrival epsilon are unchanged.
+
+**Measured outcome (medians of 5, headless Edge 159.0.4402.78, `file://` snapshots, 1440x900 and 390x844, 1x CPU).** `jumpDoneMs` is click to removal of `html.anchor-jump`; each scenario was warmed once and reset before every run. Raw summary: `docs/evidence/perf-t056-chapter-switch.json`.
+
+| Scenario | 1440 before | 1440 after | Change | 390 before | 390 after | Change |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| top -> topic-02 (near) | 500.0 ms | 213.5 ms | -57.3% | 525.0 ms | 229.2 ms | -56.3% |
+| top -> topic-12 (mid) | 1029.0 ms | 487.1 ms | -52.7% | 1129.0 ms | 678.8 ms | -39.9% |
+| top -> topic-24 (far) | 1554.2 ms | 699.8 ms | -55.0% | 1870.7 ms | 770.6 ms | -58.8% |
+| top -> appendix (bottom) | 1502.7 ms | 741.2 ms | -50.7% | 1608.1 ms | 766.2 ms | -52.4% |
+| appendix -> topic-12 (up) | 1149.9 ms | 708.5 ms | -38.4% | 1387.5 ms | 716.7 ms | -48.3% |
+
+- **Landing accuracy:** every before/after run ended with the target's `scroll-margin-top` residual within 0.46 px (worst after value 0.459 px), with the target chapter open and its link active. The verification battery also covered landing-card clicks, hash changes, mobile drawer links, initial deep links (`#topic-12`, `#t01-3`, `#pa-4`), rapid superseding clicks, wheel interruption and reduced motion (16/16 checks, zero console events).
+- **Speed shape:** on after runs without a frame hitch, normalized per-frame speed correlates with the Gaussian `exp(-0.5 * (3.5 * (2t/T - 1))^2)` at 0.9745-0.9972 across the measured 1440 and 390 samples (mean absolute error 0.012-0.058; peak at 0.43-0.51 of the flight). Peak speed is higher than the old flat cruise because the same distance is covered in roughly half the time with no plateau (for example 704.5 px/ms after vs 214.3 px/ms before on 1440 top -> topic-24).
+- **Caveats:** headless timings vary with layout hitches while passing unrendered chapters, so medians of 5 are reported and one mobile top -> topic-12 sample with a frame hitch was excluded from the Gaussian fit only. Search jumps use the same `PR_SCROLL` curve and their existing `settleScroll`/`settleMark` correction was left unchanged; `measure.ps1` was not re-run.
+
+## T057 chapter-switch bell transition tuned down (2026-12-31)
+
+**Why.** T056 cut the nominal flight to `180 + 0.0028 * distance` ms (max 760 ms) with an uncapped Gaussian bell. That made the peak-to-average speed 2.8, so the midpoint of a far jump ran at roughly 700-1,100 px/ms (about 3.3x the T051 peak) and a layout hitch was followed by a huge catch-up jump. Feedback: too fast and laggy.
+
+**Change.** `assets/js/scroll.js`: the raw speed is still the normal-distribution bell `exp(-z^2/2)` over +/-3.5 sigma, but its crest is capped at 0.45, so position follows the normalized cumulative integral (256-sample table) and the peak-to-average speed is 1.905 instead of 2.8. Nominal flight is `clamp(260 ms, 260 ms + 0.0035 * distance, 1100 ms)` (T056: 180-760 ms; T051: 300-1350 ms). The bell now advances on a clamped 64 ms frame clock, so a slow frame pauses the flight instead of producing one full catch-up jump; the clamped clock can extend wall time under hitches, which is the deliberate smoothness trade-off. `assets/js/search.js`: `settleScroll`/`settleMark` now snap any residual above 0.5 px in one instant step and the second native smooth glide plus `whenScrollSettled` wait were removed (matching `nav.js` since T056). `assets/js/nav.js` is unchanged from T056. Reduced motion, wheel/touch/scroll-key interruption, scroll-anchor restore, overshoot snap and the 1 px arrival epsilon are unchanged.
+
+**Measured outcome (medians of 5, headless Edge 159.0.4402.78, `file://` snapshots, 1440x900 and 390x844, 1x CPU).** `jumpDoneMs` is click to removal of `html.anchor-jump`; peak speed is px/ms. Raw summary: `docs/evidence/perf-t057-chapter-switch-tune.json`.
+
+| Scenario | 1440 T051 | 1440 T056 | 1440 T057 | 390 T051 | 390 T056 | 390 T057 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| top -> topic-02 (near) | 496.7 ms | 216.7 ms | 303.9 ms | 504.3 ms | 229.0 ms | 316.1 ms |
+| top -> topic-12 (mid) | 689.2 ms | 455.3 ms | 628.3 ms | 1352.7 ms | 545.6 ms | 742.4 ms |
+| top -> topic-24 (far) | 1153.9 ms | 699.6 ms | 912.7 ms | 1804.1 ms | 765.9 ms | 1120.4 ms |
+| top -> appendix (bottom) | 1208.0 ms | 741.7 ms | 966.1 ms | 1866.4 ms | 766.3 ms | 1112.1 ms |
+| appendix -> topic-12 (up) | 808.4 ms | 520.8 ms | 704.4 ms | 1555.9 ms | 709.8 ms | 929.1 ms |
+
+- **Speed and smoothness:** peak speed is 47-52% lower than T056 on every scenario (1440 top -> topic-24: 728 -> 387.6 px/ms; 390 top -> appendix: 1114 -> 529.3 px/ms), roughly 1.6-1.9x the T051 peak instead of 3.3x. Movement frame p95 was 4.4-8.6 ms with 0-2 frames over 60 ms per jump, against T051's 4.3-12.5 ms p95 and 0-3 frames over 60 ms; the remaining long frames are content-visibility layout hitches that T051 also shows.
+- **Wait:** T057 stays faster than T051 in every scenario (desktop -8.8% to -38.8%, mobile -37.3% to -45.1%) while being 30-46% slower than the too-fast T056. Every run ended with the target's `scroll-margin-top` residual within 0.494 px, target chapter open and link active.
+- **Verification:** 16/16 browser checks pass after the tuning (sidebar, landing card, hashchange, mobile drawer, deep links, wheel interruption, rapid superseding click, reduced motion, search section/word jumps with the mark at 180.3 px), 26 chapters / 80 subtopics / 1819 KaTeX / 0 errors, zero console events, no horizontal overflow. Not run: `measure.ps1` or an HTTP pass.
+
 ## 5 Not applied (P2)
 
 - **Bundler, code splitting and framework migration:** excluded because the repository deliberately has no build step, package manager or runtime framework. Script order and `file://` behavior are product constraints.

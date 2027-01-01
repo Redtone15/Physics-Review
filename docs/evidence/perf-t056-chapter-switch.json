@@ -1,0 +1,367 @@
+{
+  "task": "T056",
+  "date": "2026-12-31",
+  "title": "Chapter-switch bell transition",
+  "method": {
+    "browser": "Microsoft Edge 159.0.4402.78 headless (CDP)",
+    "node": "v22.23.4",
+    "url": "file:// snapshot of the repository",
+    "before": "git archive HEAD (1b048b4)",
+    "after": "HEAD snapshot with working-tree assets/js/scroll.js and assets/js/nav.js",
+    "viewports": [
+      "1440x900",
+      "390x844"
+    ],
+    "repeats": 5,
+    "warmup": "one top->topic-02 jump before measuring; each scenario resets its start position and waits 260 ms",
+    "metric": "jumpDoneMs = median time from click until html.anchor-jump is removed; lastChangeMs = last scroll movement; delta = target.getBoundingClientRect().top - scrollMarginTop after the jump rests",
+    "gaussianFit": "measured per-frame speed divided by peak speed, compared with exp(-0.5*(3.5*(2t/T-1))^2) over 5%-97% of T on runs without a frame hitch"
+  },
+  "pageCounts": {
+    "chapters": 26,
+    "subtopics": 80,
+    "katex": 1819,
+    "katexErrors": 0,
+    "horizontalOverflowPx": 0,
+    "consoleEvents": 0
+  },
+  "results": {
+    "1440x900": {
+      "beforeDocHeight": 215317,
+      "afterDocHeight": 215317,
+      "scenarios": {
+        "top_to_topic_02": {
+          "before": {
+            "jumpDoneMs": 500,
+            "lastChangeMs": 499.4,
+            "peakSpeedPxPerMs": 39.1,
+            "maxAbsDeltaPx": 0.084,
+            "allOpen": true,
+            "allActive": true
+          },
+          "after": {
+            "jumpDoneMs": 213.5,
+            "lastChangeMs": 213.2,
+            "peakSpeedPxPerMs": 143.1,
+            "maxAbsDeltaPx": 0.084,
+            "allOpen": true,
+            "allActive": true
+          },
+          "jumpDoneReductionPct": 57.3
+        },
+        "top_to_topic_12": {
+          "before": {
+            "jumpDoneMs": 1029,
+            "lastChangeMs": 1028.5,
+            "peakSpeedPxPerMs": 163.7,
+            "maxAbsDeltaPx": 0.116,
+            "allOpen": true,
+            "allActive": true
+          },
+          "after": {
+            "jumpDoneMs": 487.1,
+            "lastChangeMs": 486,
+            "peakSpeedPxPerMs": 573.9,
+            "maxAbsDeltaPx": 0.209,
+            "allOpen": true,
+            "allActive": true
+          },
+          "jumpDoneReductionPct": 52.7
+        },
+        "top_to_topic_24": {
+          "before": {
+            "jumpDoneMs": 1554.2,
+            "lastChangeMs": 1549.4,
+            "peakSpeedPxPerMs": 214.3,
+            "maxAbsDeltaPx": 0.228,
+            "allOpen": true,
+            "allActive": true
+          },
+          "after": {
+            "jumpDoneMs": 699.8,
+            "lastChangeMs": 699.6,
+            "peakSpeedPxPerMs": 704.5,
+            "maxAbsDeltaPx": 0.459,
+            "allOpen": true,
+            "allActive": true
+          },
+          "jumpDoneReductionPct": 55
+        },
+        "top_to_appendix": {
+          "before": {
+            "jumpDoneMs": 1502.7,
+            "lastChangeMs": 1502.3,
+            "peakSpeedPxPerMs": 218.9,
+            "maxAbsDeltaPx": 0.1,
+            "allOpen": true,
+            "allActive": true
+          },
+          "after": {
+            "jumpDoneMs": 741.2,
+            "lastChangeMs": 741,
+            "peakSpeedPxPerMs": 662.9,
+            "maxAbsDeltaPx": 0.213,
+            "allOpen": true,
+            "allActive": true
+          },
+          "jumpDoneReductionPct": 50.7
+        },
+        "appendix_to_topic_12": {
+          "before": {
+            "jumpDoneMs": 1149.9,
+            "lastChangeMs": 1149.5,
+            "peakSpeedPxPerMs": 186,
+            "maxAbsDeltaPx": 0.116,
+            "allOpen": true,
+            "allActive": true
+          },
+          "after": {
+            "jumpDoneMs": 708.5,
+            "lastChangeMs": 707.9,
+            "peakSpeedPxPerMs": 647.4,
+            "maxAbsDeltaPx": 0.116,
+            "allOpen": true,
+            "allActive": true
+          },
+          "jumpDoneReductionPct": 38.4
+        }
+      },
+      "speedCurveCheck": {
+        "top_to_topic_02": {
+          "jumpDoneMs": 210.9,
+          "T_ms": 206.1,
+          "peakAtShare": 0.51,
+          "samples": 44,
+          "gaussianCorrelation": 0.9972,
+          "meanAbsError": 0.021
+        },
+        "top_to_topic_24": {
+          "jumpDoneMs": 669.2,
+          "T_ms": 666.6,
+          "peakAtShare": 0.49,
+          "samples": 66,
+          "gaussianCorrelation": 0.9823,
+          "meanAbsError": 0.036
+        },
+        "top_to_appendix": {
+          "jumpDoneMs": 741.2,
+          "T_ms": 741,
+          "peakAtShare": 0.43,
+          "samples": 84,
+          "gaussianCorrelation": 0.9745,
+          "meanAbsError": 0.027
+        }
+      }
+    },
+    "390x844": {
+      "beforeDocHeight": 317177,
+      "afterDocHeight": 317177,
+      "scenarios": {
+        "top_to_topic_02": {
+          "before": {
+            "jumpDoneMs": 525,
+            "lastChangeMs": 524.3,
+            "peakSpeedPxPerMs": 51.5,
+            "maxAbsDeltaPx": 0.369,
+            "allOpen": true,
+            "allActive": true
+          },
+          "after": {
+            "jumpDoneMs": 229.2,
+            "lastChangeMs": 228.7,
+            "peakSpeedPxPerMs": 187.6,
+            "maxAbsDeltaPx": 0.369,
+            "allOpen": true,
+            "allActive": true
+          },
+          "jumpDoneReductionPct": 56.3
+        },
+        "top_to_topic_12": {
+          "before": {
+            "jumpDoneMs": 1129,
+            "lastChangeMs": 1124.5,
+            "peakSpeedPxPerMs": 191.7,
+            "maxAbsDeltaPx": 0.006,
+            "allOpen": true,
+            "allActive": true
+          },
+          "after": {
+            "jumpDoneMs": 678.8,
+            "lastChangeMs": 678.3,
+            "peakSpeedPxPerMs": 665.7,
+            "maxAbsDeltaPx": 0.291,
+            "allOpen": true,
+            "allActive": true
+          },
+          "jumpDoneReductionPct": 39.9
+        },
+        "top_to_topic_24": {
+          "before": {
+            "jumpDoneMs": 1870.7,
+            "lastChangeMs": 1870.1,
+            "peakSpeedPxPerMs": 262,
+            "maxAbsDeltaPx": 0.009,
+            "allOpen": true,
+            "allActive": true
+          },
+          "after": {
+            "jumpDoneMs": 770.6,
+            "lastChangeMs": 770.3,
+            "peakSpeedPxPerMs": 945.7,
+            "maxAbsDeltaPx": 0.272,
+            "allOpen": true,
+            "allActive": true
+          },
+          "jumpDoneReductionPct": 58.8
+        },
+        "top_to_appendix": {
+          "before": {
+            "jumpDoneMs": 1608.1,
+            "lastChangeMs": 1607.6,
+            "peakSpeedPxPerMs": 283,
+            "maxAbsDeltaPx": 0.306,
+            "allOpen": true,
+            "allActive": true
+          },
+          "after": {
+            "jumpDoneMs": 766.2,
+            "lastChangeMs": 765.8,
+            "peakSpeedPxPerMs": 1082.8,
+            "maxAbsDeltaPx": 0.041,
+            "allOpen": true,
+            "allActive": true
+          },
+          "jumpDoneReductionPct": 52.4
+        },
+        "appendix_to_topic_12": {
+          "before": {
+            "jumpDoneMs": 1387.5,
+            "lastChangeMs": 1387,
+            "peakSpeedPxPerMs": 216,
+            "maxAbsDeltaPx": 0.006,
+            "allOpen": true,
+            "allActive": true
+          },
+          "after": {
+            "jumpDoneMs": 716.7,
+            "lastChangeMs": 716.4,
+            "peakSpeedPxPerMs": 678.3,
+            "maxAbsDeltaPx": 0.006,
+            "allOpen": true,
+            "allActive": true
+          },
+          "jumpDoneReductionPct": 48.3
+        }
+      },
+      "speedCurveCheck": {
+        "top_to_topic_02": {
+          "jumpDoneMs": 228.5,
+          "T_ms": 228,
+          "peakAtShare": 0.51,
+          "samples": 43,
+          "gaussianCorrelation": 0.9956,
+          "meanAbsError": 0.027
+        },
+        "top_to_topic_24": {
+          "jumpDoneMs": 766.5,
+          "T_ms": 765.8,
+          "peakAtShare": 0.47,
+          "samples": 98,
+          "gaussianCorrelation": 0.9957,
+          "meanAbsError": 0.012
+        },
+        "top_to_appendix": {
+          "jumpDoneMs": 708.1,
+          "T_ms": 703.6,
+          "peakAtShare": 0.5,
+          "samples": 67,
+          "gaussianCorrelation": 0.9944,
+          "meanAbsError": 0.058
+        },
+        "appendix_to_topic_12": {
+          "jumpDoneMs": 716.7,
+          "T_ms": 716.4,
+          "peakAtShare": 0.44,
+          "samples": 93,
+          "gaussianCorrelation": 0.9801,
+          "meanAbsError": 0.021
+        }
+      }
+    }
+  },
+  "verification": {
+    "checks": 16,
+    "passed": 16,
+    "groups": [
+      {
+        "name": "desktop counts 26/80/1819/0 + no overflow",
+        "pass": true
+      },
+      {
+        "name": "sidebar jump top->topic-24 lands and completes",
+        "pass": true
+      },
+      {
+        "name": "landing card jump to topic-12 lands and animates",
+        "pass": true
+      },
+      {
+        "name": "hashchange to subtopic t01-3 lands",
+        "pass": true
+      },
+      {
+        "name": "wheel interruption stops flight and restores state",
+        "pass": true
+      },
+      {
+        "name": "rapid second chapter click supersedes the first cleanly",
+        "pass": true
+      },
+      {
+        "name": "reduced motion still lands instantly",
+        "pass": true
+      },
+      {
+        "name": "search section jump lands with fast bell flight",
+        "pass": true
+      },
+      {
+        "name": "search matched-word jump lands in reading area with mark",
+        "pass": true
+      },
+      {
+        "name": "desktop console clean",
+        "pass": true
+      },
+      {
+        "name": "mobile counts 26/80/1819/0 + no overflow",
+        "pass": true
+      },
+      {
+        "name": "mobile drawer chapter link closes drawer and lands",
+        "pass": true
+      },
+      {
+        "name": "mobile console clean",
+        "pass": true
+      },
+      {
+        "name": "deep link #topic-12 lands after load",
+        "pass": true
+      },
+      {
+        "name": "deep link #t01-3 lands after load",
+        "pass": true
+      },
+      {
+        "name": "deep link #pa-4 lands after load",
+        "pass": true
+      }
+    ]
+  },
+  "notes": [
+    "Headless timings vary with layout hitches while passing unrendered chapters; medians of 5 are reported.",
+    "Peak speed rises as expected for a bell profile over a shorter duration; the old flat cruise phase is gone.",
+    "One mobile top->topic-12 after-run sample had a frame hitch and was excluded from the Gaussian fit; its median jumpDone is still reported in the scenario table."
+  ]
+}

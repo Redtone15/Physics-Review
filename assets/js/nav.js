@@ -776,7 +776,7 @@
         target.scrollIntoView({ behavior: "auto", block: "start" });
         requestAnimationFrame(function () {
           requestAnimationFrame(function () {
-            endAnchorJump(target, false);
+            endAnchorJump(target);
           });
         });
         return true;
@@ -800,7 +800,7 @@
             updateFromScroll(true);
             return;
           }
-          endAnchorJump(target, true);
+          endAnchorJump(target);
         },
       });
       return true;
@@ -815,11 +815,9 @@
       void document.documentElement.offsetHeight;
     }
 
-    // animate=true lets a residual realign glide; false snaps (initial load,
-    // reduced motion).
-    function endAnchorJump(target, animate) {
+    function endAnchorJump(target) {
       document.documentElement.classList.remove(ANCHOR_JUMP_CLASS);
-      settleAnchorJump(target, animate ? 2 : 0, Boolean(animate));
+      settleAnchorJump(target);
     }
 
     function finalizeAnchorJump(target) {
@@ -843,79 +841,20 @@
       return target.getBoundingClientRect().top - expected;
     }
 
-    // A long smooth jump flies past chapters whose heights were still
-    // content-visibility estimates, so the browser can come to rest a little
-    // short of (or past) the destination once those chapters lay out for real.
-    // Settle the remaining distance with a short glide and finish the jump
-    // when nothing is left to correct.
-    function settleAnchorJump(target, attempts, animate) {
+    // A long bell-shaped jump re-measures the destination every frame, so it
+    // normally lands on target. If the final chapter laid out after the last
+    // frame and moved the target, snap the residual in one step instead of
+    // starting a second smooth scroll and waiting for it to rest.
+    function settleAnchorJump(target) {
       if (!target || !target.isConnected) {
         finalizeAnchorJump(null);
         return;
       }
       var delta = anchorDelta(target);
-      if (Math.abs(delta) <= 0.5) {
-        finalizeAnchorJump(target);
-        return;
-      }
-      // Sub-pixel and rounding residuals snap: a smooth scroll cannot move by
-      // less than a pixel, and waiting on one would delay the jump.
-      if (!animate || attempts <= 0 || reducedMotion.matches || Math.abs(delta) <= 1.5) {
+      if (Math.abs(delta) > 0.5) {
         window.scrollTo({ top: window.scrollY + delta, behavior: "instant" });
-        finalizeAnchorJump(target);
-        return;
       }
-      var destination = window.scrollY + delta;
-      window.scrollTo({ top: destination, behavior: "smooth" });
-      whenScrollSettled(function () {
-        if (Math.abs(window.scrollY - destination) > 2) {
-          // The reader scrolled away while the correction was running.
-          finalizeAnchorJump(null);
-          refreshDocumentHeight();
-          updateFromScroll(true);
-          return;
-        }
-        settleAnchorJump(target, attempts - 1, true);
-      });
-    }
-
-    // Run the callback once the scroll position rests: either the browser
-    // fires scrollend or the offset stays within half a pixel for three frames.
-    function whenScrollSettled(callback) {
-      var finished = false;
-      var last = window.scrollY;
-      var stable = 0;
-      var moved = false;
-      var frames = 0;
-
-      function finish() {
-        if (finished) return;
-        finished = true;
-        window.removeEventListener("scrollend", finish);
-        callback();
-      }
-
-      window.addEventListener("scrollend", finish, { once: true });
-      (function tick() {
-        if (finished) return;
-        frames += 1;
-        var now = window.scrollY;
-        if (Math.abs(now - last) >= 0.5) {
-          moved = true;
-          stable = 0;
-          last = now;
-        } else if (moved) {
-          stable += 1;
-        } else if (frames > 45) {
-          finish();
-          return;
-        }
-        if (moved && stable >= 3) {
-          finish();
-          return;
-        }
-        requestAnimationFrame(tick);
-      })();
+      finalizeAnchorJump(target);
     }
 
     toggle.addEventListener("click", function () {

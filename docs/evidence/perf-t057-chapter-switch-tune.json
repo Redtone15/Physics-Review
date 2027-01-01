@@ -1,0 +1,414 @@
+{
+  "task": "T057",
+  "date": "2026-12-31",
+  "title": "Chapter-switch bell transition tuned down after lag feedback",
+  "supersedes": "T056",
+  "method": {
+    "browser": "Microsoft Edge 159.0.4402.78 headless (CDP)",
+    "node": "v22.23.4",
+    "url": "file:// snapshots",
+    "before": "git archive HEAD (1b048b4)",
+    "t056": "T056 working tree (uncapped 3.5-sigma bell, 180-760 ms, peak-to-average 2.8)",
+    "final": "T057 working tree (capped-crest 3.5-sigma bell, crest 0.45, 260-1100 ms, 64 ms frame clock)",
+    "viewports": [
+      "1440x900",
+      "390x844"
+    ],
+    "repeats": 5,
+    "warmup": "one top->topic-02 jump, then reset and 260 ms wait per run",
+    "metric": "jumpDoneMs = click to removal of html.anchor-jump; peakSpeedPxPerMs = median of per-run peak; frame stats are rAF intervals during movement"
+  },
+  "profile": {
+    "formula": "speed(u) = min(exp(-0.5*(3.5*(2u-1))^2), 0.45); position = normalized cumulative integral (256 samples)",
+    "peakToAverage": 1.905,
+    "endpointShareOfPeak": 0.005,
+    "duration": "clamp(260 ms, 260 ms + 0.0035 * distance, 1100 ms)",
+    "maxStepMs": 64
+  },
+  "results": {
+    "1440x900": {
+      "top_to_topic_02": {
+        "before": {
+          "jumpDoneMs": 496.7,
+          "peakSpeedPxPerMs": 39.1,
+          "frameMedianMs": 4.2,
+          "frameP95Ms": 4.3,
+          "frameMaxMs": 16.7,
+          "gaps25": 0,
+          "gaps40": 0,
+          "gaps60": 0,
+          "maxAbsDeltaPx": 0.084
+        },
+        "t056": {
+          "jumpDoneMs": 216.7,
+          "peakSpeedPxPerMs": 143.1,
+          "frameMedianMs": 4.2,
+          "frameP95Ms": 8.3,
+          "frameMaxMs": 20.9,
+          "gaps25": 0,
+          "gaps40": 0,
+          "gaps60": 0,
+          "maxAbsDeltaPx": 0.084
+        },
+        "final": {
+          "jumpDoneMs": 303.9,
+          "peakSpeedPxPerMs": 69.1,
+          "frameMedianMs": 4.2,
+          "frameP95Ms": 4.4,
+          "frameMaxMs": 8.4,
+          "gaps25": 0,
+          "gaps40": 0,
+          "gaps60": 0,
+          "maxAbsDeltaPx": 0.084
+        },
+        "finalVsBeforeJumpDonePct": -38.8,
+        "finalVsT056PeakSpeedPct": -51.7
+      },
+      "top_to_topic_12": {
+        "before": {
+          "jumpDoneMs": 689.2,
+          "peakSpeedPxPerMs": 163.7,
+          "frameMedianMs": 4.2,
+          "frameP95Ms": 8.4,
+          "frameMaxMs": 75,
+          "gaps25": 2,
+          "gaps40": 2,
+          "gaps60": 1,
+          "maxAbsDeltaPx": 0.116
+        },
+        "t056": {
+          "jumpDoneMs": 455.3,
+          "peakSpeedPxPerMs": 574,
+          "frameMedianMs": 4.2,
+          "frameP95Ms": 12.5,
+          "frameMaxMs": 83.3,
+          "gaps25": 2,
+          "gaps40": 1,
+          "gaps60": 1,
+          "maxAbsDeltaPx": 0.194
+        },
+        "final": {
+          "jumpDoneMs": 628.3,
+          "peakSpeedPxPerMs": 294.1,
+          "frameMedianMs": 4.2,
+          "frameP95Ms": 8.4,
+          "frameMaxMs": 79.2,
+          "gaps25": 2,
+          "gaps40": 1,
+          "gaps60": 1,
+          "maxAbsDeltaPx": 0.209
+        },
+        "finalVsBeforeJumpDonePct": -8.8,
+        "finalVsT056PeakSpeedPct": -48.8
+      },
+      "top_to_topic_24": {
+        "before": {
+          "jumpDoneMs": 1153.9,
+          "peakSpeedPxPerMs": 214.3,
+          "frameMedianMs": 4.2,
+          "frameP95Ms": 12.5,
+          "frameMaxMs": 75.2,
+          "gaps25": 5,
+          "gaps40": 3,
+          "gaps60": 1,
+          "maxAbsDeltaPx": 0.228
+        },
+        "t056": {
+          "jumpDoneMs": 699.6,
+          "peakSpeedPxPerMs": 728,
+          "frameMedianMs": 4.2,
+          "frameP95Ms": 12.5,
+          "frameMaxMs": 83.4,
+          "gaps25": 3,
+          "gaps40": 2,
+          "gaps60": 1,
+          "maxAbsDeltaPx": 0.228
+        },
+        "final": {
+          "jumpDoneMs": 912.7,
+          "peakSpeedPxPerMs": 387.6,
+          "frameMedianMs": 4.2,
+          "frameP95Ms": 8.5,
+          "frameMaxMs": 83.4,
+          "gaps25": 3,
+          "gaps40": 2,
+          "gaps60": 1,
+          "maxAbsDeltaPx": 0.463
+        },
+        "finalVsBeforeJumpDonePct": -20.9,
+        "finalVsT056PeakSpeedPct": -46.8
+      },
+      "top_to_appendix": {
+        "before": {
+          "jumpDoneMs": 1208,
+          "peakSpeedPxPerMs": 218.9,
+          "frameMedianMs": 4.2,
+          "frameP95Ms": 8.6,
+          "frameMaxMs": 83.4,
+          "gaps25": 4,
+          "gaps40": 3,
+          "gaps60": 2,
+          "maxAbsDeltaPx": 0.1
+        },
+        "t056": {
+          "jumpDoneMs": 741.7,
+          "peakSpeedPxPerMs": 752.4,
+          "frameMedianMs": 4.2,
+          "frameP95Ms": 8.4,
+          "frameMaxMs": 54.1,
+          "gaps25": 2,
+          "gaps40": 1,
+          "gaps60": 0,
+          "maxAbsDeltaPx": 0.1
+        },
+        "final": {
+          "jumpDoneMs": 966.1,
+          "peakSpeedPxPerMs": 396.1,
+          "frameMedianMs": 4.2,
+          "frameP95Ms": 8.4,
+          "frameMaxMs": 70.9,
+          "gaps25": 2,
+          "gaps40": 2,
+          "gaps60": 1,
+          "maxAbsDeltaPx": 0.1
+        },
+        "finalVsBeforeJumpDonePct": -20,
+        "finalVsT056PeakSpeedPct": -47.4
+      },
+      "appendix_to_topic_12": {
+        "before": {
+          "jumpDoneMs": 808.4,
+          "peakSpeedPxPerMs": 186,
+          "frameMedianMs": 4.2,
+          "frameP95Ms": 12.5,
+          "frameMaxMs": 87.5,
+          "gaps25": 3,
+          "gaps40": 3,
+          "gaps60": 2,
+          "maxAbsDeltaPx": 0.116
+        },
+        "t056": {
+          "jumpDoneMs": 520.8,
+          "peakSpeedPxPerMs": 646.9,
+          "frameMedianMs": 4.2,
+          "frameP95Ms": 12.4,
+          "frameMaxMs": 78.9,
+          "gaps25": 2,
+          "gaps40": 1,
+          "gaps60": 1,
+          "maxAbsDeltaPx": 0.116
+        },
+        "final": {
+          "jumpDoneMs": 704.4,
+          "peakSpeedPxPerMs": 335,
+          "frameMedianMs": 4.2,
+          "frameP95Ms": 8.6,
+          "frameMaxMs": 79.3,
+          "gaps25": 2,
+          "gaps40": 2,
+          "gaps60": 2,
+          "maxAbsDeltaPx": 0.116
+        },
+        "finalVsBeforeJumpDonePct": -12.9,
+        "finalVsT056PeakSpeedPct": -48.2
+      }
+    },
+    "390x844": {
+      "top_to_topic_02": {
+        "before": {
+          "jumpDoneMs": 504.3,
+          "peakSpeedPxPerMs": 51.5,
+          "frameMedianMs": 4.2,
+          "frameP95Ms": 4.5,
+          "frameMaxMs": 37.5,
+          "gaps25": 1,
+          "gaps40": 0,
+          "gaps60": 0,
+          "maxAbsDeltaPx": 0.369
+        },
+        "t056": {
+          "jumpDoneMs": 229,
+          "peakSpeedPxPerMs": 187.7,
+          "frameMedianMs": 4.2,
+          "frameP95Ms": 4.5,
+          "frameMaxMs": 54.1,
+          "gaps25": 1,
+          "gaps40": 1,
+          "gaps60": 0,
+          "maxAbsDeltaPx": 0.369
+        },
+        "final": {
+          "jumpDoneMs": 316.1,
+          "peakSpeedPxPerMs": 91,
+          "frameMedianMs": 4.2,
+          "frameP95Ms": 4.3,
+          "frameMaxMs": 29.2,
+          "gaps25": 1,
+          "gaps40": 0,
+          "gaps60": 0,
+          "maxAbsDeltaPx": 0.369
+        },
+        "finalVsBeforeJumpDonePct": -37.3,
+        "finalVsT056PeakSpeedPct": -51.5
+      },
+      "top_to_topic_12": {
+        "before": {
+          "jumpDoneMs": 1352.7,
+          "peakSpeedPxPerMs": 191.7,
+          "frameMedianMs": 4.2,
+          "frameP95Ms": 8.3,
+          "frameMaxMs": 525.1,
+          "gaps25": 1,
+          "gaps40": 1,
+          "gaps60": 1,
+          "maxAbsDeltaPx": 0.006
+        },
+        "t056": {
+          "jumpDoneMs": 545.6,
+          "peakSpeedPxPerMs": 665.6,
+          "frameMedianMs": 4.2,
+          "frameP95Ms": 8.3,
+          "frameMaxMs": 62.5,
+          "gaps25": 2,
+          "gaps40": 2,
+          "gaps60": 1,
+          "maxAbsDeltaPx": 0.069
+        },
+        "final": {
+          "jumpDoneMs": 742.4,
+          "peakSpeedPxPerMs": 345.5,
+          "frameMedianMs": 4.2,
+          "frameP95Ms": 8.4,
+          "frameMaxMs": 87.2,
+          "gaps25": 3,
+          "gaps40": 2,
+          "gaps60": 2,
+          "maxAbsDeltaPx": 0.353
+        },
+        "finalVsBeforeJumpDonePct": -45.1,
+        "finalVsT056PeakSpeedPct": -48.1
+      },
+      "top_to_topic_24": {
+        "before": {
+          "jumpDoneMs": 1804.1,
+          "peakSpeedPxPerMs": 262,
+          "frameMedianMs": 4.2,
+          "frameP95Ms": 8.4,
+          "frameMaxMs": 483.6,
+          "gaps25": 2,
+          "gaps40": 2,
+          "gaps60": 2,
+          "maxAbsDeltaPx": 0.009
+        },
+        "t056": {
+          "jumpDoneMs": 765.9,
+          "peakSpeedPxPerMs": 998.7,
+          "frameMedianMs": 4.2,
+          "frameP95Ms": 8.4,
+          "frameMaxMs": 70.9,
+          "gaps25": 3,
+          "gaps40": 3,
+          "gaps60": 1,
+          "maxAbsDeltaPx": 0.494
+        },
+        "final": {
+          "jumpDoneMs": 1120.4,
+          "peakSpeedPxPerMs": 490,
+          "frameMedianMs": 4.2,
+          "frameP95Ms": 8.4,
+          "frameMaxMs": 79.2,
+          "gaps25": 5,
+          "gaps40": 3,
+          "gaps60": 1,
+          "maxAbsDeltaPx": 0.384
+        },
+        "finalVsBeforeJumpDonePct": -37.9,
+        "finalVsT056PeakSpeedPct": -50.9
+      },
+      "top_to_appendix": {
+        "before": {
+          "jumpDoneMs": 1866.4,
+          "peakSpeedPxPerMs": 283,
+          "frameMedianMs": 4.2,
+          "frameP95Ms": 8.4,
+          "frameMaxMs": 566.7,
+          "gaps25": 2,
+          "gaps40": 2,
+          "gaps60": 2,
+          "maxAbsDeltaPx": 0.306
+        },
+        "t056": {
+          "jumpDoneMs": 766.3,
+          "peakSpeedPxPerMs": 1114,
+          "frameMedianMs": 4.2,
+          "frameP95Ms": 8.4,
+          "frameMaxMs": 54.3,
+          "gaps25": 2,
+          "gaps40": 1,
+          "gaps60": 0,
+          "maxAbsDeltaPx": 0.084
+        },
+        "final": {
+          "jumpDoneMs": 1112.1,
+          "peakSpeedPxPerMs": 529.3,
+          "frameMedianMs": 4.2,
+          "frameP95Ms": 8.4,
+          "frameMaxMs": 70.8,
+          "gaps25": 3,
+          "gaps40": 2,
+          "gaps60": 1,
+          "maxAbsDeltaPx": 0.306
+        },
+        "finalVsBeforeJumpDonePct": -40.4,
+        "finalVsT056PeakSpeedPct": -52.5
+      },
+      "appendix_to_topic_12": {
+        "before": {
+          "jumpDoneMs": 1555.9,
+          "peakSpeedPxPerMs": 216,
+          "frameMedianMs": 4.2,
+          "frameP95Ms": 8.4,
+          "frameMaxMs": 479.2,
+          "gaps25": 1,
+          "gaps40": 1,
+          "gaps60": 1,
+          "maxAbsDeltaPx": 0.006
+        },
+        "t056": {
+          "jumpDoneMs": 709.8,
+          "peakSpeedPxPerMs": 734.6,
+          "frameMedianMs": 4.2,
+          "frameP95Ms": 8.4,
+          "frameMaxMs": 50.1,
+          "gaps25": 2,
+          "gaps40": 1,
+          "gaps60": 0,
+          "maxAbsDeltaPx": 0.006
+        },
+        "final": {
+          "jumpDoneMs": 929.1,
+          "peakSpeedPxPerMs": 390.5,
+          "frameMedianMs": 4.2,
+          "frameP95Ms": 8.4,
+          "frameMaxMs": 62.5,
+          "gaps25": 3,
+          "gaps40": 3,
+          "gaps60": 1,
+          "maxAbsDeltaPx": 0.006
+        },
+        "finalVsBeforeJumpDonePct": -40.3,
+        "finalVsT056PeakSpeedPct": -46.8
+      }
+    }
+  },
+  "verification": {
+    "checks": 16,
+    "passed": 16,
+    "notes": "Sidebar, landing card, hashchange, mobile drawer, deep links, wheel interruption, rapid superseding click, reduced motion, search section/word jumps, counts 26/80/1819/0, console 0, no overflow."
+  },
+  "notes": [
+    "T056 medians in this run differ from the T056 evidence run because headless layout hitches vary; compare columns within this run.",
+    "Peak speed is roughly halved from T056 and the clamped frame clock stops a layout hitch from becoming one full catch-up jump.",
+    "Search section/word jumps now snap their residual landing in one instant step (assets/js/search.js); no second native smooth glide remains."
+  ]
+}

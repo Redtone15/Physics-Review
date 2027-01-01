@@ -435,67 +435,17 @@
     }
   }
 
-  // Run the callback once the scroll position rests: either the browser fires
-  // scrollend or the offset stays within half a pixel for three frames.
-  function whenScrollSettled(callback) {
-    var finished = false;
-    var last = window.scrollY;
-    var stable = 0;
-    var moved = false;
-    var frames = 0;
-
-    function finish() {
-      if (finished) return;
-      finished = true;
-      window.removeEventListener("scrollend", finish);
-      callback();
-    }
-
-    window.addEventListener("scrollend", finish, { once: true });
-    (function tick() {
-      if (finished) return;
-      frames += 1;
-      var now = window.scrollY;
-      if (Math.abs(now - last) >= 0.5) {
-        moved = true;
-        stable = 0;
-        last = now;
-      } else if (moved) {
-        stable += 1;
-      } else if (frames > 45) {
-        finish();
-        return;
-      }
-      if (moved && stable >= 3) {
-        finish();
-        return;
-      }
-      requestAnimationFrame(tick);
-    })();
-  }
-
-  // Chapters read as content-visibility estimates while a long smooth jump
-  // flies past, so the browser can come to rest slightly off the destination
-  // once those chapters lay out. Glide the residual distance into place when
-  // the scroll rests; reduced motion and the last attempt snap instead.
-  function settleScroll(target, attempts) {
+  // Chapters read as content-visibility estimates while a long jump flies
+  // past, so the page can come to rest slightly off the destination once
+  // those chapters lay out. Snap the residual in one step; starting a second
+  // native smooth scroll here only added another glide and wait.
+  function settleScroll(target) {
     if (!target || !target.isConnected) return;
     var expected = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
     var delta = target.getBoundingClientRect().top - expected;
-    if (Math.abs(delta) <= 0.5) return;
-    // Sub-pixel and rounding residuals snap immediately; smooth scrolling
-    // cannot move less than a pixel and would only delay the landing.
-    if (attempts <= 0 || prefersReducedMotion() || Math.abs(delta) <= 1.5) {
+    if (Math.abs(delta) > 0.5) {
       window.scrollTo({ top: window.scrollY + delta, behavior: "instant" });
-      return;
     }
-    var destination = window.scrollY + delta;
-    window.scrollTo({ top: destination, behavior: "smooth" });
-    whenScrollSettled(function () {
-      // Respect a reader who scrolled away while the correction was running.
-      if (Math.abs(window.scrollY - destination) > 2) return;
-      settleScroll(target, attempts - 1);
-    });
   }
 
   function jumpToSection(id) {
@@ -506,7 +456,7 @@
       target.scrollIntoView({ behavior: "auto", block: "start" });
       requestAnimationFrame(function () {
         requestAnimationFrame(function () {
-          settleScroll(target, 0);
+          settleScroll(target);
         });
       });
       return true;
@@ -519,7 +469,7 @@
       return target.getBoundingClientRect().top + window.scrollY - margin;
     }, {
       onDone: function (completed) {
-        if (completed) settleScroll(target, 2);
+        if (completed) settleScroll(target);
       },
     });
     return true;
@@ -541,20 +491,12 @@
     return Math.max(0, Math.min(maxScroll, top));
   }
 
-  function settleMark(mark, attempts) {
+  function settleMark(mark) {
     if (!mark || !mark.isConnected) return;
     var delta = markTargetTop(mark) - window.scrollY;
-    if (Math.abs(delta) <= 0.5) return;
-    if (attempts <= 0 || prefersReducedMotion() || Math.abs(delta) <= 1.5) {
+    if (Math.abs(delta) > 0.5) {
       window.scrollTo({ top: window.scrollY + delta, behavior: "instant" });
-      return;
     }
-    var destination = window.scrollY + delta;
-    window.scrollTo({ top: destination, behavior: "smooth" });
-    whenScrollSettled(function () {
-      if (Math.abs(window.scrollY - destination) > 2) return;
-      settleMark(mark, attempts - 1);
-    });
   }
 
   function jumpToMatch(id, mark) {
@@ -565,7 +507,7 @@
       window.scrollTo({ top: markTargetTop(mark), behavior: "instant" });
       requestAnimationFrame(function () {
         requestAnimationFrame(function () {
-          settleMark(mark, 0);
+          settleMark(mark);
         });
       });
       return true;
@@ -574,7 +516,7 @@
       return markTargetTop(mark);
     }, {
       onDone: function (completed) {
-        if (completed) settleMark(mark, 2);
+        if (completed) settleMark(mark);
       },
     });
     return true;

@@ -16,7 +16,7 @@ A landing page opens the site with the syllabus title, live chapter/subtopic/tab
 | `assets/js/main.js` | Boot sequence: normalise → render → KaTeX pass → navigation → print. |
 | `assets/js/render.js` | Builds the landing page from topic data, turns topic data into chapters, subtopics and content cards, and adds the per-chapter Print button. |
 | `assets/js/nav.js` | Builds the sidebar outline, desktop collapse, mobile drawer and scroll tracking. |
-| `assets/js/scroll.js` | `PR_SCROLL.smoothScrollTo()`: dynamic smooth scrolling for anchor and search jumps. The destination is re-measured every frame, so chapters that settle from `content-visibility` estimates to real heights during a long jump cannot pull the landing off target. |
+| `assets/js/scroll.js` | `PR_SCROLL.smoothScrollTo()`: dynamic smooth scrolling for anchor and search jumps with a bell-shaped (normal-distribution) speed curve whose crest is capped so the midpoint stays smooth. The destination is re-measured every frame, so chapters that settle from `content-visibility` estimates to real heights during a long jump cannot pull the landing off target. |
 | `assets/js/math.js` | Wraps the KaTeX globals to render display and inline mathematics. |
 | `assets/js/print.js` | Per-chapter printing (the Print button opens the print dialog) and print cleanup. |
 | `assets/js/search.js` | Lazy index over the rendered subtopics (prewarmed in idle slices after rendering completes) and the quick-search palette (`PR_SEARCH`). |
